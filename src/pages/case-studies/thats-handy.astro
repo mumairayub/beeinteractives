@@ -1,0 +1,411 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+import { Icon } from 'astro-icon/components';
+import Image from '~/components/common/Image.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ContactSection from '~/components/widgets/ContactSection.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+
+// Creatives used in the hero collage.
+import plumber from '~/assets/images/portfolio/case-studies/thats-handy/plumber-bermuda.png';
+import payday from '~/assets/images/portfolio/case-studies/thats-handy/upgrade-payday.png';
+import providers from '~/assets/images/portfolio/case-studies/thats-handy/service-providers.png';
+import community from '~/assets/images/portfolio/case-studies/thats-handy/community.png';
+
+const heroAds = [
+  { img: plumber, alt: "That's Handy ad: are you a plumber in Bermuda looking for plumbing jobs?" },
+  { img: payday, alt: "That's Handy ad: upgrade your payday, you have a job offer" },
+  { img: providers, alt: "That's Handy ad: service providers on board, from plumbers to pet sitting" },
+  { img: community, alt: "That's Handy ad: connects you with a community of service providers" },
+];
+
+/*
+ * Case study: That's Handy (https://www.thatshandy.app/), a service-provider marketplace app in Bermuda.
+ * All numbers come from the client's Meta Ads Manager screenshots in
+ * src/assets/images/portfolio/case-studies/thats-handy/.
+ * Totals across 11 campaigns: $751.83 spend, 31,784 reach, 309,342 impressions, 81 leads.
+ */
+
+const metadata = {
+  title: "That's Handy Meta Ads Case Study: 81 Leads on a $752 Budget",
+  description:
+    "How Facebook and Instagram campaigns for That's Handy, a service-provider marketplace app in Bermuda, generated 81 leads from $2.78 each and 309K impressions on a $752 budget.",
+};
+
+const auditCta = { variant: 'primary' as const, text: 'Get a free Meta Ads audit', href: '#contact' };
+
+const kpis = [
+  { value: '81', label: 'Leads', color: 'from-emerald-500 to-green-600' },
+  { value: '$2.78', label: 'Best cost per lead', color: 'from-amber-400 to-orange-500' },
+  { value: '309K', label: 'Impressions', color: 'from-rose-500 to-red-600' },
+  { value: '$752', label: 'Total ad spend', color: 'from-blue-500 to-blue-700' },
+];
+
+const creatives = [
+  { name: 'plumber-bermuda', w: 302, h: 302, alt: "That's Handy ad: plumbing jobs in Bermuda" },
+  { name: 'upgrade-payday', w: 302, h: 302, alt: "That's Handy ad: upgrade your payday" },
+  { name: 'service-providers', w: 302, h: 302, alt: "That's Handy ad: service providers on board" },
+  { name: 'community', w: 302, h: 302, alt: "That's Handy ad: community of service providers" },
+  { name: 'boxing-day', w: 372, h: 373, alt: "That's Handy Boxing Day social post" },
+];
+
+const shot = (name: string) => `~/assets/images/portfolio/case-studies/thats-handy/${name}.png`;
+
+const imgCard =
+  'overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900';
+---
+
+<Layout metadata={metadata}>
+  <!-- 1. Hero ************************** -->
+
+  <section class="relative overflow-hidden bg-slate-950 text-white not-prose">
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute -top-40 -left-40 h-130 w-130 rounded-full bg-fuchsia-600/25 blur-3xl"></div>
+      <div class="absolute -bottom-48 right-0 h-140 w-140 rounded-full bg-purple-600/25 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24 grid gap-12 lg:grid-cols-2 items-center">
+      <div class="text-center lg:text-left">
+        <p
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs sm:text-sm font-semibold uppercase tracking-widest text-fuchsia-300"
+        >
+          <Icon name="tabler:tool" class="h-4 w-4" />
+          Case study · Home services app · Meta Ads
+        </p>
+        <h1 class="mt-6 font-heading font-extrabold leading-tight tracking-tight text-4xl sm:text-5xl xl:text-6xl">
+          That's Handy: <span class="bg-linear-to-r from-fuchsia-400 to-purple-400 bg-clip-text text-transparent"
+            >81 leads</span
+          > on a $752 budget
+        </h1>
+        <p class="mt-6 max-w-xl mx-auto lg:mx-0 text-lg text-slate-300">
+          How I launched Facebook and Instagram campaigns for That's Handy, an app connecting people in Bermuda with
+          local service providers, generating leads from{' '}
+          <strong class="text-white">$2.78 each</strong>.
+        </p>
+        <div
+          class="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-center gap-x-4 gap-y-0 justify-center lg:justify-start"
+        >
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-fuchsia-600 px-8 py-4 text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-fuchsia-600/30 transition hover:bg-fuchsia-500"
+          >
+            Get results like this
+            <Icon name="tabler:arrow-right" class="h-5 w-5" />
+          </a>
+          <a
+            href="https://www.thatshandy.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 whitespace-nowrap px-4 py-4 text-base font-semibold text-slate-200 hover:text-white"
+          >
+            thatshandy.app
+            <Icon name="tabler:external-link" class="h-5 w-5" />
+          </a>
+        </div>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-2xl">
+        <div
+          class="absolute -inset-3 rounded-4xl bg-linear-to-br from-fuchsia-500 via-purple-600 to-fuchsia-400 opacity-40 blur-xl"
+          aria-hidden="true"
+        >
+        </div>
+        <!-- Creative collage: four square ads, shown whole -->
+        <div class="relative grid grid-cols-2 gap-2 rounded-4xl border border-white/10 bg-white p-2 shadow-2xl">
+          {
+            heroAds.map((ad, i) => (
+              <img
+                src={ad.img.src}
+                width={ad.img.width}
+                height={ad.img.height}
+                alt={ad.alt}
+                loading="eager"
+                {...(i === 0 ? { fetchpriority: 'high' } : {})}
+                class:list={[
+                  'aspect-square w-full object-cover',
+                  i === 0
+                    ? 'rounded-tl-3xl'
+                    : i === 1
+                      ? 'rounded-tr-3xl'
+                      : i === 2
+                        ? 'rounded-bl-3xl'
+                        : 'rounded-br-3xl',
+                ]}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. KPIs ************************** -->
+
+  <section class="not-prose bg-white dark:bg-slate-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <ul class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 list-none">
+        {
+          kpis.map((k) => (
+            <li class={`rounded-2xl bg-linear-to-br ${k.color} p-6 text-white shadow-md`}>
+              <p class="text-3xl md:text-4xl font-extrabold">{k.value}</p>
+              <p class="mt-1 text-sm md:text-base font-medium text-white/90">{k.label}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <dl class="mt-10 grid gap-6 sm:grid-cols-3 text-center sm:text-left">
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Client</dt>
+          <dd class="mt-1 text-lg font-semibold">That's Handy — service-provider marketplace app, Bermuda</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Goal</dt>
+          <dd class="mt-1 text-lg font-semibold">Sign up service providers and build awareness on a small budget</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Channels</dt>
+          <dd class="mt-1 text-lg font-semibold">Meta lead, traffic, engagement and page-like campaigns</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 3. Challenge ********************* -->
+
+  <Features2
+    tagline="The challenge"
+    title="Launching a marketplace on a tiny budget"
+    subtitle="A new marketplace needs both sides at once: service providers to join and customers to book. That's Handy had a small island market and a budget of a few hundred dollars."
+    columns={3}
+    items={[
+      {
+        title: 'Two audiences',
+        description:
+          'Plumbers, painters, cleaners and other providers had to sign up, while customers needed to hear about the app.',
+        icon: 'tabler:users-group',
+      },
+      {
+        title: 'A small market',
+        description: 'Bermuda is a small, local audience, so the ads could not rely on huge reach to find people.',
+        icon: 'tabler:map-pin',
+      },
+      {
+        title: 'Very limited budget',
+        description: 'The whole account spent $751.83 across 11 campaigns, so every dollar had to show results.',
+        icon: 'tabler:currency-dollar',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-fuchsia-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Features2>
+
+  <!-- 4. Strategy ********************** -->
+
+  <Steps
+    tagline="The strategy"
+    title="How the campaigns were built and managed"
+    items={[
+      {
+        title: 'Lead forms for service providers',
+        description:
+          'Lead campaigns used Meta lead forms so plumbers and other providers could register their interest without leaving Facebook.',
+        icon: 'tabler:forms',
+      },
+      {
+        title: 'Role-specific ads',
+        description: '“Are you a plumber in Bermuda looking for plumbing jobs?” spoke directly to one trade at a time.',
+        icon: 'tabler:target-arrow',
+      },
+      {
+        title: 'Test, then copy what works',
+        description:
+          'The best lead campaign was duplicated and run again, with leads at $2.78 and $4.76 each on $100 budgets.',
+        icon: 'tabler:copy',
+      },
+      {
+        title: 'Cheap traffic to the app site',
+        description: 'A traffic campaign sent 223 people to thatshandy.app at $0.45 per link click.',
+        icon: 'tabler:click',
+      },
+      {
+        title: 'Page likes and engagement',
+        description: 'Page-like and post engagement campaigns grew the audience for future ads, from $0.62 per result.',
+        icon: 'tabler:thumb-up',
+      },
+      {
+        title: 'Friendly, branded creatives',
+        description:
+          'Bright illustrated ads explained how the app works: download, request a service, and let a provider do the job.',
+        icon: 'tabler:palette',
+      },
+    ]}
+  >
+    <Fragment slot="image">
+      <div class="flex h-full items-center justify-center">
+        <Image
+          src={shot('how-it-works')}
+          alt="How That's Handy works: download the app, request a service, no worries"
+          width={848}
+          height={373}
+          class="w-full h-auto rounded-md shadow-lg"
+        />
+      </div>
+    </Fragment>
+  </Steps>
+
+  <!-- 5. Results *********************** -->
+
+  <section id="results" class="not-prose bg-gray-50 dark:bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20 space-y-16">
+      <header class="text-center max-w-3xl mx-auto">
+        <p class="text-base font-bold uppercase tracking-wide text-primary">The results</p>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold font-heading">What the data shows</h2>
+        <p class="mt-4 text-lg text-muted">Screenshots straight from the That's Handy Meta Ads Manager account.</p>
+      </header>
+
+      <!-- Totals -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">81 leads from $752</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          Across 11 campaigns the account reached <strong>31,784 people</strong> with{' '}
+          <strong>309,342 impressions</strong> and produced <strong>81 leads</strong>.
+        </p>
+        <figure class={`${imgCard} mt-8`}>
+          <Image
+            src={shot('totals')}
+            alt="Account totals: $751 spend, 31K reach, 309K impressions, 81 leads"
+            width={1265}
+            height={145}
+            class="w-full h-auto"
+          />
+        </figure>
+      </div>
+
+      <!-- Campaigns -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">Campaign by campaign</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          Each campaign had its own objective, from lead forms to link clicks and page likes.
+        </p>
+        <figure class={`${imgCard} mt-8 overflow-x-auto`}>
+          <Image
+            src={shot('campaigns')}
+            alt="Meta Ads Manager campaigns: Leads Campaign 36 leads at $2.78, Traffic Campaign 223 link clicks at $0.45, Page Likes 24 at $2.05"
+            width={1258}
+            height={482}
+            class="w-full min-w-225 h-auto"
+          />
+        </figure>
+        <ul class="mt-6 grid gap-4 md:grid-cols-2">
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span><strong>Leads Campaign:</strong> 36 leads at $2.78 each for $100</span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span><strong>Leads Campaign (copy):</strong> 21 more leads at $4.76 each</span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span><strong>Traffic Campaign:</strong> 223 link clicks at $0.45 each</span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span><strong>Page Likes:</strong> 24 page likes at $2.05 each</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Creatives -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">Illustrated, on-brand creatives</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          Bright illustrations in the app's pink and purple, speaking to service providers and customers.
+        </p>
+        <ul class="mt-8 grid list-none gap-4 grid-cols-2 md:grid-cols-5">
+          {
+            creatives.map((c) => (
+              <li class={imgCard}>
+                <Image src={shot(c.name)} alt={c.alt} width={c.w} height={c.h} class="w-full h-auto" />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Takeaways ********************* -->
+
+  <Features2
+    tagline="Key takeaways"
+    title="Why it worked"
+    columns={3}
+    items={[
+      {
+        title: 'Small budgets can work',
+        description: 'Under $800 was enough to test several objectives and find leads at under $3 each.',
+        icon: 'tabler:coin',
+      },
+      {
+        title: 'Talk to one trade at a time',
+        description: 'Ads aimed at a specific trade, like plumbers, made the message feel personal and relevant.',
+        icon: 'tabler:target-arrow',
+      },
+      {
+        title: 'Double down on winners',
+        description: 'Copying the best lead campaign kept leads coming without starting from scratch.',
+        icon: 'tabler:copy',
+      },
+    ]}
+  />
+
+  <!-- 7. CTA *************************** -->
+
+  <CallToAction
+    title="Launching an app or marketplace?"
+    subtitle="I'll review your Meta Ads setup and show you how to get your first users and providers on a small budget."
+    actions={[auditCta]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-fuchsia-50 dark:bg-transparent"></div>
+    </Fragment>
+  </CallToAction>
+
+  <!-- 8. Contact *********************** -->
+
+  <ContactSection formTitle="Get in touch about Meta Ads for your app" />
+
+  <!-- 9. FAQ *************************** -->
+
+  <FAQs
+    tagline="FAQ"
+    title="Meta Ads on a small budget"
+    schema
+    items={[
+      {
+        title: 'Can Meta Ads work with a small budget?',
+        description:
+          "Yes. That's Handy spent $751.83 in total and got 81 leads, with the best campaign at $2.78 per lead.",
+      },
+      {
+        title: 'Which campaign objective should I use?',
+        description:
+          'It depends on the goal. Here lead campaigns found service providers, a traffic campaign sent visitors to the app site and page-like campaigns grew the audience.',
+      },
+      {
+        title: 'Can you target a small, local market?',
+        description: "Yes. That's Handy's campaigns focused on Bermuda, with ads written for local service providers.",
+      },
+      {
+        title: 'Do you design the ads too?',
+        description: "Yes. The illustrated That's Handy ads in this case study were part of the campaigns.",
+      },
+    ]}
+  />
+</Layout>

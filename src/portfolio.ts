@@ -125,6 +125,19 @@ export const portfolioProjects: Array<Project> = [
     href: getPermalink('/case-studies/onecontentpro'),
     linkText: 'Read the case study',
   },
+  {
+    title: "That's Handy",
+    description:
+      'Meta lead, traffic and engagement campaigns for a Bermuda service-provider marketplace app, on a small budget.',
+    image: {
+      src: '~/assets/images/portfolio/case-studies/thats-handy/thumbnail.webp',
+      alt: "That's Handy case study: 81 leads from Meta Ads from $2.78 per lead on a $752 budget",
+    },
+    tags: ['Home Services', 'Meta Ads'],
+    result: '81 leads from $2.78 each',
+    href: getPermalink('/case-studies/thats-handy'),
+    linkText: 'Read the case study',
+  },
 ];
 
 /*
@@ -222,6 +235,25 @@ export interface CaseStudy {
 }
 
 export const caseStudies: Array<CaseStudy> = [
+  {
+    client: "That's Handy",
+    subtitle: 'Service-provider marketplace app, Bermuda',
+    title: '81 leads on a $752 budget',
+    description:
+      'Facebook and Instagram campaigns for a Bermuda service-provider app, signing up local providers with leads from $2.78 each.',
+    href: getPermalink('/case-studies/thats-handy'),
+    image: {
+      src: '~/assets/images/portfolio/case-studies/thats-handy/thumbnail.webp',
+      alt: "That's Handy case study: 81 leads from Meta Ads from $2.78 per lead on a $752 budget",
+    },
+    industry: 'Home Services',
+    services: ['Meta Ads'],
+    tags: ['Home Services', 'Meta Ads', 'Lead Forms'],
+    stats: [
+      { value: '81', label: 'Leads' },
+      { value: '$2.78', label: 'Best cost per lead' },
+    ],
+  },
   {
     client: 'OneContentPro',
     subtitle: 'Content, blog & SEO writing agency',
