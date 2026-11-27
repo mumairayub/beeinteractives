@@ -12,7 +12,7 @@ export const headerData = {
         { text: 'Microsoft Ads', href: getPermalink('/microsoft-ads-services') },
       ],
     },
-    { text: 'About', href: getPermalink('/#about') },
+    { text: 'Portfolio', href: getPermalink('/portfolio') },
     {
       text: 'Case Studies',
       links: [
