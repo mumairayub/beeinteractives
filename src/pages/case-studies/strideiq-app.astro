@@ -68,6 +68,19 @@ const creatives = [
   },
 ];
 
+// iPhone screenshots from the StrideIQ App Store listing (600 x 1298).
+const shotDir = '~/assets/images/portfolio/case-studies/strideiq';
+const heroShots = [
+  { src: `${shotDir}/app-todays-workout.png`, alt: 'StrideIQ app: today’s run, planned for you' },
+  { src: `${shotDir}/app-in-ear-coach.png`, alt: 'StrideIQ app: a running coach in your ear with live voice cues' },
+  { src: `${shotDir}/app-progress.png`, alt: 'StrideIQ app: progress tracking screen' },
+];
+const strategyShots = [
+  { src: `${shotDir}/app-live-heart-rate.png`, alt: 'StrideIQ app: live heart rate screen' },
+  { src: `${shotDir}/app-training-plan.png`, alt: 'StrideIQ app: week-by-week training plan' },
+  { src: `${shotDir}/app-run-summary.png`, alt: 'StrideIQ app: run summary screen' },
+];
+
 const imgCard =
   'overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900';
 ---
@@ -101,7 +114,7 @@ const imgCard =
         <div class="mt-8 flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
           <a
             href="#contact"
-            class="inline-flex items-center gap-2 rounded-full bg-purple-600 px-8 py-4 text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-purple-600/30 transition hover:bg-purple-500"
+            class="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-purple-600 px-8 py-4 text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-purple-600/30 transition hover:bg-purple-500"
           >
             Get results like this
             <Icon name="tabler:arrow-right" class="h-5 w-5" />
@@ -110,7 +123,7 @@ const imgCard =
             href="https://www.strideiqapp.com/"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-4 py-4 text-base font-semibold text-slate-200 hover:text-white"
+            class="inline-flex items-center gap-2 whitespace-nowrap px-4 py-4 text-base font-semibold text-slate-200 hover:text-white"
           >
             strideiqapp.com
             <Icon name="tabler:external-link" class="h-5 w-5" />
@@ -119,7 +132,7 @@ const imgCard =
             href={appStoreUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-4 py-4 text-base font-semibold text-slate-200 hover:text-white"
+            class="inline-flex items-center gap-2 whitespace-nowrap px-4 py-4 text-base font-semibold text-slate-200 hover:text-white"
           >
             <Icon name="tabler:brand-apple" class="h-5 w-5" />
             App Store
@@ -133,16 +146,26 @@ const imgCard =
           aria-hidden="true"
         >
         </div>
-        <div class="relative overflow-hidden rounded-4xl border border-white/10 bg-white shadow-2xl">
-          <Image
-            src="~/assets/images/portfolio/case-studies/strideiq/creative-free-trial.png"
-            alt="StrideIQ Pro “Free for 2 months” Meta ad across Facebook Feed, Instagram feed, Stories, Marketplace and Reels"
-            width={1601}
-            height={569}
-            loading="eager"
-            fetchpriority="high"
-            class="w-full h-auto"
-          />
+        <!-- App Store screenshots, fanned: centre one in front, sides tilted behind -->
+        <div class="relative flex items-center justify-center py-6">
+          {
+            heroShots.map((s, i) => (
+              <Image
+                src={s.src}
+                alt={s.alt}
+                width={600}
+                height={1298}
+                loading="eager"
+                {...(i === 1 ? { fetchpriority: 'high' } : {})}
+                class:list={[
+                  'h-auto rounded-3xl shadow-2xl ring-1 ring-white/10',
+                  i === 1 ? 'relative z-10 w-[38%]' : 'w-[31%] opacity-90',
+                  i === 0 && 'mr-[-6%] -rotate-6 translate-y-4',
+                  i === 2 && 'ml-[-6%] rotate-6 translate-y-4',
+                ]}
+              />
+            ))
+          }
         </div>
       </div>
     </div>
@@ -257,14 +280,18 @@ const imgCard =
     ]}
   >
     <Fragment slot="image">
-      <div class="flex h-full items-center justify-center">
-        <Image
-          src="~/assets/images/portfolio/case-studies/strideiq/creative-in-ear-coaching.png"
-          alt="StrideIQ “Live In-Ear Coaching” Meta ad across Facebook and Instagram placements"
-          width={1625}
-          height={604}
-          class="w-full h-auto rounded-md shadow-lg"
-        />
+      <div class="flex h-full items-center justify-center gap-3">
+        {
+          strategyShots.map((s, i) => (
+            <Image
+              src={s.src}
+              alt={s.alt}
+              width={600}
+              height={1298}
+              class:list={['w-1/3 h-auto rounded-2xl shadow-lg', i === 1 && '-translate-y-4']}
+            />
+          ))
+        }
       </div>
     </Fragment>
   </Steps>
