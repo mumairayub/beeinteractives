@@ -159,6 +159,13 @@
 .dropdown:hover .dropdown-menu {
   display: block;
 }
+@media (width >= 64rem) {
+  .dropdown:focus .dropdown-menu-groups,
+  .dropdown:focus-within .dropdown-menu-groups,
+  .dropdown:hover .dropdown-menu-groups {
+    display: flex;
+  }
+}
 
 [astro-icon].icon-light > * {
   stroke-width: 1.2;
