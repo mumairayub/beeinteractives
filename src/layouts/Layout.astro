@@ -30,6 +30,17 @@ const { language, textDirection } = I18N;
 <!doctype html>
 <html lang={language} dir={textDirection} class="2xl:text-[20px]">
   <head>
+    <!-- Google tag (Google Tag Manager container GTM-MPQV979K). Keep only one Google tag per page. -->
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-MPQV979K"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        // Google's tag must push the `arguments` object itself, not an array.
+        // eslint-disable-next-line prefer-rest-params
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+    </script>
     <CommonMeta />
     <Favicons />
     <Font cssVariable="--font-inter" preload />
