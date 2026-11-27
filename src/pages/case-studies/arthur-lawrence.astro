@@ -1,0 +1,437 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+import { Icon } from 'astro-icon/components';
+import Image from '~/components/common/Image.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ContactSection from '~/components/widgets/ContactSection.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+
+// Creatives used in the hero collage.
+import fieldInspectorGreen from '~/assets/images/portfolio/case-studies/arthur-lawrence/field-inspector-green.png';
+import dubaiJobs from '~/assets/images/portfolio/case-studies/arthur-lawrence/dubai-jobs-2.png';
+import hiringTexas from '~/assets/images/portfolio/case-studies/arthur-lawrence/hiring-texas.png';
+import fieldInspectorPurple from '~/assets/images/portfolio/case-studies/arthur-lawrence/field-inspector-purple.png';
+
+const heroAds = [
+  {
+    img: fieldInspectorGreen,
+    alt: 'Arthur Lawrence hiring ad: Field Inspector Specialist, turn your car into extra cash',
+  },
+  { img: dubaiJobs, alt: 'Arthur Lawrence ad: latest jobs for Dubai, UAE' },
+  { img: hiringTexas, alt: 'Arthur Lawrence ad: we are hiring in Texas, USA' },
+  { img: fieldInspectorPurple, alt: 'Arthur Lawrence hiring ad: Field Inspector Specialist, fuel your earnings' },
+];
+
+/*
+ * Case study: Arthur Lawrence (https://arthurlawrence.net/), recruitment and staffing.
+ * All numbers come from the client's Meta Ads Manager screenshots ("Arthur Lawrence 2.0",
+ * Aug 25, 2020 – Sep 25, 2023) in src/assets/images/portfolio/case-studies/arthur-lawrence/.
+ * Account totals: $22K spend, 2,243K reach, 3,767K impressions, 4K leads.
+ */
+
+const metadata = {
+  title: 'Arthur Lawrence Meta Ads Case Study: 4K Leads, 2.24M Reach',
+  description:
+    'How Facebook and Instagram recruitment campaigns for Arthur Lawrence generated 4K leads and reached 2.24M people on $22K of ad spend, with leads from $3.53 each.',
+};
+
+const auditCta = { variant: 'primary' as const, text: 'Get a free Meta Ads audit', href: '#contact' };
+
+const kpis = [
+  { value: '4K', label: 'Leads', color: 'from-emerald-500 to-green-600' },
+  { value: '$3.53', label: 'Cost per lead (top campaign)', color: 'from-amber-400 to-orange-500' },
+  { value: '2.24M', label: 'People reached', color: 'from-rose-500 to-red-600' },
+  { value: '$22K', label: 'Ad spend managed', color: 'from-blue-500 to-blue-700' },
+];
+
+const creatives = [
+  {
+    name: 'field-inspector-green',
+    w: 343,
+    h: 342,
+    alt: 'Field Inspector Specialist hiring ad: turn your car into extra cash',
+  },
+  { name: 'field-inspector-purple', w: 342, h: 342, alt: 'Field Inspector Specialist hiring ad: fuel your earnings' },
+  { name: 'dubai-jobs-1', w: 253, h: 252, alt: 'Announcing latest jobs for Dubai, UAE: SAP and OT security roles' },
+  {
+    name: 'dubai-jobs-3',
+    w: 240,
+    h: 239,
+    alt: 'Announcing latest jobs for Dubai, UAE, Museum of the Future background',
+  },
+  { name: 'hiring-texas', w: 232, h: 232, alt: 'We are hiring in Texas, USA: Order Builder roles' },
+  { name: 'roi-start-career', w: 240, h: 239, alt: 'ROI Staffing: start your career today in light industrial roles' },
+  {
+    name: 'roi-hiring-fargo',
+    w: 234,
+    h: 234,
+    alt: 'ROI Staffing: we are hiring a Service Technician / Mechanic in Fargo, ND',
+  },
+  { name: 'dubai-jobs-2', w: 253, h: 252, alt: 'Announcing latest jobs for Dubai, UAE, Dubai Frame background' },
+];
+
+const shot = (name: string) => `~/assets/images/portfolio/case-studies/arthur-lawrence/${name}.png`;
+
+const imgCard =
+  'overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900';
+---
+
+<Layout metadata={metadata}>
+  <!-- 1. Hero ************************** -->
+
+  <section class="relative overflow-hidden bg-slate-950 text-white not-prose">
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute -top-40 -left-40 h-130 w-130 rounded-full bg-red-600/25 blur-3xl"></div>
+      <div class="absolute -bottom-48 right-0 h-140 w-140 rounded-full bg-blue-600/25 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24 grid gap-12 lg:grid-cols-2 items-center">
+      <div class="text-center lg:text-left">
+        <p
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs sm:text-sm font-semibold uppercase tracking-widest text-red-300"
+        >
+          <Icon name="tabler:users" class="h-4 w-4" />
+          Case study · Recruitment · Meta Ads
+        </p>
+        <h1 class="mt-6 font-heading font-extrabold leading-tight tracking-tight text-4xl sm:text-5xl xl:text-6xl">
+          Arthur Lawrence: <span class="bg-linear-to-r from-red-400 to-blue-400 bg-clip-text text-transparent"
+            >4K leads</span
+          > from Meta Ads
+        </h1>
+        <p class="mt-6 max-w-xl mx-auto lg:mx-0 text-lg text-slate-300">
+          How I ran Facebook and Instagram recruitment campaigns for Arthur Lawrence across the US and the Middle East,
+          reaching 2.24M people and generating leads from{' '}
+          <strong class="text-white">$3.53 each</strong>.
+        </p>
+        <div
+          class="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-center gap-x-4 gap-y-0 justify-center lg:justify-start"
+        >
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-red-600 px-8 py-4 text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-red-600/30 transition hover:bg-red-500"
+          >
+            Get results like this
+            <Icon name="tabler:arrow-right" class="h-5 w-5" />
+          </a>
+          <a
+            href="https://arthurlawrence.net/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 whitespace-nowrap px-4 py-4 text-base font-semibold text-slate-200 hover:text-white"
+          >
+            arthurlawrence.net
+            <Icon name="tabler:external-link" class="h-5 w-5" />
+          </a>
+        </div>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-2xl">
+        <div
+          class="absolute -inset-3 rounded-4xl bg-linear-to-br from-red-500 via-red-600 to-blue-500 opacity-40 blur-xl"
+          aria-hidden="true"
+        >
+        </div>
+        <!-- Creative collage: four square ads, shown whole -->
+        <div class="relative grid grid-cols-2 gap-2 rounded-4xl border border-white/10 bg-white p-2 shadow-2xl">
+          {
+            heroAds.map((ad, i) => (
+              <img
+                src={ad.img.src}
+                width={ad.img.width}
+                height={ad.img.height}
+                alt={ad.alt}
+                loading="eager"
+                {...(i === 0 ? { fetchpriority: 'high' } : {})}
+                class:list={[
+                  'aspect-square w-full object-cover',
+                  i === 0
+                    ? 'rounded-tl-3xl'
+                    : i === 1
+                      ? 'rounded-tr-3xl'
+                      : i === 2
+                        ? 'rounded-bl-3xl'
+                        : 'rounded-br-3xl',
+                ]}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. KPIs ************************** -->
+
+  <section class="not-prose bg-white dark:bg-slate-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <ul class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 list-none">
+        {
+          kpis.map((k) => (
+            <li class={`rounded-2xl bg-linear-to-br ${k.color} p-6 text-white shadow-md`}>
+              <p class="text-3xl md:text-4xl font-extrabold">{k.value}</p>
+              <p class="mt-1 text-sm md:text-base font-medium text-white/90">{k.label}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <dl class="mt-10 grid gap-6 sm:grid-cols-3 text-center sm:text-left">
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Client</dt>
+          <dd class="mt-1 text-lg font-semibold">Arthur Lawrence — recruitment & staffing (US and Middle East)</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Goal</dt>
+          <dd class="mt-1 text-lg font-semibold">A steady flow of candidate and business leads at a low cost</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Channels</dt>
+          <dd class="mt-1 text-lg font-semibold">Meta lead, conversion and engagement campaigns</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 3. Challenge ********************* -->
+
+  <Features2
+    tagline="The challenge"
+    title="Many roles, many markets, one budget"
+    subtitle="Arthur Lawrence recruits for very different roles, from field inspectors in the US to SAP consultants in Dubai. Each one needed the right candidates quickly, without the budget being spread too thin."
+    columns={3}
+    items={[
+      {
+        title: 'Very different audiences',
+        description:
+          'Gig-style field roles, light industrial jobs, IT and SAP specialists and healthcare roles all needed their own message.',
+        icon: 'tabler:users-group',
+      },
+      {
+        title: 'Two regions',
+        description: 'Campaigns ran for roles in the United States and for jobs in Dubai, UAE.',
+        icon: 'tabler:world',
+      },
+      {
+        title: 'Cost per candidate',
+        description:
+          'Recruitment only works if leads stay cheap, so each campaign had to keep its cost per lead low over time.',
+        icon: 'tabler:currency-dollar',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-red-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Features2>
+
+  <!-- 4. Strategy ********************** -->
+
+  <Steps
+    tagline="The strategy"
+    title="How the account was built and managed"
+    items={[
+      {
+        title: 'On-Facebook lead forms',
+        description:
+          'Most recruitment campaigns used Meta lead forms, so candidates could apply without leaving Facebook or Instagram.',
+        icon: 'tabler:forms',
+      },
+      {
+        title: 'One campaign per role or market',
+        description:
+          'Separate campaigns for LI roles, Field Inspector Specialists, Dubai jobs, hospital roles and more, each with its own budget.',
+        icon: 'tabler:layout-grid',
+      },
+      {
+        title: 'Role-specific creatives',
+        description:
+          'Every ad named the role, location and key requirements, like “Field Inspector Specialist, multiple locations, part-time role”.',
+        icon: 'tabler:photo',
+      },
+      {
+        title: 'The right objective for each goal',
+        description:
+          'Lead campaigns for applicants, conversion campaigns for website registrations and engagement campaigns for awareness.',
+        icon: 'tabler:target-arrow',
+      },
+      {
+        title: 'Long-running winners',
+        description: 'The best campaign, LI Roles, ran from 2022 to 2023 and delivered 2,373 leads at $3.53 each.',
+        icon: 'tabler:trending-up',
+      },
+      {
+        title: 'Results tracked per campaign',
+        description: 'Cost per lead, reach and spend were tracked for each campaign to decide where budget should go.',
+        icon: 'tabler:chart-dots',
+      },
+    ]}
+  >
+    <Fragment slot="image">
+      <div class="flex h-full items-center justify-center">
+        <Image
+          src={shot('dubai-jobs-3')}
+          alt="Arthur Lawrence ad: latest jobs for Dubai, UAE"
+          width={240}
+          height={239}
+          class="w-full max-w-md h-auto rounded-2xl shadow-lg"
+        />
+      </div>
+    </Fragment>
+  </Steps>
+
+  <!-- 5. Results *********************** -->
+
+  <section id="results" class="not-prose bg-gray-50 dark:bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20 space-y-16">
+      <header class="text-center max-w-3xl mx-auto">
+        <p class="text-base font-bold uppercase tracking-wide text-primary">The results</p>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold font-heading">What the data shows</h2>
+        <p class="mt-4 text-lg text-muted">Screenshots straight from the Arthur Lawrence Meta Ads Manager account.</p>
+      </header>
+
+      <!-- Totals -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">4K leads from $22K</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          From August 2020 to September 2023 the account reached <strong>2.24M people</strong> with
+          <strong>3.77M impressions</strong> and produced <strong>4K leads</strong>.
+        </p>
+        <figure class={`${imgCard} mt-8`}>
+          <Image
+            src={shot('totals')}
+            alt="Account totals: $22K spend, 2,243K reach, 3,767K impressions, 4K leads"
+            width={1251}
+            height={143}
+            class="w-full h-auto"
+          />
+        </figure>
+      </div>
+
+      <!-- Campaigns -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">Low-cost leads, campaign by campaign</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          Lead campaigns for different roles consistently delivered leads for under $5 each.
+        </p>
+        <figure class={`${imgCard} mt-8 overflow-x-auto`}>
+          <Image
+            src={shot('campaigns')}
+            alt="Meta Ads Manager campaigns: LI Roles 2,373 leads at $3.53, Field Inspector Specialist 404 leads at $4.86, Hospital 382 leads at $3.60, Coca Cola 117 leads at $2.12"
+            width={1251}
+            height={536}
+            class="w-full min-w-225 h-auto"
+          />
+        </figure>
+        <ul class="mt-6 grid gap-4 md:grid-cols-2">
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span><strong>LI Roles:</strong> 2,373 leads at $3.53 each, reaching 193,690 people</span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span><strong>Field Inspector Specialist:</strong> 404 leads at $4.86 each</span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span><strong>Hospital:</strong> 382 leads at $3.60 each</span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span><strong>Coca Cola:</strong> 117 leads at $2.12 each</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Creatives -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">Recruitment creatives</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          Ads for Arthur Lawrence and ROI Staffing roles in the US and Dubai, each naming the role, location and how to
+          apply.
+        </p>
+        <ul class="mt-8 grid list-none gap-4 grid-cols-2 md:grid-cols-4">
+          {
+            creatives.map((c) => (
+              <li class={imgCard}>
+                <Image src={shot(c.name)} alt={c.alt} width={c.w} height={c.h} class="w-full h-auto" />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Takeaways ********************* -->
+
+  <Features2
+    tagline="Key takeaways"
+    title="Why it worked"
+    columns={3}
+    items={[
+      {
+        title: 'Apply without leaving',
+        description: 'Lead forms on Facebook and Instagram made applying quick, which kept the cost per lead low.',
+        icon: 'tabler:forms',
+      },
+      {
+        title: 'Specific ads for specific roles',
+        description:
+          'Naming the role, location and requirements attracted the right candidates and filtered out the rest.',
+        icon: 'tabler:target-arrow',
+      },
+      {
+        title: 'Keep what works',
+        description: 'The best campaigns kept running, so budget went to what was already producing leads.',
+        icon: 'tabler:trending-up',
+      },
+    ]}
+  />
+
+  <!-- 7. CTA *************************** -->
+
+  <CallToAction
+    title="Need more candidates, for less?"
+    subtitle="I'll review your Meta Ads and show you how to fill roles faster with lower-cost leads."
+    actions={[auditCta]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-red-50 dark:bg-transparent"></div>
+    </Fragment>
+  </CallToAction>
+
+  <!-- 8. Contact *********************** -->
+
+  <ContactSection formTitle="Get in touch about Meta Ads for recruitment" />
+
+  <!-- 9. FAQ *************************** -->
+
+  <FAQs
+    tagline="FAQ"
+    title="Meta Ads for recruitment"
+    schema
+    items={[
+      {
+        title: 'Do Meta Ads work for recruitment?',
+        description:
+          'Yes. For Arthur Lawrence, Facebook and Instagram campaigns produced 4K leads and reached 2.24M people on $22K of ad spend.',
+      },
+      {
+        title: 'What does a recruitment lead cost on Meta?',
+        description:
+          'It depends on the role and market. In this account, lead campaigns ranged from $2.12 to $4.86 per lead, with the biggest campaign at $3.53.',
+      },
+      {
+        title: 'Can you run campaigns for jobs in different countries?',
+        description: 'Yes. This account ran campaigns for roles across the United States and for jobs in Dubai, UAE.',
+      },
+      {
+        title: 'Should I use lead forms or send people to my website?',
+        description:
+          'Lead forms usually give cheaper leads because people apply without leaving Facebook. Website campaigns suit roles that need a full application.',
+      },
+    ]}
+  />
+</Layout>

@@ -30,6 +30,7 @@ export const headerData = {
           links: [
             { text: 'StrideIQ App', href: getPermalink('/case-studies/strideiq-app') },
             { text: 'BioTherm Solutions', href: getPermalink('/case-studies/biotherm-solutions') },
+            { text: 'Arthur Lawrence', href: getPermalink('/case-studies/arthur-lawrence') },
           ],
         },
         { text: 'All case studies →', href: getPermalink('/case-studies') },

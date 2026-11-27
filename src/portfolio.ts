@@ -99,6 +99,19 @@ export const portfolioProjects: Array<Project> = [
     href: getPermalink('/case-studies/xperti'),
     linkText: 'Read the case study',
   },
+  {
+    title: 'Arthur Lawrence',
+    description:
+      'Facebook and Instagram recruitment campaigns for roles in the US and Dubai, using lead forms and role-specific creatives.',
+    image: {
+      src: '~/assets/images/portfolio/case-studies/arthur-lawrence/thumbnail.webp',
+      alt: 'Arthur Lawrence case study: 4K leads from Meta Ads, 2.24M people reached on $22K ad spend',
+    },
+    tags: ['Recruitment', 'Meta Ads'],
+    result: '4K leads, 2.24M people reached',
+    href: getPermalink('/case-studies/arthur-lawrence'),
+    linkText: 'Read the case study',
+  },
 ];
 
 /*
@@ -196,6 +209,25 @@ export interface CaseStudy {
 }
 
 export const caseStudies: Array<CaseStudy> = [
+  {
+    client: 'Arthur Lawrence',
+    subtitle: 'Recruitment & staffing, US and Middle East',
+    title: '4K leads from Meta Ads',
+    description:
+      'Facebook and Instagram recruitment campaigns for roles in the US and Dubai, reaching 2.24M people with leads from $3.53 each.',
+    href: getPermalink('/case-studies/arthur-lawrence'),
+    image: {
+      src: '~/assets/images/portfolio/case-studies/arthur-lawrence/thumbnail.webp',
+      alt: 'Arthur Lawrence case study: 4K leads from Meta Ads, 2.24M people reached on $22K ad spend',
+    },
+    industry: 'Recruitment',
+    services: ['Meta Ads'],
+    tags: ['Recruitment', 'Meta Ads', 'Lead Forms'],
+    stats: [
+      { value: '4K', label: 'Leads' },
+      { value: '2.24M', label: 'People reached' },
+    ],
+  },
   {
     client: 'Xperti',
     subtitle: 'Tech talent hub for Java & software developers',
