@@ -393,6 +393,8 @@ export interface Gallery extends Omit<Headline, 'classes'>, Widget {
   columns?: 2 | 3 | 4;
   /** Open images in a native <dialog> viewer. */
   lightbox?: boolean;
+  /** Optional button shown below the grid, e.g. a link to a page with more images. */
+  callToAction?: CallToAction;
 }
 
 export interface Project {

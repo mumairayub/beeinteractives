@@ -14,7 +14,7 @@ import Features3 from '~/components/widgets/Features3.astro';
 import ClientLogos from '~/components/widgets/ClientLogos.astro';
 import ContactSection from '~/components/widgets/ContactSection.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
-import { portfolioProjects, adCreatives, HOME_PROJECT_COUNT } from '~/portfolio';
+import { portfolioProjects, adCreatives, HOME_PROJECT_COUNT, HOME_CREATIVE_COUNT } from '~/portfolio';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE, METADATA, I18N } from 'astrowind:config';
 import favIconSvg from '~/assets/favicons/favicon.svg';
@@ -59,7 +59,7 @@ const structuredData = [
   },
 ];
 
-const ads = adCreatives;
+const ads = adCreatives.slice(0, HOME_CREATIVE_COUNT);
 ---
 
 <Layout metadata={metadata}>
@@ -277,8 +277,14 @@ const ads = adCreatives;
     tagline="Portfolio"
     title="Ad creatives & social media"
     subtitle="A selection of ads and social posts from my campaigns. Click any image to enlarge it."
-    columns={4}
+    columns={3}
     images={ads}
+    callToAction={{
+      text: 'View more creatives',
+      href: getPermalink('/social-media-creatives'),
+      variant: 'primary',
+      icon: 'tabler:arrow-right',
+    }}
   />
 
   <!-- 8. Comparison ******************** -->

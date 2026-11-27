@@ -11,6 +11,9 @@ import type { Project } from './types';
 
 export const HOME_PROJECT_COUNT = 6;
 
+/* The home page and /portfolio show the first HOME_CREATIVE_COUNT ad creatives; /social-media-creatives shows them all. */
+export const HOME_CREATIVE_COUNT = 9;
+
 export const portfolioProjects: Array<Project> = [
   {
     title: 'Family Medicine Austin',

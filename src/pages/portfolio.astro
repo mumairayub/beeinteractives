@@ -5,7 +5,8 @@ import Projects from '~/components/widgets/Projects.astro';
 import Gallery from '~/components/widgets/Gallery.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import ContactSection from '~/components/widgets/ContactSection.astro';
-import { portfolioProjects, adCreatives } from '~/portfolio';
+import { getPermalink } from '~/utils/permalinks';
+import { portfolioProjects, adCreatives, HOME_CREATIVE_COUNT } from '~/portfolio';
 
 /*
  * Full portfolio. Projects and ad creatives are listed in src/portfolio.ts;
@@ -41,8 +42,14 @@ const metadata = {
     tagline="Creatives"
     title="Ad creatives & social media"
     subtitle="A selection of ads and social posts from my campaigns. Click any image to enlarge it."
-    columns={4}
-    images={adCreatives}
+    columns={3}
+    images={adCreatives.slice(0, HOME_CREATIVE_COUNT)}
+    callToAction={{
+      text: 'View more creatives',
+      href: getPermalink('/social-media-creatives'),
+      variant: 'primary',
+      icon: 'tabler:arrow-right',
+    }}
   />
 
   <!-- CTA ****************************** -->

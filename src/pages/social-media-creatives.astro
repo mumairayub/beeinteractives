@@ -1,0 +1,52 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+import Gallery from '~/components/widgets/Gallery.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ContactSection from '~/components/widgets/ContactSection.astro';
+import { getPermalink } from '~/utils/permalinks';
+import { adCreatives } from '~/portfolio';
+
+/*
+ * All ad and social media creatives. They are listed in `adCreatives` in
+ * src/portfolio.ts; add new entries there and they appear here automatically.
+ */
+
+const metadata = {
+  title: 'Social Media Creatives',
+  description:
+    'Ad and social media creatives by Umair Ayub for recruitment, healthcare, education, SEO and publishing brands across Facebook, Instagram and Google.',
+};
+---
+
+<Layout metadata={metadata}>
+  <!-- Creatives ************************ -->
+
+  <Gallery
+    id="creatives"
+    tagline="Portfolio"
+    title="Social media creatives"
+    subtitle="Ads and social posts I have designed for my clients' campaigns. Click any image to enlarge it."
+    columns={4}
+    images={adCreatives}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Gallery>
+
+  <!-- CTA ****************************** -->
+
+  <CallToAction
+    title="Need creatives that get clicks?"
+    subtitle="See the campaigns behind these designs, or get in touch about ads for your brand."
+    actions={[
+      { variant: 'primary', text: 'Get a free PPC audit', href: '#contact' },
+      { variant: 'secondary', text: 'View marketing projects', href: getPermalink('/portfolio') },
+    ]}
+  />
+
+  <!-- Contact ************************** -->
+
+  <ContactSection formTitle="Get in touch about your ad creatives" />
+</Layout>

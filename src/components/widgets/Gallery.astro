@@ -1,6 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import Image from '~/components/common/Image.astro';
+import Button from '~/components/ui/Button.astro';
 import Headline from '~/components/ui/Headline.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import type { Gallery as Props } from '~/types';
@@ -16,6 +17,7 @@ const {
   images = [],
   columns = 3,
   lightbox = true,
+  callToAction,
 
   id,
   isDark = false,
@@ -110,6 +112,13 @@ const columnsClass =
       )
     }
   </aw-gallery>
+  {
+    callToAction && (
+      <div class="mt-8 flex justify-center md:mt-12">
+        <Button {...callToAction} />
+      </div>
+    )
+  }
 </WidgetWrapper>
 
 <script>
