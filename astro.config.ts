@@ -31,6 +31,15 @@ export default defineConfig({
   output: 'static',
   adapter: vercel(),
 
+  // Blog posts live under /blog/<slug> (see apps.blog.post.permalink in
+  // src/config.yaml). Old root-level post URLs redirect permanently.
+  redirects: {
+    '/google-ai-max-google-ads-costs': {
+      status: 301,
+      destination: '/blog/google-ai-max-google-ads-costs',
+    },
+  },
+
   // Prefetch links as they enter the viewport for snappier navigations
   // (works together with <ClientRouter />, which enables prefetch by default).
   prefetch: {
