@@ -112,6 +112,19 @@ export const portfolioProjects: Array<Project> = [
     href: getPermalink('/case-studies/arthur-lawrence'),
     linkText: 'Read the case study',
   },
+  {
+    title: 'OneContentPro',
+    description:
+      'Google Search, Display and remarketing campaigns for a content and blog writing agency, with seasonal offers.',
+    image: {
+      src: '~/assets/images/portfolio/case-studies/onecontentpro/thumbnail.webp',
+      alt: 'OneContentPro case study: 990 leads from Google Ads, 10.9K clicks and 3.67M impressions',
+    },
+    tags: ['Content Services', 'Google Ads'],
+    result: '990 leads from 10.9K clicks',
+    href: getPermalink('/case-studies/onecontentpro'),
+    linkText: 'Read the case study',
+  },
 ];
 
 /*
@@ -209,6 +222,25 @@ export interface CaseStudy {
 }
 
 export const caseStudies: Array<CaseStudy> = [
+  {
+    client: 'OneContentPro',
+    subtitle: 'Content, blog & SEO writing agency',
+    title: '990 leads from Google Ads',
+    description:
+      'Google Search, Display and remarketing campaigns for a content and blog writing agency, turning 3.67M impressions into 990 leads.',
+    href: getPermalink('/case-studies/onecontentpro'),
+    image: {
+      src: '~/assets/images/portfolio/case-studies/onecontentpro/thumbnail.webp',
+      alt: 'OneContentPro case study: 990 leads from Google Ads, 10.9K clicks and 3.67M impressions',
+    },
+    industry: 'Content Services',
+    services: ['Google Ads'],
+    tags: ['Content Services', 'Search', 'Remarketing'],
+    stats: [
+      { value: '990', label: 'Leads' },
+      { value: '10.9K', label: 'Clicks' },
+    ],
+  },
   {
     client: 'ROI Staffing',
     subtitle: 'Recruitment & staffing, US and Middle East',

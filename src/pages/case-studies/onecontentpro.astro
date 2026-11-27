@@ -1,0 +1,453 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+import { Icon } from 'astro-icon/components';
+import Image from '~/components/common/Image.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ContactSection from '~/components/widgets/ContactSection.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+
+// Creatives used in the hero collage.
+import halloween from '~/assets/images/portfolio/case-studies/onecontentpro/halloween-offer.png';
+import seoNumberOne from '~/assets/images/portfolio/case-studies/onecontentpro/seo-number-one.png';
+import womensDay from '~/assets/images/portfolio/case-studies/onecontentpro/womens-day-offer.png';
+import easter from '~/assets/images/portfolio/case-studies/onecontentpro/easter-sale.png';
+
+const heroAds = [
+  { img: seoNumberOne, alt: 'OneContentPro ad: want to be #1 on Google? Get a quote' },
+  { img: halloween, alt: 'OneContentPro Halloween offer: 70% off all services' },
+  { img: womensDay, alt: "OneContentPro Women's Day special: 70% off, limited time" },
+  { img: easter, alt: 'OneContentPro Easter sale: up to 70% off' },
+];
+
+/*
+ * Case study: OneContentPro (https://www.onecontentpro.com/), content and blog writing agency.
+ * All numbers come from the client's Google Ads account screenshots
+ * (Dec 20, 2021 – Nov 28, 2022) in src/assets/images/portfolio/case-studies/onecontentpro/.
+ * Overview: $28.3K cost, 3.67M impressions, 10.9K clicks, 990 conversions.
+ * Average CPC ≈ $28.3K / 10.9K ≈ $2.60; cost per lead ≈ $28.3K / 990 ≈ $29.
+ */
+
+const metadata = {
+  title: 'OneContentPro Google Ads Case Study: 990 Leads, 3.67M Impressions',
+  description:
+    'How Google Search, Display and remarketing campaigns for OneContentPro, a content and blog writing agency, generated 990 leads from 10.9K clicks and 3.67M impressions.',
+};
+
+const auditCta = { variant: 'primary' as const, text: 'Get a free Google Ads audit', href: '#contact' };
+
+const kpis = [
+  { value: '990', label: 'Leads', color: 'from-emerald-500 to-green-600' },
+  { value: '10.9K', label: 'Clicks', color: 'from-amber-400 to-orange-500' },
+  { value: '3.67M', label: 'Impressions', color: 'from-rose-500 to-red-600' },
+  { value: '$28.3K', label: 'Ad spend managed', color: 'from-blue-500 to-blue-700' },
+];
+
+const creatives = [
+  { name: 'halloween-offer', w: 353, h: 353, alt: 'OneContentPro Halloween offer: 70% off all services' },
+  { name: 'seo-number-one', w: 303, h: 303, alt: 'OneContentPro ad: want to be #1 on Google?' },
+  { name: 'womens-day-offer', w: 305, h: 303, alt: "OneContentPro Women's Day special: 70% off" },
+  { name: 'easter-sale', w: 297, h: 297, alt: 'OneContentPro Easter sale: up to 70% off' },
+  { name: 'memorial-day-sale', w: 297, h: 297, alt: 'OneContentPro Memorial Day sale: up to 70% off' },
+];
+
+const shot = (name: string) => `~/assets/images/portfolio/case-studies/onecontentpro/${name}.png`;
+
+const imgCard =
+  'overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900';
+---
+
+<Layout metadata={metadata}>
+  <!-- 1. Hero ************************** -->
+
+  <section class="relative overflow-hidden bg-slate-950 text-white not-prose">
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute -top-40 -left-40 h-130 w-130 rounded-full bg-sky-500/25 blur-3xl"></div>
+      <div class="absolute -bottom-48 right-0 h-140 w-140 rounded-full bg-blue-600/25 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24 grid gap-12 lg:grid-cols-2 items-center">
+      <div class="text-center lg:text-left">
+        <p
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs sm:text-sm font-semibold uppercase tracking-widest text-sky-300"
+        >
+          <Icon name="tabler:pencil" class="h-4 w-4" />
+          Case study · Content services · Google Ads
+        </p>
+        <h1 class="mt-6 font-heading font-extrabold leading-tight tracking-tight text-4xl sm:text-5xl xl:text-6xl">
+          OneContentPro: <span class="bg-linear-to-r from-sky-400 to-blue-400 bg-clip-text text-transparent"
+            >990 leads</span
+          > from Google Ads
+        </h1>
+        <p class="mt-6 max-w-xl mx-auto lg:mx-0 text-lg text-slate-300">
+          How I ran Google Search, Display and remarketing campaigns for a content and blog writing agency, turning{' '}
+          <strong class="text-white">3.67M impressions</strong> and 10.9K clicks into 990 leads.
+        </p>
+        <div
+          class="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-center gap-x-4 gap-y-0 justify-center lg:justify-start"
+        >
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-sky-600 px-8 py-4 text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-sky-600/30 transition hover:bg-sky-500"
+          >
+            Get results like this
+            <Icon name="tabler:arrow-right" class="h-5 w-5" />
+          </a>
+          <a
+            href="https://www.onecontentpro.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 whitespace-nowrap px-4 py-4 text-base font-semibold text-slate-200 hover:text-white"
+          >
+            onecontentpro.com
+            <Icon name="tabler:external-link" class="h-5 w-5" />
+          </a>
+        </div>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-2xl">
+        <div
+          class="absolute -inset-3 rounded-4xl bg-linear-to-br from-sky-500 via-blue-600 to-sky-400 opacity-40 blur-xl"
+          aria-hidden="true"
+        >
+        </div>
+        <!-- Creative collage: four square ads, shown whole -->
+        <div class="relative grid grid-cols-2 gap-2 rounded-4xl border border-white/10 bg-white p-2 shadow-2xl">
+          {
+            heroAds.map((ad, i) => (
+              <img
+                src={ad.img.src}
+                width={ad.img.width}
+                height={ad.img.height}
+                alt={ad.alt}
+                loading="eager"
+                {...(i === 0 ? { fetchpriority: 'high' } : {})}
+                class:list={[
+                  'aspect-square w-full object-cover',
+                  i === 0
+                    ? 'rounded-tl-3xl'
+                    : i === 1
+                      ? 'rounded-tr-3xl'
+                      : i === 2
+                        ? 'rounded-bl-3xl'
+                        : 'rounded-br-3xl',
+                ]}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. KPIs ************************** -->
+
+  <section class="not-prose bg-white dark:bg-slate-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <ul class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 list-none">
+        {
+          kpis.map((k) => (
+            <li class={`rounded-2xl bg-linear-to-br ${k.color} p-6 text-white shadow-md`}>
+              <p class="text-3xl md:text-4xl font-extrabold">{k.value}</p>
+              <p class="mt-1 text-sm md:text-base font-medium text-white/90">{k.label}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <dl class="mt-10 grid gap-6 sm:grid-cols-3 text-center sm:text-left">
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Client</dt>
+          <dd class="mt-1 text-lg font-semibold">OneContentPro — content, blog and SEO writing agency</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Goal</dt>
+          <dd class="mt-1 text-lg font-semibold">Leads for blog writing, content writing and SEO services</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Channels</dt>
+          <dd class="mt-1 text-lg font-semibold">Google Search, search partners, Display & remarketing</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 3. Challenge ********************* -->
+
+  <Features2
+    tagline="The challenge"
+    title="Selling writing services against free tools"
+    subtitle="Many people searching for writing help want a free tool or a quick fix, not an agency. OneContentPro needed leads from businesses ready to pay for content."
+    columns={3}
+    items={[
+      {
+        title: 'Mixed search intent',
+        description:
+          'Searches like “paragraph rewriter” and “cover letter” attract people looking for free tools as well as buyers.',
+        icon: 'tabler:search',
+      },
+      {
+        title: 'A crowded market',
+        description:
+          'Content and blog writing agencies compete for the same keywords, which pushes up search click costs.',
+        icon: 'tabler:users-group',
+      },
+      {
+        title: 'Staying top of mind',
+        description: 'Most visitors do not buy on their first visit, so the brand had to stay visible after they left.',
+        icon: 'tabler:eye',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-sky-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Features2>
+
+  <!-- 4. Strategy ********************** -->
+
+  <Steps
+    tagline="The strategy"
+    title="How the account was built and managed"
+    items={[
+      {
+        title: 'Service-focused search campaigns',
+        description:
+          'Search campaigns targeted keywords like “blog writers”, “content creation”, “blog posts writing” and “write a blog”.',
+        icon: 'tabler:search',
+      },
+      {
+        title: 'Ad copy matched to each service',
+        description:
+          'Ads such as “Custom Blog Writing Service | Expert Blog Writing Service” linked straight to the matching service page.',
+        icon: 'tabler:ad',
+      },
+      {
+        title: 'Display remarketing',
+        description:
+          'A remarketing campaign with the “Scale your content creation seamlessly” ad followed up with people who had already visited.',
+        icon: 'tabler:repeat',
+      },
+      {
+        title: 'Seasonal offers',
+        description:
+          'Halloween, Easter, Women’s Day and Memorial Day creatives promoted up to 70% off to bring visitors back.',
+        icon: 'tabler:calendar-event',
+      },
+      {
+        title: 'Search partners and Display for reach',
+        description:
+          'Display clicks cost $0.64 on average against $4.57 on Google Search, adding cheap reach alongside high-intent search.',
+        icon: 'tabler:coin',
+      },
+      {
+        title: 'Conversion tracking',
+        description: 'Leads were tracked as conversions, so the account was judged on enquiries, not just clicks.',
+        icon: 'tabler:chart-dots',
+      },
+    ]}
+  >
+    <Fragment slot="image">
+      <div class="flex h-full items-center justify-center">
+        <Image
+          src={shot('search-ad')}
+          alt="OneContentPro search ad: Custom Blog Writing Service, 35,436 impressions, 1,031 clicks, 2.91% CTR"
+          width={363}
+          height={358}
+          class="w-full max-w-md h-auto rounded-2xl border border-gray-200 shadow-lg"
+        />
+      </div>
+    </Fragment>
+  </Steps>
+
+  <!-- 5. Results *********************** -->
+
+  <section id="results" class="not-prose bg-gray-50 dark:bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20 space-y-16">
+      <header class="text-center max-w-3xl mx-auto">
+        <p class="text-base font-bold uppercase tracking-wide text-primary">The results</p>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold font-heading">What the data shows</h2>
+        <p class="mt-4 text-lg text-muted">Screenshots straight from the OneContentPro Google Ads account.</p>
+      </header>
+
+      <!-- Overview -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">990 leads in under a year</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          From December 2021 to November 2022 the account spent <strong>$28.3K</strong> for
+          <strong>10.9K clicks</strong> and <strong>3.67M impressions</strong>, producing <strong>990 leads</strong>.
+        </p>
+        <figure class={`${imgCard} mt-8`}>
+          <Image
+            src={shot('performance-overview')}
+            alt="OneContentPro Google Ads overview: $28.3K cost, 3.67M impressions, 10.9K clicks and 990 conversions"
+            width={1254}
+            height={435}
+            class="w-full h-auto"
+          />
+        </figure>
+      </div>
+
+      <!-- Keywords & searches -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">Keywords around writing services</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          The top keywords covered blog writing and content creation, and searches spanned blogs, articles, rewriting
+          and SEO.
+        </p>
+        <div class="mt-8 grid gap-6 md:grid-cols-2 items-start">
+          <figure class={imgCard}>
+            <Image
+              src={shot('keywords')}
+              alt="Keywords: blog writers 322 clicks, content creation 249 clicks at 6.64% CTR, resume cover letter 449 clicks at 5.11% CTR"
+              width={404}
+              height={345}
+              class="w-full h-auto"
+            />
+          </figure>
+          <figure class={imgCard}>
+            <Image
+              src={shot('searches')}
+              alt="Top searches: cover letter, business proposal, freelance writing, blogging, blog writing, article writing, content writing, seo"
+              width={404}
+              height={362}
+              class="w-full h-auto"
+            />
+          </figure>
+        </div>
+        <ul class="mt-6 grid gap-4 md:grid-cols-3">
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span>“content creation”: <strong>6.64% CTR</strong></span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span>“resume cover letter”: 449 clicks at a 5.11% CTR</span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span>Blog writing search ad: 1,031 clicks at a 2.91% CTR</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Networks & display -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">Search for intent, Display for reach</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          Google Search took most of the budget, while Display delivered nearly half the clicks at a fraction of the
+          cost and the remarketing ad reached over 1.6M impressions.
+        </p>
+        <div class="mt-8 grid gap-6 md:grid-cols-2 items-start">
+          <figure class={imgCard}>
+            <Image
+              src={shot('networks')}
+              alt="Networks: Google Search 75.2% of cost at $4.57 CPC, Display 46.7% of clicks at $0.64 CPC"
+              width={355}
+              height={264}
+              class="w-full h-auto"
+            />
+          </figure>
+          <figure class={imgCard}>
+            <Image
+              src={shot('display-ad')}
+              alt="Display remarketing ad: Scale your content creation seamlessly, 1,627,994 impressions"
+              width={400}
+              height={302}
+              class="w-full h-auto"
+            />
+          </figure>
+        </div>
+      </div>
+
+      <!-- Creatives -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">Seasonal and service creatives</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          Branded offers for Halloween, Easter, Women’s Day and Memorial Day, plus a service ad for SEO.
+        </p>
+        <ul class="mt-8 grid list-none gap-4 grid-cols-2 md:grid-cols-5">
+          {
+            creatives.map((c) => (
+              <li class={imgCard}>
+                <Image src={shot(c.name)} alt={c.alt} width={c.w} height={c.h} class="w-full h-auto" />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Takeaways ********************* -->
+
+  <Features2
+    tagline="Key takeaways"
+    title="Why it worked"
+    columns={3}
+    items={[
+      {
+        title: 'Match ads to services',
+        description:
+          'Each service had its own keywords and ad copy, so searchers landed on exactly what they asked for.',
+        icon: 'tabler:target-arrow',
+      },
+      {
+        title: 'Follow up with remarketing',
+        description: 'Display remarketing kept the brand in front of past visitors at a low cost per click.',
+        icon: 'tabler:repeat',
+      },
+      {
+        title: 'Give a reason to act now',
+        description: 'Seasonal offers of up to 70% off gave returning visitors a reason to get in touch.',
+        icon: 'tabler:discount',
+      },
+    ]}
+  />
+
+  <!-- 7. CTA *************************** -->
+
+  <CallToAction
+    title="Selling a service online?"
+    subtitle="I'll audit your Google Ads account and show you where your next leads will come from."
+    actions={[auditCta]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-sky-50 dark:bg-transparent"></div>
+    </Fragment>
+  </CallToAction>
+
+  <!-- 8. Contact *********************** -->
+
+  <ContactSection formTitle="Get in touch about Google Ads for your agency" />
+
+  <!-- 9. FAQ *************************** -->
+
+  <FAQs
+    tagline="FAQ"
+    title="Google Ads for service businesses"
+    schema
+    items={[
+      {
+        title: 'Does Google Ads work for content and writing agencies?',
+        description:
+          'Yes. For OneContentPro, Search, Display and remarketing campaigns produced 990 leads from 10.9K clicks.',
+      },
+      {
+        title: 'Should I use Display as well as Search?',
+        description:
+          'Often yes. Search reaches people ready to buy; Display and remarketing are cheaper per click and bring visitors back. Here Display clicks cost $0.64 against $4.57 on Search.',
+      },
+      {
+        title: 'Do seasonal offers help?',
+        description:
+          'They give people a reason to act now. OneContentPro ran Halloween, Easter, Women’s Day and Memorial Day offers of up to 70% off.',
+      },
+      {
+        title: 'How much budget do I need?',
+        description: 'It depends on your market. This account spent $28.3K over about a year to generate 990 leads.',
+      },
+    ]}
+  />
+</Layout>
