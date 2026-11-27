@@ -138,6 +138,19 @@ export const portfolioProjects: Array<Project> = [
     href: getPermalink('/case-studies/thats-handy'),
     linkText: 'Read the case study',
   },
+  {
+    title: 'Vista Book Writing',
+    description:
+      'Microsoft Ads (Bing) search campaigns for a ghostwriting and publishing company and its sister brands.',
+    image: {
+      src: '~/assets/images/portfolio/case-studies/vista-book-writing/thumbnail.webp',
+      alt: 'Vista Book Writing case study: 825 conversions from Microsoft Ads at $11.68 each',
+    },
+    tags: ['Publishing', 'Microsoft Ads'],
+    result: '825 conversions at $11.68 each',
+    href: getPermalink('/case-studies/vista-book-writing'),
+    linkText: 'Read the case study',
+  },
 ];
 
 /*
@@ -235,6 +248,25 @@ export interface CaseStudy {
 }
 
 export const caseStudies: Array<CaseStudy> = [
+  {
+    client: 'Vista Book Writing',
+    subtitle: 'Ghostwriting & book publishing, plus sister brands',
+    title: '825 conversions from Microsoft Ads',
+    description:
+      'Bing search campaigns for a ghostwriting and publishing company and its sister brands, turning 3,450 clicks into 825 conversions.',
+    href: getPermalink('/case-studies/vista-book-writing'),
+    image: {
+      src: '~/assets/images/portfolio/case-studies/vista-book-writing/thumbnail.webp',
+      alt: 'Vista Book Writing case study: 825 conversions from Microsoft Ads at $11.68 each',
+    },
+    industry: 'Publishing',
+    services: ['Microsoft Ads'],
+    tags: ['Publishing', 'Bing Search', 'Multi-brand'],
+    stats: [
+      { value: '825', label: 'Conversions' },
+      { value: '$11.68', label: 'Cost per conversion' },
+    ],
+  },
   {
     client: "That's Handy",
     subtitle: 'Service-provider marketplace app, Bermuda',

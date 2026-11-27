@@ -35,6 +35,10 @@ export const headerData = {
             { text: "That's Handy", href: getPermalink('/case-studies/thats-handy') },
           ],
         },
+        {
+          text: 'Microsoft Ads',
+          links: [{ text: 'Vista Book Writing', href: getPermalink('/case-studies/vista-book-writing') }],
+        },
         { text: 'All case studies →', href: getPermalink('/case-studies') },
       ],
     },
