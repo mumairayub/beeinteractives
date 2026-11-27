@@ -16,7 +16,6 @@ export const headerData = {
     {
       text: 'Case Studies',
       links: [
-        { text: 'All results', href: getPermalink('/#results') },
         { text: 'Ghosheh Law Firm', href: getPermalink('/case-studies/ghosheh-law-firm') },
       ],
     },
