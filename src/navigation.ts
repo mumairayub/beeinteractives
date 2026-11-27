@@ -18,7 +18,10 @@ export const headerData = {
       links: [
         {
           text: 'Google Ads',
-          links: [{ text: 'Ghosheh Law Firm', href: getPermalink('/case-studies/ghosheh-law-firm') }],
+          links: [
+            { text: 'Ghosheh Law Firm', href: getPermalink('/case-studies/ghosheh-law-firm') },
+            { text: 'BioTherm Solutions', href: getPermalink('/case-studies/biotherm-solutions-google-ads') },
+          ],
         },
         {
           text: 'Meta Ads',

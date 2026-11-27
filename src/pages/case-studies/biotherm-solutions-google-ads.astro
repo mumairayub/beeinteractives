@@ -1,0 +1,437 @@
+---
+import { getPermalink } from '~/utils/permalinks';
+import Layout from '~/layouts/PageLayout.astro';
+
+import { Icon } from 'astro-icon/components';
+import Image from '~/components/common/Image.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ContactSection from '~/components/widgets/ContactSection.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+
+/*
+ * Case study: BioTherm Solutions (https://biothermsolutions.com/) on Google Ads.
+ * The Meta Ads case study for the same client is /case-studies/biotherm-solutions.
+ * All numbers come from the client's Google Ads account screenshots in
+ * src/assets/images/portfolio/case-studies/biotherm-google/ (panels cropped from the Overview page).
+ * Average CPC: $887 / 818 clicks = $1.08.
+ */
+
+const metadata = {
+  title: 'BioTherm Solutions Google Ads Case Study: 57 Leads at $15.55',
+  description:
+    'How Google Search, Display and Performance Max campaigns generated 57 leads for BioTherm Solutions, a greenhouse heating company, at $15.55 per conversion and a 9.38% search CTR.',
+};
+
+const auditCta = { variant: 'primary' as const, text: 'Get a free Google Ads audit', href: '#contact' };
+
+const kpis = [
+  { value: '57', label: 'Conversions (leads)', color: 'from-emerald-500 to-green-600' },
+  { value: '$15.55', label: 'Cost per conversion', color: 'from-amber-400 to-orange-500' },
+  { value: '9.38%', label: 'Search campaign CTR', color: 'from-rose-500 to-red-600' },
+  { value: '$887', label: 'Total ad spend', color: 'from-blue-500 to-blue-700' },
+];
+
+const shot = (name: string) => `~/assets/images/portfolio/case-studies/biotherm-google/${name}.png`;
+
+const imgCard =
+  'overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900';
+---
+
+<Layout metadata={metadata}>
+  <!-- 1. Hero ************************** -->
+
+  <section class="relative overflow-hidden bg-slate-950 text-white not-prose">
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute -top-40 -left-40 h-130 w-130 rounded-full bg-blue-600/30 blur-3xl"></div>
+      <div class="absolute -bottom-48 right-0 h-140 w-140 rounded-full bg-orange-600/20 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24 grid gap-12 lg:grid-cols-2 items-center">
+      <div class="text-center lg:text-left">
+        <p
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs sm:text-sm font-semibold uppercase tracking-widest text-blue-300"
+        >
+          <Icon name="tabler:plant-2" class="h-4 w-4" />
+          Case study · Agriculture B2B · Google Ads
+        </p>
+        <h1 class="mt-6 font-heading font-extrabold leading-tight tracking-tight text-4xl sm:text-5xl xl:text-6xl">
+          BioTherm Solutions: <span class="bg-linear-to-r from-blue-400 to-orange-400 bg-clip-text text-transparent"
+            >57 leads</span
+          > from Google Ads
+        </h1>
+        <p class="mt-6 max-w-xl mx-auto lg:mx-0 text-lg text-slate-300">
+          How I used Google Search, Display and Performance Max to reach growers searching for greenhouse and hydronic
+          heating, turning $887 of ad spend into leads at{' '}
+          <strong class="text-white">$15.55 per conversion</strong>.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-blue-600 px-8 py-4 text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-500"
+          >
+            Get results like this
+            <Icon name="tabler:arrow-right" class="h-5 w-5" />
+          </a>
+          <a
+            href="https://biothermsolutions.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 whitespace-nowrap px-4 py-4 text-base font-semibold text-slate-200 hover:text-white"
+          >
+            biothermsolutions.com
+            <Icon name="tabler:external-link" class="h-5 w-5" />
+          </a>
+        </div>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-2xl">
+        <div
+          class="absolute -inset-3 rounded-4xl bg-linear-to-br from-blue-500 via-blue-600 to-orange-500 opacity-40 blur-xl"
+          aria-hidden="true"
+        >
+        </div>
+        <div class="relative overflow-hidden rounded-4xl border border-white/10 bg-white shadow-2xl">
+          <Image
+            src={shot('performance-overview')}
+            alt="BioTherm Solutions Google Ads overview: $887 cost, 57 conversions, $15.55 cost per conversion and 818 clicks"
+            width={1145}
+            height={415}
+            loading="eager"
+            fetchpriority="high"
+            class="w-full h-auto"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. KPIs ************************** -->
+
+  <section class="not-prose bg-white dark:bg-slate-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <ul class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 list-none">
+        {
+          kpis.map((k) => (
+            <li class={`rounded-2xl bg-linear-to-br ${k.color} p-6 text-white shadow-md`}>
+              <p class="text-3xl md:text-4xl font-extrabold">{k.value}</p>
+              <p class="mt-1 text-sm md:text-base font-medium text-white/90">{k.label}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <dl class="mt-10 grid gap-6 sm:grid-cols-3 text-center sm:text-left">
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Client</dt>
+          <dd class="mt-1 text-lg font-semibold">BioTherm Solutions — greenhouse & hydronic heating systems</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Goal</dt>
+          <dd class="mt-1 text-lg font-semibold">Leads from growers actively looking for greenhouse heating</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Channels</dt>
+          <dd class="mt-1 text-lg font-semibold">Google Search, Display & Performance Max</dd>
+        </div>
+      </dl>
+      <p class="mt-8 text-center text-muted">
+        BioTherm also ran Meta Ads with me —
+        <a href={getPermalink('/case-studies/biotherm-solutions')} class="font-semibold text-primary hover:underline"
+          >see the Meta Ads case study</a
+        >.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3. Challenge ********************* -->
+
+  <Features2
+    tagline="The challenge"
+    title="Catch growers at the moment they search"
+    subtitle="Greenhouse heating is a specialist purchase. The few people searching for it are valuable, so the campaigns had to show up for the right searches and not waste budget on homeowners or DIY browsers."
+    columns={3}
+    items={[
+      {
+        title: 'Specialist search terms',
+        description:
+          'Buyers search for things like “hydronic heating system” and “greenhouse heater”, terms that also attract people heating their homes.',
+        icon: 'tabler:search',
+      },
+      {
+        title: 'Small test budget',
+        description:
+          'The whole test ran on $887, so every click had to come from someone with a real interest in greenhouse heating.',
+        icon: 'tabler:currency-dollar',
+      },
+      {
+        title: 'Building awareness too',
+        description:
+          'Many growers do not yet know BioTherm, so search alone was not enough; the brand also needed to be seen while they researched.',
+        icon: 'tabler:eye',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Features2>
+
+  <!-- 4. Strategy ********************** -->
+
+  <Steps
+    tagline="The strategy"
+    title="How the account was built and managed"
+    items={[
+      {
+        title: 'Search campaign on high-intent keywords',
+        description:
+          'A Leads-Search campaign targeted phrase-match keywords like “hydronic heating systems” and “greenhouse heating systems”. It earned a 9.38% CTR.',
+        icon: 'tabler:search',
+      },
+      {
+        title: 'Display campaign for greenhouse heating',
+        description:
+          'A Display campaign showed a “Heat Your Greenhouse Smarter.” ad with a real greenhouse photo, explaining how hydronic heating cuts fuel use.',
+        icon: 'tabler:photo',
+      },
+      {
+        title: 'Performance Max test',
+        description:
+          'A small Performance Max campaign tested Google’s automated placements across its networks before any larger budget was committed.',
+        icon: 'tabler:flask',
+      },
+      {
+        title: 'Cheap reach from Display',
+        description:
+          'Display clicks cost $0.50 on average versus $1.77 on Search, so Display brought in nearly half the clicks for less than a quarter of the cost.',
+        icon: 'tabler:coin',
+      },
+      {
+        title: 'Search term control',
+        description:
+          'Search terms were checked so the ads stayed on greenhouse and hydronic heating searches, including people searching for “biotherm solutions” by name.',
+        icon: 'tabler:filter',
+      },
+      {
+        title: 'Conversion tracking',
+        description:
+          'Leads were tracked as conversions, so the account was judged on cost per conversion, not just clicks.',
+        icon: 'tabler:chart-dots',
+      },
+    ]}
+  >
+    <Fragment slot="image">
+      <div class="flex h-full items-center justify-center">
+        <Image
+          src={shot('display-ad')}
+          alt="BioTherm Google Display ad “Heat Your Greenhouse Smarter.” with 4,396 impressions, 396 clicks and a 9.01% CTR"
+          width={540}
+          height={424}
+          class="w-full max-w-lg h-auto rounded-2xl border border-gray-200 shadow-lg"
+        />
+      </div>
+    </Fragment>
+  </Steps>
+
+  <!-- 5. Results *********************** -->
+
+  <section id="results" class="not-prose bg-gray-50 dark:bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20 space-y-16">
+      <header class="text-center max-w-3xl mx-auto">
+        <p class="text-base font-bold uppercase tracking-wide text-primary">The results</p>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold font-heading">What the data shows</h2>
+        <p class="mt-4 text-lg text-muted">Screenshots straight from the BioTherm Solutions Google Ads account.</p>
+      </header>
+
+      <!-- Campaigns & networks -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">Strong click-through on Search and Display</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          818 clicks at an average of <strong>$1.08</strong> each. Search and Display both earned CTRs above 9%, far above
+          typical B2B averages.
+        </p>
+        <div class="mt-8 grid gap-6 md:grid-cols-2 items-start">
+          <figure class={imgCard}>
+            <Image
+              src={shot('campaigns')}
+              alt="Campaigns: Leads-Search-1 $651.01, 367 clicks, 9.38% CTR; Display GreenHouse Heating $197.35, 396 clicks, 9.01% CTR; Performance Max-1 $38.23, 55 clicks"
+              width={540}
+              height={376}
+              class="w-full h-auto"
+            />
+          </figure>
+          <figure class={imgCard}>
+            <Image
+              src={shot('networks')}
+              alt="Networks: Google Search 44.9% of clicks at $1.77 average CPC, Display 48.4% of clicks at $0.50"
+              width={540}
+              height={400}
+              class="w-full h-auto"
+            />
+          </figure>
+        </div>
+        <ul class="mt-6 grid gap-4 md:grid-cols-3">
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span><strong>Search:</strong> 367 clicks at a 9.38% CTR</span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span><strong>Display:</strong> 396 clicks at a 9.01% CTR for $197.35</span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span>Display clicks at <strong>$0.50</strong> vs $1.77 on Search</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Keywords & searches -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">Keywords that match what growers search</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          The top keywords and real searches were all about greenhouse and hydronic heating, including searches for
+          BioTherm by name.
+        </p>
+        <div class="mt-8 grid gap-6 md:grid-cols-2 items-start">
+          <figure class={imgCard}>
+            <Image
+              src={shot('keywords')}
+              alt="Keywords: “Hydronic heating systems” 91 clicks at 7.12% CTR; “Greenhouse heating systems” 89 clicks at 13.36% CTR"
+              width={540}
+              height={240}
+              class="w-full h-auto"
+            />
+          </figure>
+          <figure class={imgCard}>
+            <Image
+              src={shot('searches')}
+              alt="Top searches: hydronic heating system, greenhouse heater, radiant floor heating, biotherm solutions, how to heat a greenhouse"
+              width={540}
+              height={298}
+              class="w-full h-auto"
+            />
+          </figure>
+        </div>
+        <ul class="mt-6 grid gap-4 md:grid-cols-3">
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span>“Greenhouse heating systems”: <strong>13.36% CTR</strong></span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span>“Hydronic heating systems”: 91 clicks at 7.12% CTR</span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span>Searches like “how to heat a greenhouse” and “greenhouse heater”</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Audience -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">Who saw the ads</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          Most impressions went to men aged 25–34, and 93.4% of impressions were on mobile phones, so the ads and
+          landing page had to work well on a small screen.
+        </p>
+        <div class="mt-8 grid gap-6 md:grid-cols-2 items-start">
+          <figure class={imgCard}>
+            <Image
+              src={shot('demographics')}
+              alt="Gender and age heatmap: impressions strongest among men aged 25–34"
+              width={540}
+              height={432}
+              class="w-full h-auto"
+            />
+          </figure>
+          <figure class={imgCard}>
+            <Image
+              src={shot('devices')}
+              alt="Devices: mobile phones 80.6% of cost and 93.4% of impressions"
+              width={540}
+              height={331}
+              class="w-full h-auto"
+            />
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Takeaways ********************* -->
+
+  <Features2
+    tagline="Key takeaways"
+    title="Why it worked"
+    columns={3}
+    items={[
+      {
+        title: 'Intent first',
+        description:
+          'Search keywords targeted people already looking for greenhouse and hydronic heating, so clicks came from real prospects.',
+        icon: 'tabler:target-arrow',
+      },
+      {
+        title: 'Search plus Display',
+        description:
+          'Search captured demand while low-cost Display clicks built awareness among growers who did not yet know BioTherm.',
+        icon: 'tabler:layers-intersect',
+      },
+      {
+        title: 'Small budget, clear answer',
+        description:
+          'Spending under $900 showed a $15.55 cost per conversion, a clear baseline for deciding where to invest next.',
+        icon: 'tabler:flask',
+      },
+    ]}
+  />
+
+  <!-- 7. CTA *************************** -->
+
+  <CallToAction
+    title="Want Google Ads that reach your niche buyers?"
+    subtitle="I'll audit your Google Ads account and show you where the next qualified leads will come from."
+    actions={[auditCta]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </CallToAction>
+
+  <!-- 8. Contact *********************** -->
+
+  <ContactSection formTitle="Get in touch about Google Ads for your business" />
+
+  <!-- 9. FAQ *************************** -->
+
+  <FAQs
+    tagline="FAQ"
+    title="Google Ads for B2B and niche industries"
+    schema
+    items={[
+      {
+        title: 'Does Google Ads work for niche B2B products?',
+        description:
+          'Yes, when keywords focus on what buyers actually search. For BioTherm, Search and Display campaigns produced 57 leads at $15.55 each.',
+      },
+      {
+        title: 'Should I use Search or Display?',
+        description:
+          'Often both. Search reaches people actively looking; Display is cheaper per click and builds awareness. Here Display clicks cost $0.50 versus $1.77 on Search.',
+      },
+      {
+        title: 'How much budget do I need to test Google Ads?',
+        description:
+          'You can learn a lot from a small test. This account spent $887 in total to establish a cost per conversion.',
+      },
+      {
+        title: 'What is a good click-through rate?',
+        description:
+          'It depends on the industry, but this account’s Search and Display campaigns both achieved CTRs above 9%.',
+      },
+    ]}
+  />
+</Layout>
