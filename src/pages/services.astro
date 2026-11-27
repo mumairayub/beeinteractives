@@ -1,0 +1,73 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ContactSection from '~/components/widgets/ContactSection.astro';
+import FilterCards from '~/components/widgets/FilterCards.astro';
+import { services } from '~/portfolio';
+
+/*
+ * Services index. Cards come from `services` in src/portfolio.ts and are shown
+ * with the shared FilterCards widget (filters by platform and campaign type).
+ */
+
+const metadata = {
+  title: 'PPC Services: Google Ads, Meta Ads & Microsoft Ads',
+  description:
+    'PPC management services by Umair Ayub: Google Ads, Meta (Facebook & Instagram) Ads and Microsoft Ads, run directly by a specialist with 10+ years of experience.',
+};
+
+const items = services.map((s) => ({
+  eyebrow: s.name,
+  subtitle: s.subtitle,
+  title: s.title,
+  description: s.description,
+  href: s.href,
+  image: s.image,
+  tags: s.tags,
+  stats: s.stats,
+  filters: { platform: [s.platform], type: s.campaignTypes },
+}));
+---
+
+<Layout metadata={metadata}>
+  <!-- 1. Intro ************************* -->
+
+  <section class="not-prose">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-16 md:pt-24 pb-16 md:pb-20">
+      <h1 class="font-heading font-bold tracking-tight leading-tight text-4xl sm:text-5xl md:text-6xl">
+        Paid ads that <span class="text-primary">deliver.</span>
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg md:text-xl text-muted">
+        Google Ads, Meta Ads and Microsoft Ads management, run directly by a specialist with 10+ years of PPC
+        experience.
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. Filters + grid **************** -->
+
+  <FilterCards
+    heading="Which platform fits your business best?"
+    filterLabel="Filter services"
+    countLabel="services"
+    emptyText="No services match these filters."
+    groups={[
+      { key: 'platform', label: 'Platform' },
+      { key: 'type', label: 'Campaign type' },
+    ]}
+    items={items}
+  />
+
+  <!-- 3. CTA *************************** -->
+
+  <CallToAction
+    title="Not sure where to start?"
+    subtitle="I'll audit your ad accounts and recommend the platform and campaigns that will bring you the most leads."
+    actions={[{ variant: 'primary', text: 'Get a free PPC audit', href: '#contact' }]}
+  />
+
+  <!-- 4. Contact *********************** -->
+
+  <ContactSection formTitle="Get in touch about PPC management" />
+</Layout>

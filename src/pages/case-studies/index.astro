@@ -1,16 +1,14 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 
-import { Icon } from 'astro-icon/components';
-import Image from '~/components/common/Image.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import ContactSection from '~/components/widgets/ContactSection.astro';
+import FilterCards from '~/components/widgets/FilterCards.astro';
 import { caseStudies } from '~/portfolio';
 
 /*
- * Case studies index. Cards come from `caseStudies` in src/portfolio.ts.
- * Layout: intro, a filter panel (industry + service), a card grid and a
- * "Show more" button once there are more than PAGE_SIZE case studies.
+ * Case studies index. Cards come from `caseStudies` in src/portfolio.ts and are
+ * shown with the shared FilterCards widget (filters by industry and service).
  */
 
 const metadata = {
@@ -19,18 +17,17 @@ const metadata = {
     'Google Ads and Meta Ads case studies by Umair Ayub: lead generation and app install campaigns for legal, agriculture B2B and app clients, with real numbers.',
 };
 
-const PAGE_SIZE = 6;
-
-const industries = [...new Set(caseStudies.map((c) => c.industry))];
-const services = [...new Set(caseStudies.flatMap((c) => c.services))];
-
-const filterGroups = [
-  { key: 'industry', label: 'Industry', values: industries },
-  { key: 'service', label: 'Service', values: services },
-];
-
-const chip =
-  'rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700 dark:bg-slate-800 dark:text-slate-300';
+const items = caseStudies.map((cs) => ({
+  eyebrow: cs.client,
+  subtitle: cs.subtitle,
+  title: cs.title,
+  description: cs.description,
+  href: cs.href,
+  image: cs.image,
+  tags: cs.tags,
+  stats: cs.stats,
+  filters: { industry: [cs.industry], service: cs.services },
+}));
 ---
 
 <Layout metadata={metadata}>
@@ -50,146 +47,17 @@ const chip =
 
   <!-- 2. Filters + grid **************** -->
 
-  <section class="not-prose">
-    <div
-      class="mx-auto max-w-[96rem] rounded-t-[2rem] bg-blue-50/70 dark:bg-slate-900/60 px-4 sm:px-6 pt-16 md:pt-20 pb-20"
-    >
-      <h2
-        class="mx-auto max-w-3xl text-center font-heading text-3xl md:text-4xl font-medium leading-tight tracking-tight"
-      >
-        What have I delivered for clients across Google Ads and Meta Ads?
-      </h2>
-
-      <!-- Filter panel -->
-      <div
-        data-cs-filters
-        class="mx-auto mt-10 max-w-4xl rounded-3xl bg-white p-6 md:p-8 shadow-sm dark:bg-slate-900 dark:border dark:border-slate-700"
-      >
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <p class="flex items-center gap-3 font-semibold">
-            Filter case studies
-            <span class="rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-primary dark:bg-slate-700">
-              <span data-cs-count>{caseStudies.length}</span> projects
-            </span>
-          </p>
-          <button
-            type="button"
-            data-cs-clear
-            hidden
-            class="text-sm font-medium text-primary hover:underline focus:outline-none focus-visible:underline"
-          >
-            Clear filters
-          </button>
-        </div>
-
-        {
-          filterGroups.map((group) => (
-            <div class="mt-5 grid gap-3 border-t border-gray-200 pt-5 dark:border-slate-700 md:grid-cols-[9rem_1fr]">
-              <p class="flex items-center gap-2 pt-1.5 text-xs font-bold uppercase tracking-widest">
-                <span class="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
-                {group.label}
-              </p>
-              <div class="flex flex-wrap gap-2">
-                {group.values.map((value) => (
-                  <button
-                    type="button"
-                    data-cs-filter={group.key}
-                    data-value={value}
-                    aria-pressed="false"
-                    class="rounded-full bg-gray-100 px-4 py-2 text-sm font-medium transition hover:bg-gray-200 aria-pressed:bg-primary aria-pressed:text-white dark:bg-slate-800 dark:hover:bg-slate-700"
-                  >
-                    {value}
-                  </button>
-                ))}
-              </div>
-            </div>
-          ))
-        }
-      </div>
-
-      <!-- Cards -->
-      <ul class="mx-auto mt-12 grid max-w-7xl list-none gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {
-          caseStudies.map((cs, index) => (
-            <li
-              data-cs-card
-              data-industry={cs.industry}
-              data-service={cs.services.join('|')}
-              hidden={index >= PAGE_SIZE}
-              class="flex"
-            >
-              <a
-                href={cs.href}
-                class="group flex w-full flex-col rounded-3xl border border-gray-200 bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900"
-              >
-                <div class="overflow-hidden rounded-2xl bg-blue-50 p-3 dark:bg-slate-800">
-                  <Image
-                    src={cs.image.src}
-                    alt={cs.image.alt}
-                    width={640}
-                    height={400}
-                    widths={[400, 640]}
-                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 400px"
-                    layout="cover"
-                    format="webp"
-                    class="aspect-[16/10] w-full rounded-xl object-cover transition group-hover:scale-[1.02]"
-                  />
-                </div>
-
-                <div class="flex flex-1 flex-col px-2 pb-2 pt-5">
-                  <div class="flex items-start justify-between gap-3">
-                    <div>
-                      <p class="text-xs font-bold uppercase tracking-widest text-primary">{cs.client}</p>
-                      <p class="mt-0.5 text-sm text-muted">{cs.subtitle}</p>
-                    </div>
-                    <span
-                      class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gray-200 transition group-hover:border-primary group-hover:bg-primary group-hover:text-white dark:border-slate-600"
-                      aria-hidden="true"
-                    >
-                      <Icon name="tabler:arrow-up-right" class="h-4 w-4" />
-                    </span>
-                  </div>
-
-                  <h3 class="mt-4 font-heading text-xl font-bold leading-snug">{cs.title}</h3>
-                  <p class="mt-2 line-clamp-3 text-muted">{cs.description}</p>
-
-                  <ul class="mt-4 flex list-none flex-wrap gap-2">
-                    {cs.tags.map((tag) => (
-                      <li class={chip}>{tag}</li>
-                    ))}
-                  </ul>
-
-                  <dl class="mt-auto grid grid-cols-2 border-t border-gray-200 pt-5 dark:border-slate-700 [&:not(:first-child)]:mt-6">
-                    {cs.stats.map((stat, i) => (
-                      <div class:list={[i === 1 && 'border-l border-gray-200 pl-5 dark:border-slate-700']}>
-                        <dt class="sr-only">{stat.label}</dt>
-                        <dd class="text-3xl font-bold text-primary">{stat.value}</dd>
-                        <dd class="mt-1 text-sm text-muted">{stat.label}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-
-      <p data-cs-empty hidden class="mt-12 text-center text-muted">No case studies match these filters yet.</p>
-
-      <div class="mt-12 flex justify-center">
-        <button
-          type="button"
-          data-cs-more
-          hidden={caseStudies.length <= PAGE_SIZE}
-          class="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 font-semibold text-white shadow-md transition hover:bg-primary/90"
-        >
-          Show more
-          <Icon name="tabler:arrow-down" class="h-4 w-4" />
-        </button>
-      </div>
-    </div>
-  </section>
+  <FilterCards
+    heading="What have I delivered for clients across Google Ads and Meta Ads?"
+    filterLabel="Filter case studies"
+    countLabel="projects"
+    emptyText="No case studies match these filters yet."
+    groups={[
+      { key: 'industry', label: 'Industry' },
+      { key: 'service', label: 'Service' },
+    ]}
+    items={items}
+  />
 
   <!-- 3. CTA *************************** -->
 
@@ -203,65 +71,3 @@ const chip =
 
   <ContactSection formTitle="Get in touch about your campaigns" />
 </Layout>
-
-<script define:vars={{ PAGE_SIZE }}>
-  // Filtering: values within a group are OR'd, groups are AND'd. Without
-  // JavaScript the first PAGE_SIZE cards show and the buttons do nothing.
-  const setup = () => {
-    const panel = document.querySelector('[data-cs-filters]');
-    if (!panel || panel.dataset.enhanced) return;
-    panel.dataset.enhanced = 'true';
-
-    const buttons = [...document.querySelectorAll('[data-cs-filter]')];
-    const cards = [...document.querySelectorAll('[data-cs-card]')];
-    const count = document.querySelector('[data-cs-count]');
-    const clear = document.querySelector('[data-cs-clear]');
-    const more = document.querySelector('[data-cs-more]');
-    const empty = document.querySelector('[data-cs-empty]');
-    let limit = PAGE_SIZE;
-
-    const render = () => {
-      const active = { industry: [], service: [] };
-      buttons.forEach(
-        (b) => b.getAttribute('aria-pressed') === 'true' && active[b.dataset.csFilter].push(b.dataset.value)
-      );
-
-      const matches = cards.filter((card) => {
-        const okIndustry = !active.industry.length || active.industry.includes(card.dataset.industry);
-        const cardServices = card.dataset.service.split('|');
-        const okService = !active.service.length || active.service.some((s) => cardServices.includes(s));
-        return okIndustry && okService;
-      });
-
-      cards.forEach((card) => (card.hidden = true));
-      matches.slice(0, limit).forEach((card) => (card.hidden = false));
-
-      count.textContent = String(matches.length);
-      empty.hidden = matches.length > 0;
-      more.hidden = matches.length <= limit;
-      clear.hidden = !buttons.some((b) => b.getAttribute('aria-pressed') === 'true');
-    };
-
-    buttons.forEach((b) =>
-      b.addEventListener('click', () => {
-        b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
-        limit = PAGE_SIZE;
-        render();
-      })
-    );
-    clear.addEventListener('click', () => {
-      buttons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
-      limit = PAGE_SIZE;
-      render();
-    });
-    more.addEventListener('click', () => {
-      limit += PAGE_SIZE;
-      render();
-    });
-
-    render();
-  };
-
-  setup();
-  document.addEventListener('astro:page-load', setup);
-</script>

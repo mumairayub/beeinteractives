@@ -260,3 +260,81 @@ export const caseStudies: Array<CaseStudy> = [
     ],
   },
 ];
+
+/*
+ * Services listed on /services. `platform` and `campaignTypes` drive the filter
+ * buttons; `stats` are the two numbers at the bottom of the card (taken from each
+ * service page).
+ */
+export interface Service {
+  name: string;
+  subtitle: string;
+  title: string;
+  description: string;
+  href: string;
+  image: { src: string; alt: string };
+  platform: string;
+  campaignTypes: Array<string>;
+  tags: Array<string>;
+  stats: [{ value: string; label: string }, { value: string; label: string }];
+}
+
+export const services: Array<Service> = [
+  {
+    name: 'Google Ads',
+    subtitle: 'Search, Display, Call & Performance Max',
+    title: 'Google Ads Management Services',
+    description:
+      'Google Ads management by Umair Ayub: 10+ years running Search, Display, Call and Performance Max campaigns. Work directly with the specialist who builds, audits and optimises your account.',
+    href: getPermalink('/google-ads-services'),
+    image: {
+      src: '~/assets/images/portfolio/services/google-ads-thumbnail.webp',
+      alt: 'Google Ads management process',
+    },
+    platform: 'Google',
+    campaignTypes: ['Search', 'Display', 'Call', 'Performance Max'],
+    tags: ['Search', 'Display', 'Performance Max'],
+    stats: [
+      { value: '41.5K', label: 'Conversions in one Google Ads account' },
+      { value: '10.05%', label: 'Top campaign CTR' },
+    ],
+  },
+  {
+    name: 'Meta Ads',
+    subtitle: 'Facebook & Instagram',
+    title: 'Meta Ads Management Services',
+    description:
+      'Facebook and Instagram ads management by Umair Ayub: clean tracking, a controllable account structure, disciplined creative testing and rule-based scaling for leads and sales.',
+    href: getPermalink('/meta-ads-services'),
+    image: {
+      src: '~/assets/images/portfolio/services/meta-ads-thumbnail.webp',
+      alt: 'Meta Ads management process',
+    },
+    platform: 'Meta',
+    campaignTypes: ['Social', 'Lead Ads'],
+    tags: ['Facebook', 'Instagram', 'Lead Ads'],
+    stats: [
+      { value: '$2.78', label: 'Leads from, per lead' },
+      { value: '2.24M', label: 'People reached in one campaign' },
+    ],
+  },
+  {
+    name: 'Microsoft Ads',
+    subtitle: 'Bing Search, Shopping & LinkedIn targeting',
+    title: 'Microsoft Ads Management Services',
+    description:
+      'Microsoft Advertising (Bing Ads) management by Umair Ayub: intent-first search campaigns, LinkedIn profile targeting, Shopping and conversion tracking — run directly by a specialist with 10+ years of PPC experience.',
+    href: getPermalink('/microsoft-ads-services'),
+    image: {
+      src: '~/assets/images/portfolio/services/microsoft-ads-thumbnail.webp',
+      alt: 'Microsoft Ads management process',
+    },
+    platform: 'Microsoft',
+    campaignTypes: ['Search', 'Shopping'],
+    tags: ['Bing Search', 'Shopping', 'LinkedIn Targeting'],
+    stats: [
+      { value: '825', label: 'Conversions in one Microsoft Ads account' },
+      { value: '391K', label: 'Impressions on Bing & partners' },
+    ],
+  },
+];
