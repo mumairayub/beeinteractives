@@ -1,0 +1,424 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+import { Icon } from 'astro-icon/components';
+import Image from '~/components/common/Image.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ContactSection from '~/components/widgets/ContactSection.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+
+// Brand creatives used in the hero collage.
+import bannerJava from '~/assets/images/portfolio/case-studies/xperti/banner-java-developers.png';
+import hotJobs1 from '~/assets/images/portfolio/case-studies/xperti/hot-jobs-1.png';
+import hotJobs2 from '~/assets/images/portfolio/case-studies/xperti/hot-jobs-2.png';
+
+/*
+ * Case study: Xperti (https://xperti.io/), a tech talent hub backed by Arthur Lawrence.
+ * All numbers come from the client's Google Ads account screenshots in
+ * src/assets/images/portfolio/case-studies/xperti/.
+ * Overview (Q3 2021 – Q4 2023): $7.35K cost, 6.08K clicks, $1.21 avg CPC, 550 conversions.
+ * Cost per conversion ≈ $7.35K / 550 ≈ $13.36.
+ */
+
+const metadata = {
+  title: 'Xperti Google Ads Case Study: 550 Conversions at $1.21 per Click',
+  description:
+    'How Google Search campaigns for Xperti, a tech talent hub for Java and software developers, delivered 550 conversions from 6.08K clicks at a $1.21 average CPC.',
+};
+
+const auditCta = { variant: 'primary' as const, text: 'Get a free Google Ads audit', href: '#contact' };
+
+const kpis = [
+  { value: '550', label: 'Conversions', color: 'from-emerald-500 to-green-600' },
+  { value: '$1.21', label: 'Average cost per click', color: 'from-amber-400 to-orange-500' },
+  { value: '6.08K', label: 'Clicks', color: 'from-rose-500 to-red-600' },
+  { value: '$7.35K', label: 'Ad spend managed', color: 'from-blue-500 to-blue-700' },
+];
+
+const shot = (name: string) => `~/assets/images/portfolio/case-studies/xperti/${name}.png`;
+
+const imgCard =
+  'overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900';
+---
+
+<Layout metadata={metadata}>
+  <!-- 1. Hero ************************** -->
+
+  <section class="relative overflow-hidden bg-slate-950 text-white not-prose">
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute -top-40 -left-40 h-130 w-130 rounded-full bg-emerald-600/25 blur-3xl"></div>
+      <div class="absolute -bottom-48 right-0 h-140 w-140 rounded-full bg-blue-600/25 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24 grid gap-12 lg:grid-cols-2 items-center">
+      <div class="text-center lg:text-left">
+        <p
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs sm:text-sm font-semibold uppercase tracking-widest text-emerald-300"
+        >
+          <Icon name="tabler:code" class="h-4 w-4" />
+          Case study · Tech recruitment · Google Ads
+        </p>
+        <h1 class="mt-6 font-heading font-extrabold leading-tight tracking-tight text-4xl sm:text-5xl xl:text-6xl">
+          Xperti: <span class="bg-linear-to-r from-emerald-400 to-blue-400 bg-clip-text text-transparent"
+            >550 conversions</span
+          > from Google Ads
+        </h1>
+        <p class="mt-6 max-w-xl mx-auto lg:mx-0 text-lg text-slate-300">
+          How I ran Google Search campaigns for Xperti, an on-demand talent hub for Java and software developers,
+          reaching developers searching for jobs in the US at an average of{' '}
+          <strong class="text-white">$1.21 per click</strong>.
+        </p>
+        <div
+          class="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-center gap-x-4 gap-y-0 justify-center lg:justify-start"
+        >
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-emerald-600 px-8 py-4 text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-emerald-600/30 transition hover:bg-emerald-500"
+          >
+            Get results like this
+            <Icon name="tabler:arrow-right" class="h-5 w-5" />
+          </a>
+          <a
+            href="https://xperti.io/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 whitespace-nowrap px-4 py-4 text-base font-semibold text-slate-200 hover:text-white"
+          >
+            xperti.io
+            <Icon name="tabler:external-link" class="h-5 w-5" />
+          </a>
+        </div>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-2xl">
+        <div
+          class="absolute -inset-3 rounded-4xl bg-linear-to-br from-emerald-500 via-emerald-600 to-blue-500 opacity-40 blur-xl"
+          aria-hidden="true"
+        >
+        </div>
+        <!-- Brand collage: Xperti creatives -->
+        <div class="relative grid grid-cols-2 gap-2 rounded-4xl border border-white/10 bg-white p-2 shadow-2xl">
+          <img
+            src={bannerJava.src}
+            width={bannerJava.width}
+            height={bannerJava.height}
+            alt="Xperti banner: 1000+ Java developers endorse Xperti's X factor"
+            loading="eager"
+            fetchpriority="high"
+            class="col-span-2 w-full rounded-3xl object-cover aspect-[848/322]"
+          />
+          <img
+            src={hotJobs1.src}
+            width={hotJobs1.width}
+            height={hotJobs1.height}
+            alt="Xperti Hot Jobs this week: Senior Java Developer, Senior Software Engineer, .NET Full Stack Developer"
+            loading="eager"
+            class="aspect-square w-full rounded-2xl object-cover object-top"
+          />
+          <img
+            src={hotJobs2.src}
+            width={hotJobs2.width}
+            height={hotJobs2.height}
+            alt="Xperti Hot Jobs this week: Java Developer, Senior Software Engineer, Senior Developer (React)"
+            loading="eager"
+            class="aspect-square w-full rounded-2xl object-cover object-top"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. KPIs ************************** -->
+
+  <section class="not-prose bg-white dark:bg-slate-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <ul class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 list-none">
+        {
+          kpis.map((k) => (
+            <li class={`rounded-2xl bg-linear-to-br ${k.color} p-6 text-white shadow-md`}>
+              <p class="text-3xl md:text-4xl font-extrabold">{k.value}</p>
+              <p class="mt-1 text-sm md:text-base font-medium text-white/90">{k.label}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <dl class="mt-10 grid gap-6 sm:grid-cols-3 text-center sm:text-left">
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Client</dt>
+          <dd class="mt-1 text-lg font-semibold">Xperti — tech talent hub, backed by Arthur Lawrence</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Goal</dt>
+          <dd class="mt-1 text-lg font-semibold">Grow the developer network with low-cost, relevant clicks</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Channels</dt>
+          <dd class="mt-1 text-lg font-semibold">Google Search, supported by branded ad creatives</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 3. Challenge ********************* -->
+
+  <Features2
+    tagline="The challenge"
+    title="Competing with the biggest job boards"
+    subtitle="Developers searching for jobs in the US usually land on Indeed, ZipRecruiter and other large job boards. Xperti needed to reach the same people and convince them to join a specialist network instead."
+    columns={3}
+    items={[
+      {
+        title: 'Crowded job search results',
+        description:
+          'Searches like “java developer jobs in usa” and “us remote jobs” are dominated by big job boards with large budgets.',
+        icon: 'tabler:briefcase',
+      },
+      {
+        title: 'A niche audience',
+        description:
+          'The right people were Java, Python, .NET and React developers, not every job seeker, so targeting had to stay technical.',
+        icon: 'tabler:code',
+      },
+      {
+        title: 'A modest budget',
+        description:
+          'The whole account spent $7.35K over the campaign period, so every click had to be cheap and relevant.',
+        icon: 'tabler:currency-dollar',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-emerald-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Features2>
+
+  <!-- 4. Strategy ********************** -->
+
+  <Steps
+    tagline="The strategy"
+    title="How the account was built and managed"
+    items={[
+      {
+        title: 'Recruitment and developer keywords',
+        description:
+          'Search campaigns targeted terms like “recruitment”, “developer jobs”, “talent recruiting”, “best tech recruiters” and “java developer”.',
+        icon: 'tabler:search',
+      },
+      {
+        title: 'Java-focused targeting',
+        description:
+          'Java developers were the core audience, so many keywords and ads focused on Java roles, salaries and remote work in the US.',
+        icon: 'tabler:coffee',
+      },
+      {
+        title: 'Search term control',
+        description:
+          'Search terms were reviewed and negative keywords maintained, so budget went to developers rather than general job seekers.',
+        icon: 'tabler:filter',
+      },
+      {
+        title: 'Low cost per click',
+        description: 'Bids and keywords were managed to keep the average cost per click at $1.21 across 6.08K clicks.',
+        icon: 'tabler:coin',
+      },
+      {
+        title: 'Branded creatives',
+        description:
+          '“Hot Jobs This Week”, “1000+ Java Developers” and “Xperti grows its network” designs kept the brand consistent across channels.',
+        icon: 'tabler:photo',
+      },
+      {
+        title: 'Conversion tracking',
+        description: 'Conversions were tracked in Google Ads, so the account was judged on results, not just clicks.',
+        icon: 'tabler:chart-dots',
+      },
+    ]}
+  >
+    <Fragment slot="image">
+      <div class="flex h-full items-center justify-center">
+        <Image
+          src={shot('banner-network')}
+          alt="Xperti grows its network: welcoming Java, Python, .NET, React, JavaScript, Angular and NodeJS developers"
+          width={848}
+          height={330}
+          class="w-full h-auto rounded-md shadow-lg"
+        />
+      </div>
+    </Fragment>
+  </Steps>
+
+  <!-- 5. Results *********************** -->
+
+  <section id="results" class="not-prose bg-gray-50 dark:bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20 space-y-16">
+      <header class="text-center max-w-3xl mx-auto">
+        <p class="text-base font-bold uppercase tracking-wide text-primary">The results</p>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold font-heading">What the data shows</h2>
+        <p class="mt-4 text-lg text-muted">Screenshots straight from the Xperti Google Ads account.</p>
+      </header>
+
+      <!-- Account overview -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">550 conversions from 6.08K clicks</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          From Q3 2021 to Q4 2023 the account spent <strong>$7.35K</strong> for <strong>6.08K clicks</strong> at a
+          <strong>$1.21</strong> average CPC, producing <strong>550 conversions</strong>, about $13 each.
+        </p>
+        <figure class={`${imgCard} mt-8 max-w-4xl mx-auto`}>
+          <Image
+            src={shot('performance-overview')}
+            alt="Xperti Google Ads overview: $7.35K cost, 6.08K clicks, $1.21 average CPC and 550 conversions"
+            width={916}
+            height={305}
+            class="w-full h-auto"
+          />
+        </figure>
+      </div>
+
+      <!-- Keywords & searches -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">Keywords that reach developers</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          The top keywords covered recruitment and developer jobs, and real searches came from developers looking for
+          Java and remote roles in the US.
+        </p>
+        <div class="mt-8 grid gap-6 md:grid-cols-2 items-start">
+          <figure class={imgCard}>
+            <Image
+              src={shot('keywords')}
+              alt="Keywords: recruitment 480 clicks, developer jobs 478 clicks, best tech recruiters 300 clicks at 7.52% CTR, java developer 277 clicks at 4.45% CTR"
+              width={453}
+              height={386}
+              class="w-full h-auto"
+            />
+          </figure>
+          <figure class={imgCard}>
+            <Image
+              src={shot('searches')}
+              alt="Top searches: java developer jobs in usa, java developer salary in us, us remote jobs, c2c jobs in usa, java developer jobs in usa with visa sponsorship"
+              width={454}
+              height={393}
+              class="w-full h-auto"
+            />
+          </figure>
+        </div>
+        <ul class="mt-6 grid gap-4 md:grid-cols-3">
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span>“best tech recruiters”: <strong>7.52% CTR</strong> on 300 clicks</span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span>“java developer”: 277 clicks at a 4.45% CTR for $199.35</span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span>Searches like “java developer jobs in usa” and “us remote jobs”</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Creatives -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">Branded creatives</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          Weekly “Hot Jobs” posts and network announcements kept Xperti in front of developers between searches.
+        </p>
+        <div class="mt-8 grid gap-6 md:grid-cols-2 items-start">
+          <figure class={imgCard}>
+            <Image
+              src={shot('banner-java-developers')}
+              alt="Xperti banner: 1000+ Java developers, fastest growing on-demand talent hub for Java professionals"
+              width={848}
+              height={322}
+              class="w-full h-auto"
+            />
+          </figure>
+          <figure class={imgCard}>
+            <Image
+              src={shot('banner-network')}
+              alt="Xperti grows its network banner"
+              width={848}
+              height={330}
+              class="w-full h-auto"
+            />
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Takeaways ********************* -->
+
+  <Features2
+    tagline="Key takeaways"
+    title="Why it worked"
+    columns={3}
+    items={[
+      {
+        title: 'Stay technical',
+        description:
+          'Keywords focused on developer and Java roles kept clicks relevant instead of competing for every job seeker.',
+        icon: 'tabler:target-arrow',
+      },
+      {
+        title: 'Cheap clicks',
+        description: 'A $1.21 average CPC let a modest budget buy over 6,000 clicks from the right audience.',
+        icon: 'tabler:coin',
+      },
+      {
+        title: 'Consistent brand',
+        description:
+          'Recognisable “Hot Jobs” and network creatives built trust in a smaller brand next to the big job boards.',
+        icon: 'tabler:palette',
+      },
+    ]}
+  />
+
+  <!-- 7. CTA *************************** -->
+
+  <CallToAction
+    title="Hiring or building a talent network?"
+    subtitle="I'll audit your Google Ads account and show you how to reach the right candidates for less."
+    actions={[auditCta]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-emerald-50 dark:bg-transparent"></div>
+    </Fragment>
+  </CallToAction>
+
+  <!-- 8. Contact *********************** -->
+
+  <ContactSection formTitle="Get in touch about Google Ads for recruitment" />
+
+  <!-- 9. FAQ *************************** -->
+
+  <FAQs
+    tagline="FAQ"
+    title="Google Ads for recruitment"
+    schema
+    items={[
+      {
+        title: 'Does Google Ads work for recruitment and talent platforms?',
+        description:
+          'Yes. For Xperti, Search campaigns produced 550 conversions from 6.08K clicks at a $1.21 average cost per click.',
+      },
+      {
+        title: 'How do you compete with big job boards?',
+        description:
+          'By focusing on specific, technical searches such as Java developer roles, and excluding broad job-seeker terms with negative keywords.',
+      },
+      {
+        title: 'How much budget do I need?',
+        description:
+          'You can start small. This account spent $7.35K in total over the campaign period while keeping clicks at $1.21.',
+      },
+      {
+        title: 'Can you also design the ad creatives?',
+        description: 'Yes. The Hot Jobs and network announcement designs in this case study were part of the campaign.',
+      },
+    ]}
+  />
+</Layout>

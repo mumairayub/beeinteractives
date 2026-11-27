@@ -184,6 +184,25 @@ export interface CaseStudy {
 
 export const caseStudies: Array<CaseStudy> = [
   {
+    client: 'Xperti',
+    subtitle: 'Tech talent hub for Java & software developers',
+    title: '550 conversions from Google Ads',
+    description:
+      'Google Search campaigns for a tech talent hub, reaching Java and software developers searching for US jobs at a $1.21 average cost per click.',
+    href: getPermalink('/case-studies/xperti'),
+    image: {
+      src: '~/assets/images/portfolio/case-studies/xperti/thumbnail.webp',
+      alt: 'Xperti case study: 550 conversions from Google Ads at $1.21 per click',
+    },
+    industry: 'Recruitment',
+    services: ['Google Ads'],
+    tags: ['Recruitment', 'Search', 'Tech Talent'],
+    stats: [
+      { value: '550', label: 'Conversions' },
+      { value: '$1.21', label: 'Average cost per click' },
+    ],
+  },
+  {
     client: 'BioTherm Solutions',
     subtitle: 'Greenhouse heating & dissolved oxygen systems',
     title: '533 grower leads from Meta Ads',
