@@ -152,10 +152,17 @@ const persistKey = `header-${Array.from(
                             </ul>
                           </li>
                         ) : (
-                          <li>
+                          // In a grouped menu, a plain link becomes a full-width row under the groups.
+                          <li
+                            class:list={[
+                              links.some((l) => l.links) &&
+                                'lg:basis-full lg:mt-2 lg:border-t lg:border-gray-200 dark:lg:border-slate-700/50',
+                            ]}
+                          >
                             <a
                               class:list={[
                                 'first:rounded-t last:rounded-b lg:hover:bg-gray-100 hover:text-link dark:hover:text-white dark:hover:bg-gray-700 py-2 px-5 block whitespace-nowrap',
+                                { 'font-semibold lg:pt-3': links.some((l) => l.links) },
                                 { 'aw-link-active': isActive(href2) },
                               ]}
                               href={href2}

@@ -30,6 +30,7 @@ export const headerData = {
             { text: 'BioTherm Solutions', href: getPermalink('/case-studies/biotherm-solutions') },
           ],
         },
+        { text: 'All case studies →', href: getPermalink('/case-studies') },
       ],
     },
     { text: 'Blog', href: getBlogPermalink() },

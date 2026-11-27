@@ -164,6 +164,7 @@
   .dropdown:focus-within .dropdown-menu-groups,
   .dropdown:hover .dropdown-menu-groups {
     display: flex;
+    flex-wrap: wrap;
   }
 }
 
