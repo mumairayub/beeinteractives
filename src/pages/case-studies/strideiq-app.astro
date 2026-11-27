@@ -1,0 +1,413 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+import { Icon } from 'astro-icon/components';
+import Image from '~/components/common/Image.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ContactSection from '~/components/widgets/ContactSection.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+
+/*
+ * Case study: StrideIQ (https://www.strideiqapp.com/), an iOS-only AI running coach app.
+ * All numbers come from the client's Meta Ads Manager screenshots in
+ * src/assets/images/portfolio/case-studies/strideiq/.
+ * Totals: 113 + 2 installs; $1,322.12 + $25.30 spend; $1,347.42 / 115 = $11.72 per install.
+ */
+
+const metadata = {
+  title: 'StrideIQ Meta Ads Case Study: 115 iOS App Installs at $11.72',
+  description:
+    'How Meta app promotion campaigns drove 115 iOS installs for the StrideIQ AI running coach app at $11.72 per install on a $20/day pilot budget, with four creative concepts across Facebook, Instagram and Threads.',
+};
+
+const appStoreUrl = 'https://apps.apple.com/us/app/strideiq/id6754944075';
+
+const auditCta = { variant: 'primary' as const, text: 'Get a free Meta Ads audit', href: '#contact' };
+
+const kpis = [
+  { value: '115', label: 'iOS app installs', color: 'from-emerald-500 to-green-600' },
+  { value: '$11.72', label: 'Cost per install', color: 'from-amber-400 to-orange-500' },
+  { value: '32K+', label: 'Runners reached', color: 'from-fuchsia-500 to-purple-600' },
+  { value: '$20/day', label: 'Pilot budget', color: 'from-blue-500 to-blue-700' },
+];
+
+const creatives = [
+  {
+    title: '“VO₂ max isn’t just for elite athletes”',
+    text: 'Positions advanced running metrics as something every runner can use. Primary text: “Train smarter. Run faster. Start free.”',
+    src: '~/assets/images/portfolio/case-studies/strideiq/creative-vo2-max.png',
+    width: 1626,
+    height: 536,
+    alt: 'StrideIQ “VO2 max isn’t just for elite athletes” ad shown in Facebook Feed, Instagram feed, Stories, Marketplace and Reels',
+  },
+  {
+    title: '“StrideIQ Pro free for 2 months”',
+    text: 'A risk-free offer with no credit card required, listing Pro features: AI coach chat, daily training plans, VO₂ max trends and Apple Health integration.',
+    src: '~/assets/images/portfolio/case-studies/strideiq/creative-free-trial.png',
+    width: 1601,
+    height: 569,
+    alt: 'StrideIQ Pro “Free for 2 months” ad shown across Facebook and Instagram placements',
+  },
+  {
+    title: '“NEW: Live In-Ear Coaching”',
+    text: 'A feature launch ad showing real-time pace, distance and heart-rate call-outs, with clear $14.99/month pricing and a free trial.',
+    src: '~/assets/images/portfolio/case-studies/strideiq/creative-in-ear-coaching.png',
+    width: 1625,
+    height: 604,
+    alt: 'StrideIQ “Live In-Ear Coaching” ad with a runner and the live coaching screen, shown in feeds and Stories',
+  },
+  {
+    title: '“Your AI running coach” video',
+    text: 'A 41-second branded video built for vertical Stories and Reels placements, with a “Download” call to action.',
+    src: '~/assets/images/portfolio/case-studies/strideiq/creative-video.png',
+    width: 1599,
+    height: 576,
+    alt: 'StrideIQ “Your AI Running Coach” video ad in Facebook Feed, Instagram Stories and Facebook Stories',
+  },
+];
+
+const imgCard =
+  'overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900';
+---
+
+<Layout metadata={metadata}>
+  <!-- 1. Hero ************************** -->
+
+  <section class="relative overflow-hidden bg-slate-950 text-white not-prose">
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute -top-40 -left-40 h-130 w-130 rounded-full bg-purple-600/30 blur-3xl"></div>
+      <div class="absolute -bottom-48 right-0 h-140 w-140 rounded-full bg-fuchsia-600/20 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24 grid gap-12 lg:grid-cols-2 items-center">
+      <div class="text-center lg:text-left">
+        <p
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs sm:text-sm font-semibold uppercase tracking-widest text-purple-300"
+        >
+          <Icon name="tabler:run" class="h-4 w-4" />
+          Case study · iOS app · Meta Ads
+        </p>
+        <h1 class="mt-6 font-heading font-extrabold leading-tight tracking-tight text-4xl sm:text-5xl xl:text-6xl">
+          StrideIQ: <span class="bg-linear-to-r from-purple-400 to-fuchsia-400 bg-clip-text text-transparent"
+            >115 iOS app installs</span
+          > from Meta Ads
+        </h1>
+        <p class="mt-6 max-w-xl mx-auto lg:mx-0 text-lg text-slate-300">
+          How I launched Meta app promotion campaigns for StrideIQ, an AI running coach app for iPhone, and turned a
+          $20-a-day pilot budget into App Store installs at <strong class="text-white">$11.72 per install</strong>.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 rounded-full bg-purple-600 px-8 py-4 text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-purple-600/30 transition hover:bg-purple-500"
+          >
+            Get results like this
+            <Icon name="tabler:arrow-right" class="h-5 w-5" />
+          </a>
+          <a
+            href="https://www.strideiqapp.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-4 text-base font-semibold text-slate-200 hover:text-white"
+          >
+            strideiqapp.com
+            <Icon name="tabler:external-link" class="h-5 w-5" />
+          </a>
+          <a
+            href={appStoreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-4 text-base font-semibold text-slate-200 hover:text-white"
+          >
+            <Icon name="tabler:brand-apple" class="h-5 w-5" />
+            App Store
+          </a>
+        </div>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-2xl">
+        <div
+          class="absolute -inset-3 rounded-4xl bg-linear-to-br from-purple-500 via-purple-600 to-fuchsia-500 opacity-40 blur-xl"
+          aria-hidden="true"
+        >
+        </div>
+        <div class="relative overflow-hidden rounded-4xl border border-white/10 bg-white shadow-2xl">
+          <Image
+            src="~/assets/images/portfolio/case-studies/strideiq/creative-free-trial.png"
+            alt="StrideIQ Pro “Free for 2 months” Meta ad across Facebook Feed, Instagram feed, Stories, Marketplace and Reels"
+            width={1601}
+            height={569}
+            loading="eager"
+            fetchpriority="high"
+            class="w-full h-auto"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. KPIs ************************** -->
+
+  <section class="not-prose bg-white dark:bg-slate-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <ul class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 list-none">
+        {
+          kpis.map((k) => (
+            <li class={`rounded-2xl bg-linear-to-br ${k.color} p-6 text-white shadow-md`}>
+              <p class="text-3xl md:text-4xl font-extrabold">{k.value}</p>
+              <p class="mt-1 text-sm md:text-base font-medium text-white/90">{k.label}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <dl class="mt-10 grid gap-6 sm:grid-cols-3 text-center sm:text-left">
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Client</dt>
+          <dd class="mt-1 text-lg font-semibold">StrideIQ — AI running coach app (iOS only)</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Goal</dt>
+          <dd class="mt-1 text-lg font-semibold">App Store installs from runners at a predictable cost per install</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Channels</dt>
+          <dd class="mt-1 text-lg font-semibold">Meta app promotion: Facebook, Instagram & Threads</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 3. Challenge ********************* -->
+
+  <Features2
+    tagline="The challenge"
+    title="A new app, a small budget and a crowded category"
+    subtitle="StrideIQ needed its first wave of real users from the App Store without a big launch budget, competing with well-known running and fitness apps."
+    columns={3}
+    items={[
+      {
+        title: 'iOS only',
+        description:
+          'The app is only on the Apple App Store, so ads had to reach iPhone users and send them straight to the store listing.',
+        icon: 'tabler:brand-apple',
+      },
+      {
+        title: 'Pilot budget',
+        description:
+          'Each campaign ran on just $20 a day, so every dollar had to go to placements and messages that produced installs.',
+        icon: 'tabler:currency-dollar',
+      },
+      {
+        title: 'Explaining an AI coach fast',
+        description:
+          'Runners scroll past in seconds. The ads had to show what an AI running coach does, and why it is worth a try, at a glance.',
+        icon: 'tabler:bolt',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-purple-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Features2>
+
+  <!-- 4. Strategy ********************** -->
+
+  <Steps
+    tagline="The strategy"
+    title="How the campaigns were built and managed"
+    items={[
+      {
+        title: 'App promotion objective',
+        description:
+          'Campaigns used Meta’s app promotion objective, optimising for mobile app installs and sending people directly to the StrideIQ App Store page.',
+        icon: 'tabler:device-mobile',
+      },
+      {
+        title: 'Pilot-and-iterate structure',
+        description:
+          'A $20/day Pilot V1.0 campaign proved the cost per install, then a Pilot V2.0 campaign was launched to test the next round of changes.',
+        icon: 'tabler:git-branch',
+      },
+      {
+        title: 'Four creative concepts',
+        description:
+          'Advanced metrics (VO₂ max), a 2-month free Pro offer, a new Live In-Ear Coaching feature and a branded video, each speaking to a different reason to download.',
+        icon: 'tabler:photo',
+      },
+      {
+        title: 'Every major placement covered',
+        description:
+          'Ads were built for Facebook and Instagram feeds, Stories, Reels, Marketplace, profile feeds and Threads, so Meta could find installs wherever they were cheapest.',
+        icon: 'tabler:layout-grid',
+      },
+      {
+        title: 'Clear, low-risk calls to action',
+        description:
+          '“Install now” and “Download” buttons, paired with “Start free” and “no credit card required”, made trying the app feel easy.',
+        icon: 'tabler:click',
+      },
+      {
+        title: 'Install tracking',
+        description:
+          'Installs were measured as conversions on a 1-day click attribution window, so the cost per install reflects people who installed right after tapping the ad.',
+        icon: 'tabler:chart-dots',
+      },
+    ]}
+  >
+    <Fragment slot="image">
+      <div class="flex h-full items-center justify-center">
+        <Image
+          src="~/assets/images/portfolio/case-studies/strideiq/creative-in-ear-coaching.png"
+          alt="StrideIQ “Live In-Ear Coaching” Meta ad across Facebook and Instagram placements"
+          width={1625}
+          height={604}
+          class="w-full h-auto rounded-md shadow-lg"
+        />
+      </div>
+    </Fragment>
+  </Steps>
+
+  <!-- 5. Results *********************** -->
+
+  <section id="results" class="not-prose bg-gray-50 dark:bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20 space-y-16">
+      <header class="text-center max-w-3xl mx-auto">
+        <p class="text-base font-bold uppercase tracking-wide text-primary">The results</p>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold font-heading">What the data shows</h2>
+        <p class="mt-4 text-lg text-muted">Screenshots straight from the StrideIQ Meta Ads Manager account.</p>
+      </header>
+
+      <!-- Campaign results -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">Installs at under $12 each</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          The two pilot campaigns spent <strong>$1,347.42</strong> in total and delivered <strong
+            >115 iOS installs</strong
+          >
+          — a blended <strong>$11.72 per install</strong>.
+        </p>
+        <figure class={`${imgCard} mt-8 overflow-x-auto`}>
+          <Image
+            src="~/assets/images/portfolio/case-studies/strideiq/campaign-results.png"
+            alt="Meta Ads Manager results: App promotion Campaign Pilot V1.0 with 113 installs at $11.70, reach 32,225; StrideIQ App Campaign Pilot V2.0 with 2 installs at $12.65"
+            width={1734}
+            height={145}
+            class="w-full min-w-[900px] h-auto"
+          />
+        </figure>
+        <ul class="mt-6 grid gap-4 md:grid-cols-3">
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span><strong>Pilot V1.0:</strong> 113 installs at $11.70 each from $1,322.12, reaching 32,225 people</span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span><strong>Pilot V2.0:</strong> first installs at $12.65 each in its first $25 of spend</span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span>Healthy frequency of 2.62: people saw the ads a few times without being over-served</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Creatives -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">Four creative concepts, every placement</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          Each concept was prepared for square feeds and vertical Stories and Reels, so it looked native wherever
+          runners were scrolling.
+        </p>
+        <div class="mt-10 space-y-12">
+          {
+            creatives.map((c) => (
+              <div>
+                <h4 class="text-xl font-bold font-heading">{c.title}</h4>
+                <p class="mt-2 text-muted max-w-3xl">{c.text}</p>
+                <figure class={`${imgCard} mt-4`}>
+                  <Image src={c.src} alt={c.alt} width={c.width} height={c.height} class="w-full h-auto" />
+                </figure>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Takeaways ********************* -->
+
+  <Features2
+    tagline="Key takeaways"
+    title="Why it worked"
+    columns={3}
+    items={[
+      {
+        title: 'Start small, prove the numbers',
+        description:
+          'A $20/day pilot established a cost per install under $12 before any decision to scale the budget.',
+        icon: 'tabler:target-arrow',
+      },
+      {
+        title: 'Several reasons to download',
+        description:
+          'Different concepts (metrics, a free offer, a new feature, video) let Meta find which message works for which runner.',
+        icon: 'tabler:bulb',
+      },
+      {
+        title: 'Native in every placement',
+        description:
+          'Creatives built for feeds, Stories and Reels gave the algorithm room to deliver installs at the lowest cost.',
+        icon: 'tabler:layout-grid',
+      },
+    ]}
+  />
+
+  <!-- 7. CTA *************************** -->
+
+  <CallToAction
+    title="Launching an app and need your first users?"
+    subtitle="I'll review your Meta Ads setup and show you how to get installs at a cost you can scale."
+    actions={[auditCta]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-purple-50 dark:bg-transparent"></div>
+    </Fragment>
+  </CallToAction>
+
+  <!-- 8. Contact *********************** -->
+
+  <ContactSection formTitle="Get in touch about Meta Ads for your app" />
+
+  <!-- 9. FAQ *************************** -->
+
+  <FAQs
+    tagline="FAQ"
+    title="Meta Ads for mobile apps"
+    schema
+    items={[
+      {
+        title: 'Do Meta Ads work for app installs?',
+        description:
+          'Yes. With the app promotion objective and creatives built for each placement, StrideIQ got 115 iOS installs at $11.72 each on a $20/day pilot.',
+      },
+      {
+        title: 'Can you run campaigns for an iOS-only app?',
+        description:
+          'Yes. StrideIQ is only on the Apple App Store, and the campaigns sent people straight to its App Store listing.',
+      },
+      {
+        title: 'How much budget do I need to start?',
+        description:
+          'You can start small. These pilot campaigns ran on $20 a day each, enough to measure a reliable cost per install before scaling.',
+      },
+      {
+        title: 'Which placements do you use?',
+        description:
+          'Facebook and Instagram feeds, Stories and Reels, plus Marketplace, profile feeds and Threads, with creatives sized for each.',
+      },
+    ]}
+  />
+</Layout>

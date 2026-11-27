@@ -20,8 +20,10 @@ export const headerData = {
           text: 'Google Ads',
           links: [{ text: 'Ghosheh Law Firm', href: getPermalink('/case-studies/ghosheh-law-firm') }],
         },
-        // Empty group shows "Coming soon" until a Meta Ads case study is added.
-        { text: 'Meta Ads', links: [] },
+        {
+          text: 'Meta Ads',
+          links: [{ text: 'StrideIQ App', href: getPermalink('/case-studies/strideiq-app') }],
+        },
       ],
     },
     { text: 'Blog', href: getBlogPermalink() },
