@@ -25,6 +25,8 @@ export const portfolioProjects: Array<Project> = [
     },
     tags: ['Healthcare', 'Google Ads'],
     result: 'Up to 10.05% CTR',
+    href: getPermalink('/case-studies/family-medicine-austin'),
+    linkText: 'Read the case study',
   },
   {
     title: 'Ghosheh Law Firm',
@@ -250,6 +252,25 @@ export interface CaseStudy {
 }
 
 export const caseStudies: Array<CaseStudy> = [
+  {
+    client: 'Family Medicine Austin',
+    subtitle: 'Family medical clinic, Austin & Leander, TX',
+    title: '41.5K conversions from Google Ads',
+    description:
+      'Google Search, Call and Display campaigns for a two-location family clinic, bringing in 48.6K clicks at a $2.75 average CPC.',
+    href: getPermalink('/case-studies/family-medicine-austin'),
+    image: {
+      src: '~/assets/images/portfolio/case-studies/family-medicine-austin/thumbnail.webp',
+      alt: 'Family Medicine Austin brand creatives: hormone replacement therapy ad and health awareness posts',
+    },
+    industry: 'Healthcare',
+    services: ['Google Ads'],
+    tags: ['Healthcare', 'Search', 'Call Ads'],
+    stats: [
+      { value: '41.5K', label: 'Conversions' },
+      { value: '$2.75', label: 'Average cost per click' },
+    ],
+  },
   {
     client: 'OneDesignPro',
     subtitle: 'Custom logo & web design',

@@ -1,0 +1,462 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+import { Icon } from 'astro-icon/components';
+import Image from '~/components/common/Image.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ContactSection from '~/components/widgets/ContactSection.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+
+// Brand creatives used in the hero collage.
+import hrtBanner from '~/assets/images/portfolio/case-studies/family-medicine-austin/hrt-banner.png';
+import yoga from '~/assets/images/portfolio/case-studies/family-medicine-austin/yoga-day.png';
+import cancer from '~/assets/images/portfolio/case-studies/family-medicine-austin/cancer-prevention.png';
+import womens from '~/assets/images/portfolio/case-studies/family-medicine-austin/womens-day.png';
+
+const squarePosts = [
+  { img: yoga, alt: 'Family Medicine Austin World Yoga Day post' },
+  { img: cancer, alt: 'Family Medicine Austin National Cancer Prevention Month post' },
+  { img: womens, alt: "Family Medicine Austin International Women's Day post" },
+];
+
+/*
+ * Case study: Family Medicine Austin (https://familymedicineaustin.com/), a family medical clinic
+ * in Austin and Leander, Texas. All numbers come from the client's Google Ads screenshots
+ * (Q2 2021 – Q4 2023) in src/assets/images/portfolio/case-studies/family-medicine-austin/.
+ * Overview: $134K cost, 48.6K clicks, $2.75 avg CPC, 41.5K conversions.
+ * Cost per conversion ≈ $134K / 41.5K ≈ $3.23.
+ */
+
+const metadata = {
+  title: 'Family Medicine Austin Google Ads Case Study: 41.5K Conversions',
+  description:
+    'How Google Search, Call and Display campaigns for Family Medicine Austin generated 41.5K conversions from 48.6K clicks at a $2.75 average CPC across Austin and Leander, Texas.',
+};
+
+const auditCta = { variant: 'primary' as const, text: 'Get a free Google Ads audit', href: '#contact' };
+
+const kpis = [
+  { value: '41.5K', label: 'Conversions', color: 'from-emerald-500 to-green-600' },
+  { value: '48.6K', label: 'Clicks', color: 'from-amber-400 to-orange-500' },
+  { value: '$2.75', label: 'Average cost per click', color: 'from-rose-500 to-red-600' },
+  { value: '$134K', label: 'Ad spend managed', color: 'from-blue-500 to-blue-700' },
+];
+
+const posts = [
+  {
+    name: 'hrt-banner',
+    w: 740,
+    h: 300,
+    alt: 'Hormone replacement therapy ad: start your journey back to optimal health',
+  },
+  { name: 'yoga-day', w: 333, h: 330, alt: 'World Yoga Day post' },
+  { name: 'cancer-prevention', w: 334, h: 333, alt: 'National Cancer Prevention Month post' },
+  { name: 'womens-day', w: 335, h: 333, alt: "International Women's Day post" },
+];
+
+const shot = (name: string) => `~/assets/images/portfolio/case-studies/family-medicine-austin/${name}.png`;
+
+const imgCard =
+  'overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900';
+---
+
+<Layout metadata={metadata}>
+  <!-- 1. Hero ************************** -->
+
+  <section class="relative overflow-hidden bg-slate-950 text-white not-prose">
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute -top-40 -left-40 h-130 w-130 rounded-full bg-indigo-600/30 blur-3xl"></div>
+      <div class="absolute -bottom-48 right-0 h-140 w-140 rounded-full bg-violet-600/25 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24 grid gap-12 lg:grid-cols-2 items-center">
+      <div class="text-center lg:text-left">
+        <p
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs sm:text-sm font-semibold uppercase tracking-widest text-indigo-300"
+        >
+          <Icon name="tabler:stethoscope" class="h-4 w-4" />
+          Case study · Healthcare · Google Ads
+        </p>
+        <h1 class="mt-6 font-heading font-extrabold leading-tight tracking-tight text-4xl sm:text-5xl xl:text-6xl">
+          Family Medicine Austin: <span
+            class="bg-linear-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">41.5K conversions</span
+          > from Google Ads
+        </h1>
+        <p class="mt-6 max-w-xl mx-auto lg:mx-0 text-lg text-slate-300">
+          How I ran Google Search, Call and Display campaigns for a family medical clinic in Austin and Leander, Texas,
+          bringing in 48.6K clicks at an average of <strong class="text-white">$2.75 per click</strong>.
+        </p>
+        <div
+          class="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-center gap-x-4 gap-y-0 justify-center lg:justify-start"
+        >
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-indigo-600 px-8 py-4 text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-indigo-600/30 transition hover:bg-indigo-500"
+          >
+            Get results like this
+            <Icon name="tabler:arrow-right" class="h-5 w-5" />
+          </a>
+          <a
+            href="https://familymedicineaustin.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 whitespace-nowrap px-4 py-4 text-base font-semibold text-slate-200 hover:text-white"
+          >
+            familymedicineaustin.com
+            <Icon name="tabler:external-link" class="h-5 w-5" />
+          </a>
+        </div>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-2xl">
+        <div
+          class="absolute -inset-3 rounded-4xl bg-linear-to-br from-indigo-500 via-indigo-600 to-violet-500 opacity-40 blur-xl"
+          aria-hidden="true"
+        >
+        </div>
+        <!-- Brand collage: HRT banner on top, three posts below -->
+        <div class="relative grid grid-cols-3 gap-2 rounded-4xl border border-white/10 bg-white p-2 shadow-2xl">
+          <img
+            src={hrtBanner.src}
+            width={hrtBanner.width}
+            height={hrtBanner.height}
+            alt="Family Medicine Austin hormone replacement therapy ad: start your journey back to optimal health"
+            loading="eager"
+            fetchpriority="high"
+            class="col-span-3 w-full rounded-t-3xl object-cover aspect-[740/300]"
+          />
+          {
+            squarePosts.map((p, i) => (
+              <img
+                src={p.img.src}
+                width={p.img.width}
+                height={p.img.height}
+                alt={p.alt}
+                loading="eager"
+                class:list={[
+                  'aspect-square w-full object-cover',
+                  i === 0 ? 'rounded-bl-3xl' : i === 2 ? 'rounded-br-3xl' : '',
+                ]}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. KPIs ************************** -->
+
+  <section class="not-prose bg-white dark:bg-slate-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <ul class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 list-none">
+        {
+          kpis.map((k) => (
+            <li class={`rounded-2xl bg-linear-to-br ${k.color} p-6 text-white shadow-md`}>
+              <p class="text-3xl md:text-4xl font-extrabold">{k.value}</p>
+              <p class="mt-1 text-sm md:text-base font-medium text-white/90">{k.label}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <dl class="mt-10 grid gap-6 sm:grid-cols-3 text-center sm:text-left">
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Client</dt>
+          <dd class="mt-1 text-lg font-semibold">
+            Family Medicine Austin — family medical clinic, Austin & Leander, TX
+          </dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Goal</dt>
+          <dd class="mt-1 text-lg font-semibold">Calls and appointment enquiries from local patients</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Channels</dt>
+          <dd class="mt-1 text-lg font-semibold">Google Search, Call, Smart and Display campaigns</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 3. Challenge ********************* -->
+
+  <Features2
+    tagline="The challenge"
+    title="Winning local patients in a busy healthcare market"
+    subtitle="Austin has hospital networks, urgent care chains and many independent clinics. Family Medicine Austin needed to show up when local people searched for a doctor, and make it easy to call."
+    columns={3}
+    items={[
+      {
+        title: 'Big local competitors',
+        description:
+          'Searches like “seton family of doctors” and “urgent care near me” show large networks competing for the same patients.',
+        icon: 'tabler:building-hospital',
+      },
+      {
+        title: 'Two locations',
+        description: 'The clinic needed separate campaigns and budgets for Central Austin and Leander.',
+        icon: 'tabler:map-pin',
+      },
+      {
+        title: 'Many services',
+        description: 'Primary care, allergies, ADHD, diabetes and hormone replacement therapy all needed to be found.',
+        icon: 'tabler:list-details',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-indigo-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Features2>
+
+  <!-- 4. Strategy ********************** -->
+
+  <Steps
+    tagline="The strategy"
+    title="How the account was built and managed"
+    items={[
+      {
+        title: 'Campaigns per location',
+        description:
+          'Separate Search + Call + Display campaigns for Central Austin and Leander, so each clinic had its own budget.',
+        icon: 'tabler:map-pin',
+      },
+      {
+        title: 'Local doctor keywords',
+        description:
+          '“doctors in austin”, “family doctor” and “doctor health care” brought in thousands of local clicks.',
+        icon: 'tabler:search',
+      },
+      {
+        title: 'Call-first ads',
+        description: 'Call and Smart campaigns made it easy for patients to phone the clinic straight from the ad.',
+        icon: 'tabler:phone',
+      },
+      {
+        title: 'Service-specific campaigns',
+        description: 'A dedicated hormone replacement therapy (HRT) campaign in Leander reached a 10.05% CTR.',
+        icon: 'tabler:target-arrow',
+      },
+      {
+        title: 'Clear, local ad copy',
+        description:
+          '“Reliable Primary Care – Austin” ads with links to ADHD, lab testing, diabetes and allergy services.',
+        icon: 'tabler:ad',
+      },
+      {
+        title: 'Conversion tracking',
+        description:
+          'Calls and website actions were tracked as conversions, so campaigns were judged on patient enquiries.',
+        icon: 'tabler:chart-dots',
+      },
+    ]}
+  >
+    <Fragment slot="image">
+      <div class="flex h-full items-center justify-center">
+        <Image
+          src={shot('search-ad')}
+          alt="Search ad: Reliable Primary Care - Austin, 421,072 impressions, 15,961 clicks, 3.79% CTR"
+          width={300}
+          height={268}
+          class="w-full max-w-md h-auto rounded-2xl border border-gray-200 shadow-lg"
+        />
+      </div>
+    </Fragment>
+  </Steps>
+
+  <!-- 5. Results *********************** -->
+
+  <section id="results" class="not-prose bg-gray-50 dark:bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20 space-y-16">
+      <header class="text-center max-w-3xl mx-auto">
+        <p class="text-base font-bold uppercase tracking-wide text-primary">The results</p>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold font-heading">What the data shows</h2>
+        <p class="mt-4 text-lg text-muted">Screenshots straight from the Family Medicine Austin Google Ads account.</p>
+      </header>
+
+      <!-- Overview -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">41.5K conversions from 48.6K clicks</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          From Q2 2021 to Q4 2023 the account spent <strong>$134K</strong> for <strong>48.6K clicks</strong> at a
+          <strong>$2.75</strong> average CPC, recording <strong>41.5K conversions</strong>.
+        </p>
+        <figure class={`${imgCard} mt-8 max-w-4xl mx-auto`}>
+          <Image
+            src={shot('performance-overview')}
+            alt="Google Ads overview: $134K cost, 48.6K clicks, $2.75 average CPC and 41.5K conversions"
+            width={918}
+            height={302}
+            class="w-full h-auto"
+          />
+        </figure>
+      </div>
+
+      <!-- Campaigns -->
+      <div class="grid gap-8 lg:grid-cols-[1fr_1.2fr] items-center">
+        <div>
+          <h3 class="text-2xl font-bold font-heading">Two locations, consistent click-through</h3>
+          <p class="mt-3 text-muted">
+            The two main campaigns, Central Austin and Leander, together brought in over 42,000 clicks at a 3.8–4.0%
+            CTR.
+          </p>
+          <ul class="mt-4 space-y-2">
+            <li class="flex gap-2">
+              <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+              <span><strong>Central Austin:</strong> 23,410 clicks at a 4.00% CTR</span>
+            </li>
+            <li class="flex gap-2">
+              <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+              <span><strong>Leander (Call + Website):</strong> 19,368 clicks at a 3.82% CTR</span>
+            </li>
+            <li class="flex gap-2">
+              <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+              <span><strong>HRT Smart (Leander):</strong> 10.05% CTR</span>
+            </li>
+          </ul>
+        </div>
+        <figure class={imgCard}>
+          <Image
+            src={shot('campaigns')}
+            alt="Campaigns: FMA Search + Call + Display Central $64,289.19, 23,410 clicks, 4.00% CTR; Leander $53,264.88, 19,368 clicks"
+            width={298}
+            height={230}
+            class="w-full h-auto"
+          />
+        </figure>
+      </div>
+
+      <!-- Keywords & searches -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">What local patients searched for</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          Top keywords targeted local doctors, and real searches included “family medicine austin”, “primary care
+          physician near me” and “allergies austin”.
+        </p>
+        <div class="mt-8 grid gap-6 md:grid-cols-2 items-start">
+          <figure class={imgCard}>
+            <Image
+              src={shot('keywords')}
+              alt="Keywords: doctors in austin 2,751 clicks, family doctor 2,241 clicks at 5.51% CTR, doctor health care 2,137 clicks"
+              width={446}
+              height={384}
+              class="w-full h-auto"
+            />
+          </figure>
+          <figure class={imgCard}>
+            <Image
+              src={shot('searches')}
+              alt="Top searches: family medicine austin, allergies austin, urgent care near me, primary care physician near me, obgyn near me"
+              width={446}
+              height={388}
+              class="w-full h-auto"
+            />
+          </figure>
+        </div>
+        <ul class="mt-6 grid gap-4 md:grid-cols-3">
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span>“family doctor”: <strong>5.51% CTR</strong> on 2,241 clicks</span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span>“doctors in austin”: 2,751 clicks</span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span>Primary care search ad: 15,961 clicks at 3.79% CTR</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Creatives -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">Brand creatives</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          An HRT consultation ad and health awareness posts kept the clinic visible and trusted in the community.
+        </p>
+        <div class="mt-8 grid gap-4 grid-cols-3">
+          {
+            posts.map((p, i) => (
+              <figure class:list={[imgCard, i === 0 && 'col-span-3']}>
+                <Image src={shot(p.name)} alt={p.alt} width={p.w} height={p.h} class="w-full h-auto" />
+              </figure>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Takeaways ********************* -->
+
+  <Features2
+    tagline="Key takeaways"
+    title="Why it worked"
+    columns={3}
+    items={[
+      {
+        title: 'Think local',
+        description: 'Location-based campaigns and “near me” keywords put the clinic in front of patients close by.',
+        icon: 'tabler:map-pin',
+      },
+      {
+        title: 'Make calling easy',
+        description: 'Call and Smart campaigns let patients reach the clinic in one tap.',
+        icon: 'tabler:phone',
+      },
+      {
+        title: 'Give key services their own campaigns',
+        description: 'A dedicated HRT campaign reached a 10.05% CTR by matching ads to exactly what people wanted.',
+        icon: 'tabler:target-arrow',
+      },
+    ]}
+  />
+
+  <!-- 7. CTA *************************** -->
+
+  <CallToAction
+    title="Want more patients for your practice?"
+    subtitle="I'll audit your Google Ads account and show you where the next patient enquiries will come from."
+    actions={[auditCta]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-indigo-50 dark:bg-transparent"></div>
+    </Fragment>
+  </CallToAction>
+
+  <!-- 8. Contact *********************** -->
+
+  <ContactSection formTitle="Get in touch about Google Ads for your practice" />
+
+  <!-- 9. FAQ *************************** -->
+
+  <FAQs
+    tagline="FAQ"
+    title="Google Ads for healthcare clinics"
+    schema
+    items={[
+      {
+        title: 'Does Google Ads work for medical clinics?',
+        description:
+          'Yes. For Family Medicine Austin, Search, Call and Display campaigns brought in 48.6K clicks and recorded 41.5K conversions.',
+      },
+      {
+        title: 'How much does a click cost for a clinic?',
+        description: 'It depends on the city and service. This account averaged $2.75 per click over $134K of spend.',
+      },
+      {
+        title: 'Can you run campaigns for more than one location?',
+        description:
+          'Yes. This account ran separate campaigns for Central Austin and Leander, each with its own budget and ads.',
+      },
+      {
+        title: 'Should each service have its own campaign?',
+        description:
+          'For key services, yes. A dedicated hormone replacement therapy campaign reached a 10.05% click-through rate.',
+      },
+    ]}
+  />
+</Layout>

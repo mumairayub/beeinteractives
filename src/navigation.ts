@@ -25,6 +25,7 @@ export const headerData = {
             { text: 'Xperti', href: getPermalink('/case-studies/xperti') },
             { text: 'OneContentPro', href: getPermalink('/case-studies/onecontentpro') },
             { text: 'OneDesignPro', href: getPermalink('/case-studies/onedesignpro-google-ads') },
+            { text: 'Family Medicine Austin', href: getPermalink('/case-studies/family-medicine-austin') },
           ],
         },
         {
