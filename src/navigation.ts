@@ -13,7 +13,7 @@ export const headerData = {
       ],
     },
     { text: 'About', href: getPermalink('/#about') },
-    { text: 'Case', href: getPermalink('/#results') },
+    { text: 'Case Studies', href: getPermalink('/#results') },
     { text: 'Blog', href: getBlogPermalink() },
     { text: 'Contact', href: getPermalink('/#contact') },
   ],
