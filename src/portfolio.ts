@@ -131,14 +131,6 @@ const creatives: Array<{ file: string; caption: string; category: CreativeCatego
   { file: 'ad-24.jpg', caption: 'UpBrainery — educational social post', category: 'Education' },
   { file: 'ad-25.png', caption: 'Family Medicine Austin — National Cancer Prevention Month', category: 'Healthcare' },
   { file: 'ad-26.png', caption: "Family Medicine Austin — International Women's Day", category: 'Healthcare' },
-  { file: 'ad-27.png', caption: 'Family Medicine Austin — Type 2 diabetes ad', category: 'Healthcare' },
-  { file: 'ad-28.png', caption: 'Family Medicine Austin — Type 2 diabetes ad', category: 'Healthcare' },
-  { file: 'ad-29.png', caption: 'Family Medicine Austin — Type 2 diabetes ad', category: 'Healthcare' },
-  { file: 'ad-30.png', caption: 'Family Medicine Austin — Type 2 diabetes Q&A ad', category: 'Healthcare' },
-  { file: 'ad-31.png', caption: 'Family Medicine Austin — Type 2 diabetes ad', category: 'Healthcare' },
-  { file: 'ad-32.png', caption: 'Family Medicine Austin — Type 2 diabetes ad', category: 'Healthcare' },
-  { file: 'ad-33.png', caption: 'Family Medicine Austin — Type 2 diabetes ad', category: 'Healthcare' },
-  { file: 'ad-34.png', caption: 'Family Medicine Austin — Type 2 diabetes ad', category: 'Healthcare' },
 ];
 
 export const adCreatives = creatives.map(({ file, caption, category }) => ({
