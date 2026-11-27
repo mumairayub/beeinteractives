@@ -72,8 +72,8 @@ export const portfolioProjects: Array<Project> = [
     },
     tags: ['Agency', 'Search'],
     result: '6.52% CTR on Logo Search',
-    href: getPermalink('/case-studies/onedesignpro-meta-ads'),
-    linkText: 'Read the Meta Ads case study',
+    href: getPermalink('/case-studies/onedesignpro-google-ads'),
+    linkText: 'Read the case study',
   },
   {
     title: 'StrideIQ App',
@@ -250,6 +250,25 @@ export interface CaseStudy {
 }
 
 export const caseStudies: Array<CaseStudy> = [
+  {
+    client: 'OneDesignPro',
+    subtitle: 'Custom logo & web design',
+    title: '175 conversions from Google Ads',
+    description:
+      'Google Search campaigns for logo and web design, turning 862 clicks into 175 conversions with a 6.52% CTR on logo search.',
+    href: getPermalink('/case-studies/onedesignpro-google-ads'),
+    image: {
+      src: '~/assets/images/portfolio/case-studies/onedesignpro/google/thumbnail.webp',
+      alt: 'OneDesignPro case study: 175 conversions from Google Ads with a 6.52% CTR on logo search',
+    },
+    industry: 'Design Services',
+    services: ['Google Ads'],
+    tags: ['Design Services', 'Search', 'Landing Pages'],
+    stats: [
+      { value: '175', label: 'Conversions' },
+      { value: '20.3%', label: 'Conversion rate' },
+    ],
+  },
   {
     client: 'OneDesignPro',
     subtitle: 'Custom logo & web design',

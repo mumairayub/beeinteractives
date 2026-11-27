@@ -1,4 +1,5 @@
 ---
+import { getPermalink } from '~/utils/permalinks';
 import Layout from '~/layouts/PageLayout.astro';
 
 import { Icon } from 'astro-icon/components';
@@ -125,7 +126,7 @@ const imgCard =
                 loading="eager"
                 {...(i === 0 ? { fetchpriority: 'high' } : {})}
                 class:list={[
-                  'aspect-[16/10] w-full object-cover object-left-top',
+                  'aspect-[16/10] w-full object-cover object-top-left',
                   i === 0
                     ? 'rounded-tl-3xl'
                     : i === 1
@@ -172,6 +173,13 @@ const imgCard =
           <dd class="mt-1 text-lg font-semibold">Meta lead forms, Messenger and traffic campaigns</dd>
         </div>
       </dl>
+      <p class="mt-8 text-center text-muted">
+        OneDesignPro also ran Google Ads with me —
+        <a
+          href={getPermalink('/case-studies/onedesignpro-google-ads')}
+          class="font-semibold text-primary hover:underline">see the Google Ads case study</a
+        >.
+      </p>
     </div>
   </section>
 

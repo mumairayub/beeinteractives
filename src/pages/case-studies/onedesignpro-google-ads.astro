@@ -1,0 +1,447 @@
+---
+import { getPermalink } from '~/utils/permalinks';
+import Layout from '~/layouts/PageLayout.astro';
+
+import { Icon } from 'astro-icon/components';
+import Image from '~/components/common/Image.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ContactSection from '~/components/widgets/ContactSection.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+
+// Landing pages (shared with the OneDesignPro Meta Ads case study).
+import lpBlue from '~/assets/images/portfolio/case-studies/onedesignpro/meta/lp-logo-29-blue.png';
+import lpCustom from '~/assets/images/portfolio/case-studies/onedesignpro/meta/lp-custom-logos.png';
+import lpDark from '~/assets/images/portfolio/case-studies/onedesignpro/meta/lp-logo-29-dark.png';
+import lpWeb from '~/assets/images/portfolio/case-studies/onedesignpro/meta/lp-web-design.png';
+
+const landingPages = [
+  { img: lpBlue, alt: 'OneDesignPro landing page: get your custom logo designed for just $29' },
+  { img: lpCustom, alt: 'OneDesignPro landing page: custom logos, logo design prices starting from $29' },
+  { img: lpDark, alt: 'OneDesignPro landing page: get custom logo designs in just $29' },
+  { img: lpWeb, alt: 'OneDesignPro landing page: custom web design service that helps convert more clients' },
+];
+
+/*
+ * Case study: OneDesignPro (https://onedesignpro.com/), custom logo and web design, on Google Ads.
+ * All numbers come from the client's Google Ads screenshots (Q3 2021 – Q4 2023) in
+ * src/assets/images/portfolio/case-studies/onedesignpro/google/.
+ * Overview: ~$8K cost (rounded in the screenshot), 862 clicks, 2.36% CTR, 175 conversions.
+ */
+
+const metadata = {
+  title: 'OneDesignPro Google Ads Case Study: 175 Conversions, 6.52% CTR on Logo Search',
+  description:
+    'How Google Search campaigns for OneDesignPro, a logo and web design company, produced 175 conversions from 862 clicks, with a 6.52% CTR on the logo search campaign.',
+};
+
+const auditCta = { variant: 'primary' as const, text: 'Get a free Google Ads audit', href: '#contact' };
+
+const kpis = [
+  { value: '175', label: 'Conversions', color: 'from-emerald-500 to-green-600' },
+  { value: '20.3%', label: 'Conversion rate', color: 'from-amber-400 to-orange-500' },
+  { value: '6.52%', label: 'CTR on logo search', color: 'from-rose-500 to-red-600' },
+  { value: '$8K', label: 'Ad spend managed', color: 'from-blue-500 to-blue-700' },
+];
+
+const shot = (name: string) => `~/assets/images/portfolio/case-studies/onedesignpro/google/${name}.png`;
+
+const imgCard =
+  'overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900';
+---
+
+<Layout metadata={metadata}>
+  <!-- 1. Hero ************************** -->
+
+  <section class="relative overflow-hidden bg-slate-950 text-white not-prose">
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute -top-40 -left-40 h-130 w-130 rounded-full bg-blue-600/25 blur-3xl"></div>
+      <div class="absolute -bottom-48 right-0 h-140 w-140 rounded-full bg-emerald-600/20 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24 grid gap-12 lg:grid-cols-2 items-center">
+      <div class="text-center lg:text-left">
+        <p
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs sm:text-sm font-semibold uppercase tracking-widest text-blue-300"
+        >
+          <Icon name="tabler:palette" class="h-4 w-4" />
+          Case study · Design services · Google Ads
+        </p>
+        <h1 class="mt-6 font-heading font-extrabold leading-tight tracking-tight text-4xl sm:text-5xl xl:text-6xl">
+          OneDesignPro: <span class="bg-linear-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent"
+            >175 conversions</span
+          > from Google Ads
+        </h1>
+        <p class="mt-6 max-w-xl mx-auto lg:mx-0 text-lg text-slate-300">
+          How I ran Google Search campaigns for a logo and web design company, turning 862 clicks into 175 conversions,
+          with a <strong class="text-white">6.52% CTR</strong> on the logo search campaign.
+        </p>
+        <div
+          class="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-center gap-x-4 gap-y-0 justify-center lg:justify-start"
+        >
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-blue-600 px-8 py-4 text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-500"
+          >
+            Get results like this
+            <Icon name="tabler:arrow-right" class="h-5 w-5" />
+          </a>
+          <a
+            href="https://onedesignpro.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 whitespace-nowrap px-4 py-4 text-base font-semibold text-slate-200 hover:text-white"
+          >
+            onedesignpro.com
+            <Icon name="tabler:external-link" class="h-5 w-5" />
+          </a>
+        </div>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-2xl">
+        <div
+          class="absolute -inset-3 rounded-4xl bg-linear-to-br from-blue-500 via-blue-600 to-emerald-500 opacity-40 blur-xl"
+          aria-hidden="true"
+        >
+        </div>
+        <!-- Landing page collage -->
+        <div class="relative grid grid-cols-2 gap-2 rounded-4xl border border-white/10 bg-white p-2 shadow-2xl">
+          {
+            landingPages.map((p, i) => (
+              <img
+                src={p.img.src}
+                width={p.img.width}
+                height={p.img.height}
+                alt={p.alt}
+                loading="eager"
+                {...(i === 0 ? { fetchpriority: 'high' } : {})}
+                class:list={[
+                  'aspect-16/10 w-full object-cover object-top-left',
+                  i === 0
+                    ? 'rounded-tl-3xl'
+                    : i === 1
+                      ? 'rounded-tr-3xl'
+                      : i === 2
+                        ? 'rounded-bl-3xl'
+                        : 'rounded-br-3xl',
+                ]}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. KPIs ************************** -->
+
+  <section class="not-prose bg-white dark:bg-slate-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <ul class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 list-none">
+        {
+          kpis.map((k) => (
+            <li class={`rounded-2xl bg-linear-to-br ${k.color} p-6 text-white shadow-md`}>
+              <p class="text-3xl md:text-4xl font-extrabold">{k.value}</p>
+              <p class="mt-1 text-sm md:text-base font-medium text-white/90">{k.label}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <dl class="mt-10 grid gap-6 sm:grid-cols-3 text-center sm:text-left">
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Client</dt>
+          <dd class="mt-1 text-lg font-semibold">OneDesignPro — custom logo and web design</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Goal</dt>
+          <dd class="mt-1 text-lg font-semibold">Leads from people searching for a logo or website</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Channels</dt>
+          <dd class="mt-1 text-lg font-semibold">Google Search and search partners</dd>
+        </div>
+      </dl>
+      <p class="mt-8 text-center text-muted">
+        OneDesignPro also ran Meta Ads with me —
+        <a href={getPermalink('/case-studies/onedesignpro-meta-ads')} class="font-semibold text-primary hover:underline"
+          >see the Meta Ads case study</a
+        >.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3. Challenge ********************* -->
+
+  <Features2
+    tagline="The challenge"
+    title="Expensive clicks in web and logo design"
+    subtitle="Web design and development keywords are some of the most competitive in Google Ads. Every click had to come from someone likely to hire a designer."
+    columns={3}
+    items={[
+      {
+        title: 'High cost per click',
+        description: 'Clicks on Google Search averaged $9.49, so wasted clicks would quickly eat the budget.',
+        icon: 'tabler:currency-dollar',
+      },
+      {
+        title: 'DIY searchers',
+        description: 'Searches like “logo maker” and “logo creator” often come from people who want a free tool.',
+        icon: 'tabler:tool',
+      },
+      {
+        title: 'Two services',
+        description: 'Logo design and web development needed their own campaigns, keywords and landing pages.',
+        icon: 'tabler:layout-grid',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Features2>
+
+  <!-- 4. Strategy ********************** -->
+
+  <Steps
+    tagline="The strategy"
+    title="How the account was built and managed"
+    items={[
+      {
+        title: 'Separate logo and web campaigns',
+        description:
+          'A Logo Search campaign ran alongside Web Design, Website Development and Web Development campaigns, each with its own budget.',
+        icon: 'tabler:layout-grid',
+      },
+      {
+        title: 'Phrase-match service keywords',
+        description:
+          'Keywords like “web development”, “website design” and “website development company” focused on hiring intent.',
+        icon: 'tabler:search',
+      },
+      {
+        title: 'Offer-led landing pages',
+        description: 'Landing pages led with the offer, from $29 custom logos to custom web design, with a short form.',
+        icon: 'tabler:browser',
+      },
+      {
+        title: 'Keyword pruning',
+        description:
+          'Under-performing keywords were paused or removed, so budget stayed on the terms that brought enquiries.',
+        icon: 'tabler:filter',
+      },
+      {
+        title: 'Search partners for extra reach',
+        description: 'Search partners added 14% of clicks at a lower $8.02 average CPC.',
+        icon: 'tabler:network',
+      },
+      {
+        title: 'Conversion tracking',
+        description: 'Leads were tracked as conversions, so the account was judged on enquiries, not just clicks.',
+        icon: 'tabler:chart-dots',
+      },
+    ]}
+  >
+    <Fragment slot="image">
+      <div class="flex h-full items-center justify-center">
+        <img
+          src={lpBlue.src}
+          width={lpBlue.width}
+          height={lpBlue.height}
+          alt="OneDesignPro $29 logo landing page"
+          loading="lazy"
+          class="w-full h-auto rounded-md shadow-lg"
+        />
+      </div>
+    </Fragment>
+  </Steps>
+
+  <!-- 5. Results *********************** -->
+
+  <section id="results" class="not-prose bg-gray-50 dark:bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20 space-y-16">
+      <header class="text-center max-w-3xl mx-auto">
+        <p class="text-base font-bold uppercase tracking-wide text-primary">The results</p>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold font-heading">What the data shows</h2>
+        <p class="mt-4 text-lg text-muted">Screenshots straight from the OneDesignPro Google Ads account.</p>
+      </header>
+
+      <!-- Account overview -->
+      <figure class={`${imgCard} max-w-4xl mx-auto`}>
+        <Image
+          src={shot('performance-overview')}
+          alt="OneDesignPro Google Ads overview: $8K cost, 862 clicks, 2.36% CTR and 175 conversions"
+          width={920}
+          height={305}
+          class="w-full h-auto"
+        />
+      </figure>
+
+      <!-- Campaigns & networks -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">One in five clicks converted</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          862 clicks produced <strong>175 conversions</strong>, a 20.3% conversion rate. The Logo Search campaign led
+          with a <strong>6.52% CTR</strong> on 288 clicks.
+        </p>
+        <div class="mt-8 grid gap-6 md:grid-cols-2 items-start">
+          <figure class={imgCard}>
+            <Image
+              src={shot('campaigns')}
+              alt="Campaigns: Logo Search Campaign $2,128.72, 288 clicks, 6.52% CTR; OneDesignPro Web Design $1,969.70, 247 clicks"
+              width={330}
+              height={280}
+              class="w-full h-auto"
+            />
+          </figure>
+          <figure class={imgCard}>
+            <Image
+              src={shot('networks')}
+              alt="Networks: Google Search 86% of clicks at $9.49 CPC, search partners 14% at $8.02"
+              width={338}
+              height={253}
+              class="w-full h-auto"
+            />
+          </figure>
+        </div>
+        <ul class="mt-6 grid gap-4 md:grid-cols-3">
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span><strong>Logo Search:</strong> 288 clicks at a 6.52% CTR</span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span><strong>Web Design (New):</strong> 247 clicks at a 1.70% CTR</span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span><strong>Search partners:</strong> 14% of clicks at $8.02 each</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Keywords & searches -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">Keywords with hiring intent</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          Top keywords covered web development and website design, and real searches included “web design company”,
+          “custom logo design” and “web design services”.
+        </p>
+        <div class="mt-8 grid gap-6 md:grid-cols-2 items-start">
+          <figure class={imgCard}>
+            <Image
+              src={shot('keywords')}
+              alt="Keywords: web development 90 clicks, website design 116 clicks, website development company 2.14% CTR"
+              width={452}
+              height={380}
+              class="w-full h-auto"
+            />
+          </figure>
+          <figure class={imgCard}>
+            <Image
+              src={shot('searches')}
+              alt="Top searches: website design, web design, logo design, web development, web design company, custom logo design"
+              width={452}
+              height={405}
+              class="w-full h-auto"
+            />
+          </figure>
+        </div>
+      </div>
+
+      <!-- Landing pages -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">Landing pages built to convert</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          Each page repeated the offer, showed trust signals like reviews and client logos, and kept the form short.
+        </p>
+        <div class="mt-8 grid gap-6 md:grid-cols-2">
+          {
+            landingPages.map((p) => (
+              <figure class={imgCard}>
+                <img
+                  src={p.img.src}
+                  width={p.img.width}
+                  height={p.img.height}
+                  alt={p.alt}
+                  loading="lazy"
+                  class="w-full h-auto"
+                />
+              </figure>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Takeaways ********************* -->
+
+  <Features2
+    tagline="Key takeaways"
+    title="Why it worked"
+    columns={3}
+    items={[
+      {
+        title: 'Separate campaigns per service',
+        description: 'Logo and web campaigns had their own keywords and budgets, so each could be judged on its own.',
+        icon: 'tabler:layout-grid',
+      },
+      {
+        title: 'Offer-led landing pages',
+        description: 'A clear $29 logo offer and a short form helped one in five clicks become a conversion.',
+        icon: 'tabler:tag',
+      },
+      {
+        title: 'Keep pruning',
+        description: 'Pausing weak keywords kept budget on searches with hiring intent.',
+        icon: 'tabler:cut',
+      },
+    ]}
+  />
+
+  <!-- 7. CTA *************************** -->
+
+  <CallToAction
+    title="Selling design or web services?"
+    subtitle="I'll audit your Google Ads account and show you where the next qualified leads will come from."
+    actions={[auditCta]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </CallToAction>
+
+  <!-- 8. Contact *********************** -->
+
+  <ContactSection formTitle="Get in touch about Google Ads for your agency" />
+
+  <!-- 9. FAQ *************************** -->
+
+  <FAQs
+    tagline="FAQ"
+    title="Google Ads for design agencies"
+    schema
+    items={[
+      {
+        title: 'Does Google Ads work for logo and web design services?',
+        description:
+          'Yes. For OneDesignPro, Google Search campaigns turned 862 clicks into 175 conversions, a 20.3% conversion rate.',
+      },
+      {
+        title: 'Why are web design clicks so expensive?',
+        description:
+          'Many agencies bid on the same keywords. In this account Google Search clicks averaged $9.49, which is why landing pages and conversion rate matter so much.',
+      },
+      {
+        title: 'Should I run logo and web design in one campaign?',
+        description:
+          'Separate campaigns work better. Here the Logo Search campaign reached a 6.52% CTR, far above the web design campaigns.',
+      },
+      {
+        title: 'Do you also run Meta Ads?',
+        description: 'Yes. OneDesignPro also ran Facebook and Instagram campaigns that generated 1,066 leads.',
+      },
+    ]}
+  />
+</Layout>

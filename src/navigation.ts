@@ -24,6 +24,7 @@ export const headerData = {
             { text: 'BioTherm Solutions', href: getPermalink('/case-studies/biotherm-solutions-google-ads') },
             { text: 'Xperti', href: getPermalink('/case-studies/xperti') },
             { text: 'OneContentPro', href: getPermalink('/case-studies/onecontentpro') },
+            { text: 'OneDesignPro', href: getPermalink('/case-studies/onedesignpro-google-ads') },
           ],
         },
         {
