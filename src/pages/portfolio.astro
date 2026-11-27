@@ -1,16 +1,17 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 
-import Projects from '~/components/widgets/Projects.astro';
+import FilterCards from '~/components/widgets/FilterCards.astro';
 import Gallery from '~/components/widgets/Gallery.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import ContactSection from '~/components/widgets/ContactSection.astro';
 import { getPermalink } from '~/utils/permalinks';
-import { portfolioProjects, adCreatives, HOME_CREATIVE_COUNT } from '~/portfolio';
+import { portfolioProjects, caseStudies, adCreatives, HOME_CREATIVE_COUNT } from '~/portfolio';
 
 /*
  * Full portfolio. Projects and ad creatives are listed in src/portfolio.ts;
- * add new entries there and they appear here automatically.
+ * add new entries there and they appear here automatically. Each project card takes its
+ * industry, services and stats from the case study it links to (matched by href).
  */
 
 const metadata = {
@@ -18,22 +19,51 @@ const metadata = {
   description:
     'Google Ads and Meta Ads projects by Umair Ayub: healthcare, legal, education, B2B and app campaigns with case studies, results and ad creatives.',
 };
+
+const items = portfolioProjects.map((p) => {
+  const cs = caseStudies.find((c) => c.href === p.href);
+  const image = typeof p.image === 'string' ? { src: p.image, alt: p.title ?? '' } : p.image;
+  return {
+    eyebrow: p.title ?? '',
+    subtitle: cs?.subtitle ?? '',
+    title: p.result ?? cs?.title ?? '',
+    description: p.description ?? '',
+    href: p.href ?? '#',
+    image: { src: String(image?.src ?? ''), alt: image?.alt ?? p.title ?? '' },
+    tags: p.tags ?? [],
+    stats: cs?.stats ?? [],
+    filters: { industry: cs ? [cs.industry] : [], service: cs?.services ?? [] },
+  };
+});
 ---
 
 <Layout metadata={metadata}>
-  <!-- Projects ************************* -->
+  <!-- 1. Intro ************************* -->
 
-  <Projects
-    id="projects"
-    tagline="Portfolio"
-    title="Marketing projects portfolio"
-    subtitle="Google Ads and Meta Ads projects I have planned, built and managed, with the results they delivered."
-    items={portfolioProjects}
-  >
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
-    </Fragment>
-  </Projects>
+  <section class="not-prose">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-16 md:pt-24 pb-16 md:pb-20">
+      <h1 class="font-heading font-bold tracking-tight leading-tight text-4xl sm:text-5xl md:text-6xl">
+        Marketing projects <span class="text-primary">portfolio.</span>
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg md:text-xl text-muted">
+        Google Ads and Meta Ads projects I have planned, built and managed, with the results they delivered.
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. Filters + projects ************ -->
+
+  <FilterCards
+    heading="Which projects match your business?"
+    filterLabel="Filter projects"
+    countLabel="projects"
+    emptyText="No projects match these filters yet."
+    groups={[
+      { key: 'industry', label: 'Industry' },
+      { key: 'service', label: 'Service' },
+    ]}
+    items={items}
+  />
 
   <!-- Ad creatives ********************* -->
 
