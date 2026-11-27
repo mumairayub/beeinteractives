@@ -598,4 +598,23 @@ export const services: Array<Service> = [
       { value: '12', label: 'Advanced SEO services' },
     ],
   },
+  {
+    name: 'Amazon PPC',
+    subtitle: 'Sponsored Products, Brands & Display',
+    title: 'Amazon PPC Management Services',
+    description:
+      'Amazon advertising managed for profit: campaign structure, keyword harvesting, negative keywords, bid optimisation and ACoS control across Sponsored ad types.',
+    href: getPermalink('/amazon-ppc-services'),
+    image: {
+      src: '~/assets/images/portfolio/services/amazon-ppc-thumbnail.webp',
+      alt: 'Sponsored product listing mock-up with lower ACoS, higher ROAS and more sales',
+    },
+    platform: 'Amazon',
+    campaignTypes: ['Sponsored Products', 'Sponsored Brands', 'Sponsored Display'],
+    tags: ['Sponsored Ads', 'ACoS', 'Marketplace'],
+    stats: [
+      { value: '10+', label: 'Years of PPC experience' },
+      { value: '3', label: 'Sponsored ad types managed' },
+    ],
+  },
 ];

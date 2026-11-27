@@ -1,0 +1,402 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+import { Icon } from 'astro-icon/components';
+import Features from '~/components/widgets/Features.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Features3 from '~/components/widgets/Features3.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import ContactSection from '~/components/widgets/ContactSection.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+
+/*
+ * Amazon PPC Services page. Structure: hero (sponsored listing mock-up) → what good
+ * Amazon PPC does → ad types → services beyond campaign management → audit CTA →
+ * onboarding process → why work with me → contact → FAQ → final CTA.
+ * Content is written to be location-neutral and does not use Amazon's logo.
+ */
+
+const metadata = {
+  title: 'Amazon PPC Management Services: Sponsored Ads That Sell',
+  description:
+    'Amazon PPC management by Umair Ayub: Sponsored Products, Sponsored Brands and Sponsored Display campaigns, keyword harvesting, bid optimisation and ACoS control to grow profitable sales.',
+};
+
+const auditCta = { variant: 'primary' as const, text: 'Get a free Amazon PPC audit', href: '#contact' };
+---
+
+<Layout metadata={metadata}>
+  <!-- 1. Hero ************************** -->
+
+  <section class="relative overflow-hidden bg-slate-950 text-white not-prose">
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute -top-40 -left-40 h-130 w-130 rounded-full bg-amber-500/25 blur-3xl"></div>
+      <div class="absolute -bottom-48 right-0 h-140 w-140 rounded-full bg-orange-600/20 blur-3xl"></div>
+      <div
+        class="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(white_1px,transparent_1px),linear-gradient(90deg,white_1px,transparent_1px)] [background-size:56px_56px]"
+      >
+      </div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24 grid gap-12 lg:grid-cols-2 items-center">
+      <div class="text-center lg:text-left">
+        <p
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs sm:text-sm font-semibold uppercase tracking-widest text-amber-300"
+        >
+          <Icon name="tabler:shopping-cart" class="h-4 w-4" />
+          Amazon PPC Management
+        </p>
+        <h1
+          class="mt-6 font-heading font-extrabold uppercase leading-[0.95] tracking-tight text-4xl sm:text-6xl xl:text-7xl"
+        >
+          More sales.<br />
+          <span class="bg-linear-to-r from-amber-300 to-orange-400 bg-clip-text text-transparent">Lower ACoS.</span>
+        </h1>
+        <p class="mt-6 max-w-xl mx-auto lg:mx-0 text-lg text-slate-300">
+          Amazon Sponsored Products, Sponsored Brands and Sponsored Display campaigns managed for profit, not just
+          clicks. Get your products in front of shoppers who are ready to buy, and keep your advertising cost under
+          control.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-amber-500 px-8 py-4 text-base font-bold uppercase tracking-wide text-slate-950 shadow-lg shadow-amber-500/30 transition hover:bg-amber-400"
+          >
+            Get a free Amazon PPC audit
+            <Icon name="tabler:arrow-right" class="h-5 w-5" />
+          </a>
+          <a
+            href="#process"
+            class="inline-flex items-center gap-2 whitespace-nowrap px-4 py-4 text-base font-semibold text-slate-200 hover:text-white"
+          >
+            See my process
+            <Icon name="tabler:chevron-down" class="h-5 w-5" />
+          </a>
+        </div>
+      </div>
+
+      <!-- Sponsored listing mock-up -->
+      <div class="relative mx-auto w-full max-w-xl" aria-hidden="true">
+        <div
+          class="absolute -inset-3 rounded-4xl bg-linear-to-br from-amber-400 via-orange-500 to-amber-300 opacity-40 blur-xl"
+        >
+        </div>
+        <div class="relative rounded-4xl border border-white/10 bg-white p-6 text-slate-800 shadow-2xl">
+          <div class="flex items-center gap-3 rounded-lg border border-slate-200 px-4 py-2.5">
+            <Icon name="tabler:search" class="h-5 w-5 text-slate-400" />
+            <span class="text-sm text-slate-600">wireless earbuds</span>
+          </div>
+          <div class="mt-5 grid grid-cols-2 gap-4">
+            <div class="rounded-2xl border-2 border-amber-400 bg-amber-50 p-3">
+              <div class="flex aspect-square items-center justify-center rounded-xl bg-white">
+                <Icon name="tabler:headphones" class="h-16 w-16 text-slate-700" />
+              </div>
+              <p class="mt-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Sponsored</p>
+              <p class="text-sm font-semibold leading-snug">Your Product — Wireless Earbuds</p>
+              <div class="mt-1 flex items-center gap-0.5 text-amber-500">
+                <Icon name="tabler:star-filled" class="h-3.5 w-3.5" /><Icon
+                  name="tabler:star-filled"
+                  class="h-3.5 w-3.5"
+                /><Icon name="tabler:star-filled" class="h-3.5 w-3.5" /><Icon
+                  name="tabler:star-filled"
+                  class="h-3.5 w-3.5"
+                /><Icon name="tabler:star-half-filled" class="h-3.5 w-3.5" />
+              </div>
+              <p class="mt-1 inline-block rounded bg-slate-900 px-2 py-0.5 text-xs font-semibold text-white">
+                Top of search
+              </p>
+            </div>
+            <div class="space-y-3">
+              <div class="rounded-2xl bg-slate-900 p-4 text-white">
+                <p class="text-xs uppercase tracking-wide text-slate-400">ACoS</p>
+                <p class="text-2xl font-bold text-emerald-400">↓ Lower</p>
+              </div>
+              <div class="rounded-2xl bg-slate-900 p-4 text-white">
+                <p class="text-xs uppercase tracking-wide text-slate-400">ROAS</p>
+                <p class="text-2xl font-bold text-amber-300">↑ Higher</p>
+              </div>
+              <div class="rounded-2xl bg-slate-900 p-4 text-white">
+                <p class="text-xs uppercase tracking-wide text-slate-400">Organic rank</p>
+                <p class="text-2xl font-bold text-sky-300">↑ Up</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. What good Amazon PPC does ***** -->
+
+  <Features2
+    tagline="Why Amazon PPC"
+    title="What good Amazon PPC management does for you"
+    subtitle="Shoppers rarely buy the first time they see a product. The right mix of ads keeps you visible from the first search to the final purchase."
+    columns={2}
+    items={[
+      {
+        title: 'Follows the real shopper journey',
+        description:
+          'Shoppers search, compare, leave and come back. Campaigns are planned to reach them at each step, not just at the first search.',
+        icon: 'tabler:route',
+      },
+      {
+        title: 'Beats competitors with Sponsored Products',
+        description:
+          'Your products appear at the top of search results and on competitor product pages, right where buying decisions are made.',
+        icon: 'tabler:trophy',
+      },
+      {
+        title: 'Grows sales, not just traffic',
+        description:
+          'Every campaign is judged on sales, ACoS and profit, so ad spend turns into orders rather than clicks that never convert.',
+        icon: 'tabler:chart-arrows-vertical',
+      },
+      {
+        title: 'Brings shoppers back with Sponsored Display',
+        description:
+          'Retarget shoppers who viewed your products, or similar ones, so they come back and complete the purchase.',
+        icon: 'tabler:repeat',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-amber-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Features2>
+
+  <!-- 3. Ad types ********************** -->
+
+  <Features
+    tagline="Ad types"
+    title="Amazon ad types I manage"
+    subtitle="Each ad type has a different job. A strong account uses them together."
+    columns={3}
+    items={[
+      {
+        title: 'Sponsored Products',
+        description:
+          'Keyword and product-targeted ads for individual listings, the foundation of most profitable Amazon advertising.',
+        icon: 'tabler:package',
+      },
+      {
+        title: 'Sponsored Brands',
+        description:
+          'Headline, store and video ads that show your logo and several products together to build brand awareness.',
+        icon: 'tabler:badge',
+      },
+      {
+        title: 'Sponsored Display',
+        description: 'Audience and product-targeted display ads that retarget shoppers on and off the marketplace.',
+        icon: 'tabler:device-desktop',
+      },
+    ]}
+  />
+
+  <!-- 4. Beyond campaigns ************** -->
+
+  <Features3
+    tagline="What's included"
+    title="Amazon PPC services that go beyond managing campaigns"
+    subtitle="Ads only work when the listing, keywords and budget work too. These are the areas I cover."
+    columns={3}
+    items={[
+      {
+        title: 'Account & campaign audit',
+        description:
+          'A full review of structure, targeting, search terms, bids and wasted spend, with a clear fix list.',
+        icon: 'tabler:zoom-check',
+      },
+      {
+        title: 'Campaign structure',
+        description: 'Clean auto, manual, exact, phrase and product-targeting campaigns that are easy to control.',
+        icon: 'tabler:sitemap',
+      },
+      {
+        title: 'Keyword research & harvesting',
+        description: 'Finding converting search terms in auto campaigns and moving them into manual campaigns.',
+        icon: 'tabler:search',
+      },
+      {
+        title: 'Negative keywords',
+        description: 'Blocking irrelevant and unprofitable searches so budget only goes to shoppers likely to buy.',
+        icon: 'tabler:filter-off',
+      },
+      {
+        title: 'Bid & budget optimisation',
+        description: 'Adjusting bids by performance, placement and time so spend follows profit.',
+        icon: 'tabler:adjustments',
+      },
+      {
+        title: 'ACoS & TACoS management',
+        description: 'Setting target ACoS by product margin and tracking total ad cost against total sales.',
+        icon: 'tabler:percentage',
+      },
+      {
+        title: 'Listing optimisation advice',
+        description: 'Recommendations on titles, images, bullets and A+ content to raise conversion rate.',
+        icon: 'tabler:file-text',
+      },
+      {
+        title: 'Product launch campaigns',
+        description: 'Building visibility and early sales for new products to kick-start organic ranking.',
+        icon: 'tabler:rocket',
+      },
+      {
+        title: 'Competitor & product targeting',
+        description: 'Showing your ads on competitor listings and defending your own product pages.',
+        icon: 'tabler:target-arrow',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-amber-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Features3>
+
+  <!-- 5. Audit CTA ********************* -->
+
+  <CallToAction
+    title="Struggling to make your Amazon PPC profitable?"
+    subtitle="I'll review your advertising account and show you where spend is being wasted and where the quick wins are."
+    actions={[auditCta]}
+  />
+
+  <!-- 6. Process *********************** -->
+
+  <Steps
+    id="process"
+    tagline="Process"
+    title="How we get started"
+    items={[
+      {
+        title: 'Step 1: Discovery call',
+        description: 'Understanding your products, margins, goals and the problems you want to solve.',
+        icon: 'tabler:phone-call',
+      },
+      {
+        title: 'Step 2: Account deep dive',
+        description: 'Reviewing campaigns, search terms and listings to find wasted spend and missed opportunities.',
+        icon: 'tabler:zoom-check',
+      },
+      {
+        title: 'Step 3: Market & competitor research',
+        description: 'Looking at search demand, competitor ads and pricing to see where you can win.',
+        icon: 'tabler:chart-bar',
+      },
+      {
+        title: 'Step 4: Strategy & setup',
+        description: 'Restructuring or building campaigns around clear targets for ACoS, sales and growth.',
+        icon: 'tabler:settings',
+      },
+      {
+        title: 'Step 5: Ongoing optimisation',
+        description: 'Regular keyword harvesting, negatives, bid and budget changes based on the latest data.',
+        icon: 'tabler:adjustments',
+      },
+      {
+        title: 'Step 6: Reporting & check-ins',
+        description:
+          'Clear reports on sales, ACoS and profit, plus regular check-ins on what changed and what is next.',
+        icon: 'tabler:report-analytics',
+      },
+    ]}
+  />
+
+  <!-- 7. Why me ************************ -->
+
+  <Features
+    tagline="Why work with me"
+    title="A PPC specialist focused on your profit"
+    columns={3}
+    items={[
+      {
+        title: 'Goals mapped to the shopper lifecycle',
+        description:
+          'Awareness, consideration and conversion each get the right ad type and budget, tied to your business goals.',
+        icon: 'tabler:target-arrow',
+      },
+      {
+        title: 'Constant evaluation',
+        description:
+          'Campaigns are reviewed and adjusted regularly, so problems are fixed early and winners get more budget.',
+        icon: 'tabler:chart-dots',
+      },
+      {
+        title: 'Direct access to the specialist',
+        description: 'You work with the person managing your ads, backed by 10+ years of paid advertising experience.',
+        icon: 'tabler:user-check',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-amber-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Features>
+
+  <!-- 8. Contact *********************** -->
+
+  <ContactSection formTitle="Get in touch about Amazon PPC" />
+
+  <!-- 9. FAQ *************************** -->
+
+  <FAQs
+    tagline="FAQ"
+    title="Amazon PPC FAQs"
+    schema
+    items={[
+      {
+        title: 'What does Amazon PPC management include?',
+        description:
+          'Account audits, campaign structure, keyword research and harvesting, negative keywords, bid and budget optimisation, ACoS management and regular reporting.',
+      },
+      {
+        title: 'Why hire an Amazon PPC specialist?',
+        description:
+          'Amazon advertising changes quickly and small mistakes waste budget. A specialist keeps campaigns structured, optimised and focused on profitable sales.',
+      },
+      {
+        title: 'What is ACoS?',
+        description:
+          'Advertising Cost of Sale: your ad spend divided by the sales those ads produced. A lower ACoS means each sale costs less in advertising.',
+      },
+      {
+        title: 'How long does it take to see results?',
+        description:
+          'Quick wins like cutting wasted spend can show within a few weeks. Bigger improvements come over two to three months as data builds up.',
+      },
+      {
+        title: 'How will you make changes to my account?',
+        description:
+          'With your permission, through access to your advertising console. Changes are explained in regular reports, and nothing major happens without your agreement.',
+      },
+      {
+        title: 'Which metrics do you focus on?',
+        description: 'Sales, ACoS, TACoS, ROAS, conversion rate and profit, not just clicks or impressions.',
+      },
+      {
+        title: 'Is there a minimum contract?',
+        description:
+          'Get in touch to discuss your account. Terms depend on the size of the account and the work needed.',
+      },
+      {
+        title: 'Can Amazon PPC help organic rankings?',
+        description:
+          'Yes. Sales driven by ads can help your products rank higher organically, which reduces how much you rely on ads over time.',
+      },
+    ]}
+  />
+
+  <!-- 10. Final CTA ******************** -->
+
+  <CallToAction
+    title="Ready to grow your Amazon sales profitably?"
+    subtitle="Book a free Amazon PPC audit and get an honest, specific plan for your account."
+    actions={[auditCta]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-amber-50 dark:bg-transparent"></div>
+    </Fragment>
+  </CallToAction>
+</Layout>
