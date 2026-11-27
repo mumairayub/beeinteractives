@@ -86,6 +86,19 @@ export const portfolioProjects: Array<Project> = [
     href: getPermalink('/case-studies/strideiq-app'),
     linkText: 'Read the case study',
   },
+  {
+    title: 'Xperti',
+    description:
+      'Google Search campaigns for a tech talent hub, reaching Java and software developers searching for US jobs.',
+    image: {
+      src: '~/assets/images/portfolio/case-studies/xperti/thumbnail.webp',
+      alt: 'Xperti case study: 550 conversions from Google Ads at $1.21 per click',
+    },
+    tags: ['Recruitment', 'Google Ads'],
+    result: '550 conversions at $1.21 per click',
+    href: getPermalink('/case-studies/xperti'),
+    linkText: 'Read the case study',
+  },
 ];
 
 /*
