@@ -579,4 +579,23 @@ export const services: Array<Service> = [
       { value: '391K', label: 'Impressions on Bing & partners' },
     ],
   },
+  {
+    name: 'SEO',
+    subtitle: 'Technical, on-page, content & AI search',
+    title: 'SEO Services',
+    description:
+      'Search engine optimisation that grows organic traffic and leads: technical SEO, keyword strategy, content, link building and optimisation for AI-powered search.',
+    href: getPermalink('/seo-services'),
+    image: {
+      src: '~/assets/images/portfolio/services/seo-thumbnail.webp',
+      alt: 'Search results mock-up with your business ranking number one',
+    },
+    platform: 'Organic search',
+    campaignTypes: ['SEO', 'Local SEO'],
+    tags: ['Technical SEO', 'Content', 'AI Search'],
+    stats: [
+      { value: '10+', label: 'Years of digital marketing experience' },
+      { value: '12', label: 'Advanced SEO services' },
+    ],
+  },
 ];

@@ -10,6 +10,7 @@ export const headerData = {
         { text: 'Google Ads', href: getPermalink('/google-ads-services') },
         { text: 'Meta Ads', href: getPermalink('/meta-ads-services') },
         { text: 'Microsoft Ads', href: getPermalink('/microsoft-ads-services') },
+        { text: 'SEO', href: getPermalink('/seo-services') },
         { text: 'All services →', href: getPermalink('/services') },
       ],
     },

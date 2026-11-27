@@ -1,0 +1,473 @@
+---
+import { getPermalink } from '~/utils/permalinks';
+import Layout from '~/layouts/PageLayout.astro';
+
+import { Icon } from 'astro-icon/components';
+import Features from '~/components/widgets/Features.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Features3 from '~/components/widgets/Features3.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import ContactSection from '~/components/widgets/ContactSection.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+
+/*
+ * SEO Services page. Structure: hero (search results mock-up) → how I work →
+ * AI search (GEO / AEO / AIO) → modern ranking factors → audit CTA → SEO process →
+ * full service list → industries → contact → FAQ → final CTA.
+ * Content is written to be location-neutral.
+ */
+
+const metadata = {
+  title: 'SEO Services: Search Engine Optimization That Brings Leads',
+  description:
+    'SEO services by Umair Ayub: technical SEO, keyword research, on-page and content optimisation, link building and optimisation for AI search (GEO, AEO and AIO) to grow organic traffic and leads.',
+};
+
+const auditCta = { variant: 'primary' as const, text: 'Get a free SEO audit', href: '#contact' };
+
+const industries = [
+  'Healthcare',
+  'Legal',
+  'Education',
+  'Recruitment',
+  'Ecommerce',
+  'SaaS & apps',
+  'Home services',
+  'Publishing',
+  'B2B & manufacturing',
+  'Agencies',
+];
+---
+
+<Layout metadata={metadata}>
+  <!-- 1. Hero ************************** -->
+
+  <section class="relative overflow-hidden bg-slate-950 text-white not-prose">
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute -top-40 -left-40 h-130 w-130 rounded-full bg-emerald-600/25 blur-3xl"></div>
+      <div class="absolute -bottom-48 right-0 h-140 w-140 rounded-full bg-blue-600/25 blur-3xl"></div>
+      <div
+        class="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(white_1px,transparent_1px),linear-gradient(90deg,white_1px,transparent_1px)] [background-size:56px_56px]"
+      >
+      </div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24 grid gap-12 lg:grid-cols-2 items-center">
+      <div class="text-center lg:text-left">
+        <p
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs sm:text-sm font-semibold uppercase tracking-widest text-emerald-300"
+        >
+          <Icon name="tabler:search" class="h-4 w-4" />
+          Search Engine Optimization
+        </p>
+        <h1
+          class="mt-6 font-heading font-extrabold uppercase leading-[0.95] tracking-tight text-4xl sm:text-6xl xl:text-7xl"
+        >
+          Rank higher.<br />
+          <span class="bg-linear-to-r from-emerald-400 to-blue-400 bg-clip-text text-transparent"
+            >Get found. Get leads.</span
+          >
+        </h1>
+        <p class="mt-6 max-w-xl mx-auto lg:mx-0 text-lg text-slate-300">
+          SEO that grows your organic traffic and turns it into enquiries: technical fixes, keyword strategy, content
+          and authority building, plus optimisation for the new wave of AI-powered search.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-emerald-600 px-8 py-4 text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-emerald-600/30 transition hover:bg-emerald-500"
+          >
+            Get a free SEO audit
+            <Icon name="tabler:arrow-right" class="h-5 w-5" />
+          </a>
+          <a
+            href="#process"
+            class="inline-flex items-center gap-2 whitespace-nowrap px-4 py-4 text-base font-semibold text-slate-200 hover:text-white"
+          >
+            See my process
+            <Icon name="tabler:chevron-down" class="h-5 w-5" />
+          </a>
+        </div>
+      </div>
+
+      <!-- Search results mock-up -->
+      <div class="relative mx-auto w-full max-w-xl" aria-hidden="true">
+        <div
+          class="absolute -inset-3 rounded-4xl bg-linear-to-br from-emerald-500 via-blue-600 to-emerald-400 opacity-40 blur-xl"
+        >
+        </div>
+        <div class="relative rounded-4xl border border-white/10 bg-white p-6 text-slate-800 shadow-2xl">
+          <div class="flex items-center gap-3 rounded-full border border-slate-200 px-4 py-2.5 shadow-sm">
+            <Icon name="tabler:search" class="h-5 w-5 text-slate-400" />
+            <span class="text-sm text-slate-600">best service near me</span>
+          </div>
+          <div class="mt-5 space-y-4">
+            <div class="rounded-2xl border-2 border-emerald-500 bg-emerald-50 p-4">
+              <div class="flex items-center justify-between">
+                <p class="text-xs text-emerald-700">yourbusiness.com</p>
+                <span class="rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-bold text-white">#1</span>
+              </div>
+              <p class="mt-1 font-semibold text-blue-700">Your Business | The Service People Search For</p>
+              <p class="mt-1 text-sm text-slate-600">
+                Clear answers, fast pages and trusted content that search engines and AI assistants recommend.
+              </p>
+              <div class="mt-2 flex items-center gap-1 text-xs text-amber-500">
+                <Icon name="tabler:star-filled" class="h-3.5 w-3.5" /><Icon
+                  name="tabler:star-filled"
+                  class="h-3.5 w-3.5"
+                /><Icon name="tabler:star-filled" class="h-3.5 w-3.5" /><Icon
+                  name="tabler:star-filled"
+                  class="h-3.5 w-3.5"
+                /><Icon name="tabler:star-filled" class="h-3.5 w-3.5" />
+                <span class="ml-1 text-slate-500">Rich result</span>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 p-4 opacity-70">
+              <p class="text-xs text-slate-500">competitor-one.com</p>
+              <p class="mt-1 font-semibold text-blue-700/80">Competitor One | Services</p>
+              <div class="mt-2 h-2 w-4/5 rounded bg-slate-200"></div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 p-4 opacity-50">
+              <p class="text-xs text-slate-500">competitor-two.com</p>
+              <p class="mt-1 font-semibold text-blue-700/70">Competitor Two | Home</p>
+              <div class="mt-2 h-2 w-3/5 rounded bg-slate-200"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. How I work ******************** -->
+
+  <Features2
+    tagline="How I work"
+    title="SEO built around your customers, not just rankings"
+    subtitle="Rankings only matter when they bring the right visitors. Every SEO decision is tied to the searches your customers make and the enquiries they lead to."
+    columns={3}
+    items={[
+      {
+        title: 'Search intent first',
+        description:
+          'I target the searches people make when they are ready to buy, compare or book, not just high-volume keywords.',
+        icon: 'tabler:target-arrow',
+      },
+      {
+        title: 'Technical foundations',
+        description: 'Fast, crawlable, mobile-friendly pages that search engines can understand and users enjoy using.',
+        icon: 'tabler:settings',
+      },
+      {
+        title: 'Measured on leads',
+        description:
+          'Organic traffic, rankings and conversions are tracked together, so you can see what SEO brings to the business.',
+        icon: 'tabler:chart-dots',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-emerald-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Features2>
+
+  <!-- 3. AI search ********************* -->
+
+  <Features
+    tagline="AI search"
+    title="Be the answer in AI-powered search"
+    subtitle="People now get answers from AI overviews, chat assistants and voice search, not only from a list of links. Your content needs to be clear enough for these tools to quote and recommend."
+    columns={3}
+    items={[
+      {
+        title: 'Generative Engine Optimization (GEO)',
+        description:
+          'Structuring content, facts and brand signals so generative AI tools understand your business and include it in their answers.',
+        icon: 'tabler:sparkles',
+      },
+      {
+        title: 'Answer Engine Optimization (AEO)',
+        description:
+          'Writing direct, well-organised answers to real questions so you can win featured snippets, “People also ask” and voice results.',
+        icon: 'tabler:message-question',
+      },
+      {
+        title: 'AI Optimization (AIO)',
+        description:
+          'Making your site easy for AI crawlers to read: clean structure, schema markup, clear entities and trustworthy sources.',
+        icon: 'tabler:robot',
+      },
+    ]}
+  />
+
+  <!-- 4. Ranking factors *************** -->
+
+  <Features3
+    tagline="Modern SEO"
+    title="What matters for rankings today"
+    subtitle="Search engines change all the time. These are the areas I focus on to keep your site visible."
+    columns={3}
+    items={[
+      {
+        title: 'Mobile-first indexing',
+        description: 'Search engines judge your site by its mobile version, so mobile speed and layout come first.',
+        icon: 'tabler:device-mobile',
+      },
+      {
+        title: 'Featured snippets',
+        description:
+          'Formatting answers, lists and tables so your page can take the top spot above the regular results.',
+        icon: 'tabler:list-details',
+      },
+      {
+        title: 'Voice search',
+        description: 'Covering the natural, question-style phrases people use when they speak to their devices.',
+        icon: 'tabler:microphone',
+      },
+      {
+        title: 'Refreshing existing content',
+        description: 'Updating and expanding pages that already rank is often the fastest way to win more traffic.',
+        icon: 'tabler:refresh',
+      },
+      {
+        title: 'Semantic search',
+        description:
+          'Search engines understand meaning, not just keywords, so content covers topics fully and naturally.',
+        icon: 'tabler:brain',
+      },
+      {
+        title: 'Deep internal linking',
+        description:
+          'Linking related pages helps search engines find your content and guides visitors to what they need.',
+        icon: 'tabler:link',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-emerald-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Features3>
+
+  <!-- 5. Audit CTA ********************* -->
+
+  <CallToAction
+    title="Get your free SEO audit"
+    subtitle="I'll review your site and show you the technical issues, content gaps and quick wins holding your rankings back."
+    actions={[auditCta]}
+  />
+
+  <!-- 6. Process *********************** -->
+
+  <Steps
+    id="process"
+    tagline="Process"
+    title="My SEO process"
+    items={[
+      {
+        title: 'Step 1: Keyword analysis',
+        description:
+          'Researching the searches your customers make and the intent behind them, so effort goes into keywords that can bring business.',
+        icon: 'tabler:search',
+      },
+      {
+        title: 'Step 2: Technical and code optimisation',
+        description:
+          'Fixing crawl errors, indexing issues, page speed, mobile usability and code so search engines can read your site properly.',
+        icon: 'tabler:code',
+      },
+      {
+        title: 'Step 3: Keyword mapping',
+        description:
+          'Assigning each target keyword to the right page, so pages do not compete with each other and every topic has a home.',
+        icon: 'tabler:sitemap',
+      },
+      {
+        title: 'Step 4: On-page content optimisation',
+        description:
+          'Improving titles, headings, copy and media so each page clearly answers what searchers are looking for.',
+        icon: 'tabler:file-text',
+      },
+      {
+        title: 'Step 5: Internal linking',
+        description:
+          'Building a clear link structure that spreads authority across your site and guides visitors towards enquiries.',
+        icon: 'tabler:link',
+      },
+      {
+        title: 'Step 6: Authority & reporting',
+        description:
+          'Earning relevant backlinks, tracking rankings, traffic and conversions, and reporting on what changed and what is next.',
+        icon: 'tabler:trending-up',
+      },
+    ]}
+  />
+
+  <!-- 7. Services ********************** -->
+
+  <Features
+    tagline="What's included"
+    title="Advanced SEO services"
+    subtitle="Every engagement starts with an audit. From there, I combine the services your site needs most."
+    columns={3}
+    items={[
+      {
+        title: 'SEO strategy',
+        description:
+          'A clear plan of priorities based on your goals, competitors and the opportunities in your market.',
+        icon: 'tabler:map',
+      },
+      {
+        title: 'Technical SEO audit',
+        description: 'A full check of crawling, indexing, site structure, redirects and errors, with a fix list.',
+        icon: 'tabler:zoom-check',
+      },
+      {
+        title: 'Core Web Vitals & site speed',
+        description: 'Improving loading speed, interactivity and layout stability for a smoother experience.',
+        icon: 'tabler:bolt',
+      },
+      {
+        title: 'Keyword mapping',
+        description: 'Matching keywords to pages and finding the topics your site is missing.',
+        icon: 'tabler:route',
+      },
+      {
+        title: 'Header & content optimisation',
+        description: 'Clear headings and well-structured content that is easy to read and easy to rank.',
+        icon: 'tabler:heading',
+      },
+      {
+        title: 'Content gap analysis',
+        description: 'Finding questions and topics your competitors cover and you do not, then filling the gaps.',
+        icon: 'tabler:file-search',
+      },
+      {
+        title: 'Schema markup',
+        description: 'Structured data that helps search engines understand your pages and can earn rich results.',
+        icon: 'tabler:code-dots',
+      },
+      {
+        title: 'Backlink gap analysis',
+        description: 'Comparing your backlinks with competitors to find realistic link-building opportunities.',
+        icon: 'tabler:link-plus',
+      },
+      {
+        title: 'E-E-A-T recommendations',
+        description:
+          'Showing experience, expertise, authority and trust through authors, reviews and credible sources.',
+        icon: 'tabler:shield-check',
+      },
+      {
+        title: 'Spam & penalty audit',
+        description: 'Spotting risky links and low-quality pages that could hold your site back, and cleaning them up.',
+        icon: 'tabler:alert-triangle',
+      },
+      {
+        title: 'Algorithm update recovery',
+        description: 'Reviewing traffic drops after search updates and updating content to meet the latest guidelines.',
+        icon: 'tabler:refresh-alert',
+      },
+      {
+        title: 'Local SEO',
+        description: 'Business profile optimisation, local pages and citations so nearby customers can find you.',
+        icon: 'tabler:map-pin',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-emerald-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Features>
+
+  <!-- 8. Industries ******************** -->
+
+  <section class="not-prose">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20 text-center">
+      <p class="text-base font-bold uppercase tracking-wide text-primary">Industries</p>
+      <h2 class="mt-2 text-3xl md:text-4xl font-bold font-heading">SEO for businesses across industries</h2>
+      <p class="mt-4 text-lg text-muted max-w-3xl mx-auto">
+        The fundamentals are the same everywhere, but every industry searches differently. SEO plans are tailored to how
+        your customers look for you.
+      </p>
+      <ul class="mt-8 flex flex-wrap justify-center gap-3 list-none">
+        {
+          industries.map((i) => (
+            <li class="rounded-full border border-gray-200 bg-white px-5 py-2.5 font-medium shadow-sm dark:border-slate-700 dark:bg-slate-900">
+              {i}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-8 text-muted">
+        See my paid search results in the
+        <a href={getPermalink('/case-studies')} class="font-semibold text-primary hover:underline">case studies</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- 9. Contact *********************** -->
+
+  <ContactSection formTitle="Get in touch about SEO" />
+
+  <!-- 10. FAQ ************************** -->
+
+  <FAQs
+    tagline="FAQ"
+    title="SEO FAQs"
+    schema
+    items={[
+      {
+        title: 'What is SEO?',
+        description:
+          'Search engine optimisation is the work of improving your website so it ranks higher in search results for the searches your customers make, bringing in free, organic traffic.',
+      },
+      {
+        title: 'How long does SEO take to work?',
+        description:
+          'Technical fixes and content updates can show results within weeks, but most sites see meaningful growth over three to six months, depending on competition.',
+      },
+      {
+        title: 'What is included in your SEO services?',
+        description:
+          'An audit, keyword research and mapping, technical fixes, on-page and content optimisation, internal linking, link building, schema markup and regular reporting.',
+      },
+      {
+        title: 'What are GEO, AEO and AIO?',
+        description:
+          'They are ways of optimising for AI-powered search: making your content clear and structured enough for AI overviews, chat assistants and voice search to quote and recommend.',
+      },
+      {
+        title: 'Do you guarantee first-page rankings?',
+        description:
+          'No honest SEO can guarantee rankings, because search engines decide them. What I can promise is a clear plan, best-practice work and transparent reporting on progress.',
+      },
+      {
+        title: 'Do you offer local SEO?',
+        description:
+          'Yes. Local SEO includes business profile optimisation, location pages, reviews strategy and citations so nearby customers can find you.',
+      },
+      {
+        title: 'Can SEO and paid ads work together?',
+        description:
+          'Yes. Paid search data shows which keywords convert, which helps SEO focus on the right terms, while SEO lowers your reliance on paid clicks over time.',
+      },
+      {
+        title: 'How do you charge for SEO?',
+        description:
+          'Pricing depends on the size of your site and how competitive your market is. Get in touch for a quote.',
+      },
+    ]}
+  />
+
+  <!-- 11. Final CTA ******************** -->
+
+  <CallToAction
+    title="Ready to grow your organic traffic?"
+    subtitle="Book a free SEO audit and get an honest, specific plan for your website."
+    actions={[auditCta]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-emerald-50 dark:bg-transparent"></div>
+    </Fragment>
+  </CallToAction>
+</Layout>
