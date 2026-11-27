@@ -1,0 +1,63 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+import Projects from '~/components/widgets/Projects.astro';
+import Gallery from '~/components/widgets/Gallery.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ContactSection from '~/components/widgets/ContactSection.astro';
+import { portfolioProjects, adCreatives } from '~/portfolio';
+
+/*
+ * Full portfolio. Projects and ad creatives are listed in src/portfolio.ts;
+ * add new entries there and they appear here automatically.
+ */
+
+const metadata = {
+  title: 'Marketing Projects Portfolio',
+  description:
+    'Google Ads and Meta Ads projects by Umair Ayub: healthcare, legal, education, B2B and app campaigns with case studies, results and ad creatives.',
+};
+---
+
+<Layout metadata={metadata}>
+  <!-- Projects ************************* -->
+
+  <Projects
+    id="projects"
+    tagline="Portfolio"
+    title="Marketing projects portfolio"
+    subtitle="Google Ads and Meta Ads projects I have planned, built and managed, with the results they delivered."
+    items={portfolioProjects}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Projects>
+
+  <!-- Ad creatives ********************* -->
+
+  <Gallery
+    id="creatives"
+    tagline="Creatives"
+    title="Ad creatives & social media"
+    subtitle="A selection of ads and social posts from my campaigns. Click any image to enlarge it."
+    columns={4}
+    images={adCreatives}
+  />
+
+  <!-- CTA ****************************** -->
+
+  <CallToAction
+    title="Want results like these?"
+    subtitle="I'll audit your Google Ads or Meta Ads account and show you where your next leads will come from."
+    actions={[{ variant: 'primary', text: 'Get a free PPC audit', href: '#contact' }]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </CallToAction>
+
+  <!-- Contact ************************** -->
+
+  <ContactSection formTitle="Get in touch about your campaigns" />
+</Layout>

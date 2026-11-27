@@ -14,6 +14,7 @@ import Features3 from '~/components/widgets/Features3.astro';
 import ClientLogos from '~/components/widgets/ClientLogos.astro';
 import ContactSection from '~/components/widgets/ContactSection.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
+import { portfolioProjects, adCreatives, HOME_PROJECT_COUNT } from '~/portfolio';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE, METADATA, I18N } from 'astrowind:config';
 import favIconSvg from '~/assets/favicons/favicon.svg';
@@ -58,36 +59,7 @@ const structuredData = [
   },
 ];
 
-const ads = [
-  { file: 'ad-01.jpg', caption: 'Arthur Lawrence — recruitment ad' },
-  { file: 'ad-02.jpg', caption: 'Arthur Lawrence — recruitment ad' },
-  { file: 'ad-03.png', caption: 'Arthur Lawrence — hiring campaign, Texas' },
-  { file: 'ad-04.png', caption: 'ROI Staffing — hiring ad' },
-  { file: 'ad-05.jpg', caption: 'ROI Staffing — career campaign' },
-  { file: 'ad-06.jpg', caption: 'Xperti — hot jobs' },
-  { file: 'ad-07.jpg', caption: 'Xperti — hot jobs' },
-  { file: 'ad-08.jpg', caption: "OneContentPro — Women's Day offer" },
-  { file: 'ad-09.jpg', caption: 'OneContentPro — Easter sale' },
-  { file: 'ad-10.jpg', caption: 'OneContentPro — Halloween offer' },
-  { file: 'ad-11.png', caption: 'OneContentPro — SEO services' },
-  { file: 'ad-12.jpg', caption: 'Vista Book Writing — book trailers' },
-  { file: 'ad-13.jpg', caption: 'Vista Book Writing — ghostwriting' },
-  { file: 'ad-14.png', caption: 'UpBrainery — K-12 career exploration' },
-  { file: 'ad-15.jpg', caption: 'UpBrainery — event promotion' },
-  { file: 'ad-16.png', caption: 'UpBrainery — Summer 2022 offer' },
-  { file: 'ad-17.jpg', caption: 'UpBrainery — summer camp' },
-  { file: 'ad-18.jpg', caption: 'UpBrainery — Summer Symposium' },
-  { file: 'ad-19.jpg', caption: "That's Handy — service providers" },
-  { file: 'ad-20.png', caption: "That's Handy — job ad" },
-  { file: 'ad-21.jpg', caption: 'Seasonal social post' },
-  { file: 'ad-22.png', caption: 'Arthur Lawrence — Human Rights Day' },
-  { file: 'ad-23.jpg', caption: 'Family Medicine Austin — World Yoga Day' },
-  { file: 'ad-24.jpg', caption: 'UpBrainery — educational social post' },
-].map(({ file, caption }) => ({
-  src: `~/assets/images/portfolio/ads/${file}`,
-  alt: caption,
-  caption,
-}));
+const ads = adCreatives;
 ---
 
 <Layout metadata={metadata}>
@@ -285,80 +257,13 @@ const ads = [
     tagline="Portfolio"
     title="Marketing projects portfolio"
     subtitle="Google Ads and Meta Ads projects I have planned, built and managed, with the results they delivered."
-    items={[
-      {
-        title: 'Family Medicine Austin',
-        description:
-          'Search, call and display campaigns for a healthcare clinic. The top campaign spent $64,289 for 23,410 clicks at a 4.00% CTR.',
-        image: {
-          src: '~/assets/images/portfolio/case-studies/family-medicine-austin/thumbnail.webp',
-          alt: 'Family Medicine Austin brand creatives: hormone replacement therapy ad and health awareness posts',
-        },
-        tags: ['Healthcare', 'Google Ads'],
-        result: 'Up to 10.05% CTR',
-      },
-      {
-        title: 'Ghosheh Law Firm',
-        description:
-          'Search campaigns for accident reports, car crash reports and immigration services in English and Spanish.',
-        image: {
-          src: '~/assets/images/portfolio/case-studies/ghosheh/thumbnail.webp',
-          alt: 'Ghosheh Law Firm case study: 941 qualified leads from Google Ads at $87.64 per lead',
-        },
-        tags: ['Legal', 'Search'],
-        result: '8.68% CTR on Car Crash Report',
-        href: getPermalink('/case-studies/ghosheh-law-firm'),
-        linkText: 'Read the case study',
-      },
-      {
-        title: 'BioTherm Solutions',
-        description:
-          'Meta lead campaigns for a greenhouse heating and dissolved oxygen company, using free-guide offers to reach commercial growers.',
-        image: {
-          src: '~/assets/images/portfolio/case-studies/biotherm/thumbnail.webp',
-          alt: 'BioTherm Solutions case study: 533 grower leads from Meta Ads at $13.38 per lead',
-        },
-        tags: ['Agriculture B2B', 'Meta Ads'],
-        result: '533 leads at $13.38 each',
-        href: getPermalink('/case-studies/biotherm-solutions'),
-        linkText: 'Read the case study',
-      },
-      {
-        title: 'UpBrainery',
-        description:
-          'Traffic and lead campaigns for an education platform: free tutoring sessions, educational kits and summer camps.',
-        image: {
-          src: '~/assets/images/portfolio/case-studies/upbrainery/thumbnail.webp',
-          alt: 'UpBrainery brand creatives: K-12 career exploration website and event and summer camp promotions',
-        },
-        tags: ['Education', 'Google Ads'],
-        result: '7.65% CTR on Free Tutoring Sessions',
-      },
-      {
-        title: 'OneDesignPro',
-        description: 'Search campaigns for logo design and website design and development services.',
-        image: {
-          src: '~/assets/images/portfolio/case-studies/onedesignpro/thumbnail.webp',
-          alt: 'OneDesignPro landing pages for custom logo design and web design services',
-        },
-        tags: ['Agency', 'Search'],
-        result: '6.52% CTR on Logo Search',
-      },
-      {
-        title: 'StrideIQ App',
-        description:
-          'Meta app promotion campaigns for an iOS AI running coach app, with four creative concepts across Facebook, Instagram and Threads.',
-        image: {
-          src: '~/assets/images/portfolio/case-studies/strideiq/thumbnail.webp',
-          alt: 'StrideIQ case study: 115 iOS app installs from Meta Ads at $11.72 per install',
-        },
-        tags: ['iOS App', 'Meta Ads'],
-        result: '115 installs at $11.72 each',
-        href: getPermalink('/case-studies/strideiq-app'),
-        linkText: 'Read the case study',
-      },
-    ]}
-    callToAction={{ text: 'Get in touch', href: '#contact', variant: 'primary' }}
+    items={portfolioProjects.slice(0, HOME_PROJECT_COUNT)}
+    callToAction={{
+      text: 'View more portfolio',
+      href: getPermalink('/portfolio'),
+      variant: 'primary',
+      icon: 'tabler:arrow-right',
+    }}
   >
     <Fragment slot="bg">
       <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
