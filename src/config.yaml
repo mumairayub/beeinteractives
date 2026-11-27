@@ -1,6 +1,6 @@
 site:
   name: Umair Ayub
-  site: 'https://www.beeinteractives.com'
+  site: 'https://beeinteractives.com'
   base: '/'
   trailingSlash: false
 
