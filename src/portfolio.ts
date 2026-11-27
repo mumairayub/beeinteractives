@@ -64,6 +64,8 @@ export const portfolioProjects: Array<Project> = [
     },
     tags: ['Education', 'Google Ads'],
     result: '7.65% CTR on Free Tutoring Sessions',
+    href: getPermalink('/case-studies/upbrainery'),
+    linkText: 'Read the case study',
   },
   {
     title: 'OneDesignPro',
@@ -252,6 +254,25 @@ export interface CaseStudy {
 }
 
 export const caseStudies: Array<CaseStudy> = [
+  {
+    client: 'UpBrainery',
+    subtitle: 'K-12 career exploration & learning platform',
+    title: '10.5K clicks at $0.69 each',
+    description:
+      'Google Ads for summer camps, free tutoring, online classes and educational kits, reaching parents at a $0.69 average CPC.',
+    href: getPermalink('/case-studies/upbrainery'),
+    image: {
+      src: '~/assets/images/portfolio/case-studies/upbrainery/thumbnail.webp',
+      alt: 'UpBrainery brand creatives: K-12 career exploration website and event and summer camp promotions',
+    },
+    industry: 'Education',
+    services: ['Google Ads'],
+    tags: ['Education', 'Search', 'Seasonal'],
+    stats: [
+      { value: '10.5K', label: 'Clicks' },
+      { value: '$0.69', label: 'Average cost per click' },
+    ],
+  },
   {
     client: 'Family Medicine Austin',
     subtitle: 'Family medical clinic, Austin & Leander, TX',

@@ -1,0 +1,454 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+import { Icon } from 'astro-icon/components';
+import Image from '~/components/common/Image.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ContactSection from '~/components/widgets/ContactSection.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+
+// Brand creatives used in the hero collage.
+import websiteHero from '~/assets/images/portfolio/case-studies/upbrainery/website-hero.png';
+import tekscon from '~/assets/images/portfolio/case-studies/upbrainery/tekscon.png';
+import summerCamp from '~/assets/images/portfolio/case-studies/upbrainery/summer-camp-2022.png';
+import moon from '~/assets/images/portfolio/case-studies/upbrainery/moon-landing.png';
+
+const squareAds = [
+  { img: summerCamp, alt: 'UpBrainery Summer Camp 2022: registrations open, $99 unlimited access' },
+  { img: tekscon, alt: 'UpBrainery is exhibiting at TEKSCON, San Antonio, TX' },
+  { img: moon, alt: 'UpBrainery post: 5 fun facts about the moon landing' },
+];
+
+/*
+ * Case study: UpBrainery, a K-12 education platform (career exploration, tutoring,
+ * educational kits and summer camps). All numbers come from the client's Google Ads
+ * screenshots in src/assets/images/portfolio/case-studies/upbrainery/.
+ * Overview: $7.26K cost, 10.5K clicks, $0.69 avg CPC, 102 conversions.
+ * Note: upbrainery.com currently redirects to an unrelated site, so the page does not link to it.
+ */
+
+const metadata = {
+  title: 'UpBrainery Google Ads Case Study: 10.5K Clicks at $0.69',
+  description:
+    'How Google Ads campaigns for UpBrainery, a K-12 education platform, drove 10.5K clicks at $0.69 each for summer camps, tutoring and educational kits, with up to 15.36% keyword CTR.',
+};
+
+const auditCta = { variant: 'primary' as const, text: 'Get a free Google Ads audit', href: '#contact' };
+
+const kpis = [
+  { value: '10.5K', label: 'Clicks', color: 'from-emerald-500 to-green-600' },
+  { value: '$0.69', label: 'Average cost per click', color: 'from-amber-400 to-orange-500' },
+  { value: '102', label: 'Conversions', color: 'from-rose-500 to-red-600' },
+  { value: '$7.26K', label: 'Ad spend managed', color: 'from-blue-500 to-blue-700' },
+];
+
+const creatives = [
+  { name: 'summer-symposium', w: 198, h: 200, alt: 'UpBrainery Summer Symposium exhibition post' },
+  { name: 'summer-camp-2022', w: 198, h: 198, alt: 'UpBrainery Summer Camp 2022 post' },
+  { name: 'summer-2022-offer', w: 198, h: 198, alt: 'UpBrainery Summer 2022 $99 unlimited access offer' },
+  { name: 'tekscon', w: 252, h: 252, alt: 'UpBrainery exhibiting at TEKSCON 2023' },
+  { name: 'moon-landing', w: 252, h: 240, alt: 'UpBrainery moon landing fun facts post' },
+];
+
+const shot = (name: string) => `~/assets/images/portfolio/case-studies/upbrainery/${name}.png`;
+
+const imgCard =
+  'overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900';
+---
+
+<Layout metadata={metadata}>
+  <!-- 1. Hero ************************** -->
+
+  <section class="relative overflow-hidden bg-slate-950 text-white not-prose">
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute -top-40 -left-40 h-130 w-130 rounded-full bg-orange-500/25 blur-3xl"></div>
+      <div class="absolute -bottom-48 right-0 h-140 w-140 rounded-full bg-indigo-600/25 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24 grid gap-12 lg:grid-cols-2 items-center">
+      <div class="text-center lg:text-left">
+        <p
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs sm:text-sm font-semibold uppercase tracking-widest text-orange-300"
+        >
+          <Icon name="tabler:school" class="h-4 w-4" />
+          Case study · Education · Google Ads
+        </p>
+        <h1 class="mt-6 font-heading font-extrabold leading-tight tracking-tight text-4xl sm:text-5xl xl:text-6xl">
+          UpBrainery: <span class="bg-linear-to-r from-orange-400 to-indigo-400 bg-clip-text text-transparent"
+            >10.5K clicks</span
+          > at $0.69 each
+        </h1>
+        <p class="mt-6 max-w-xl mx-auto lg:mx-0 text-lg text-slate-300">
+          How I ran Google Ads for a K-12 education platform, promoting summer camps, free tutoring sessions, online
+          classes and educational kits to parents at an average of <strong class="text-white">$0.69 per click</strong>.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-orange-600 px-8 py-4 text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-orange-600/30 transition hover:bg-orange-500"
+          >
+            Get results like this
+            <Icon name="tabler:arrow-right" class="h-5 w-5" />
+          </a>
+        </div>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-2xl">
+        <div
+          class="absolute -inset-3 rounded-4xl bg-linear-to-br from-orange-500 via-indigo-600 to-orange-400 opacity-40 blur-xl"
+          aria-hidden="true"
+        >
+        </div>
+        <!-- Brand collage: website on top, three posts below -->
+        <div class="relative grid grid-cols-3 gap-2 rounded-4xl border border-white/10 bg-white p-2 shadow-2xl">
+          <img
+            src={websiteHero.src}
+            width={websiteHero.width}
+            height={websiteHero.height}
+            alt="UpBrainery website: K12 career exploration for elementary, middle and high school"
+            loading="eager"
+            fetchpriority="high"
+            class="col-span-3 w-full rounded-t-3xl object-cover aspect-[640/372]"
+          />
+          {
+            squareAds.map((ad, i) => (
+              <img
+                src={ad.img.src}
+                width={ad.img.width}
+                height={ad.img.height}
+                alt={ad.alt}
+                loading="eager"
+                class:list={[
+                  'aspect-square w-full object-cover object-top',
+                  i === 0 ? 'rounded-bl-3xl' : i === 2 ? 'rounded-br-3xl' : '',
+                ]}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. KPIs ************************** -->
+
+  <section class="not-prose bg-white dark:bg-slate-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <ul class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 list-none">
+        {
+          kpis.map((k) => (
+            <li class={`rounded-2xl bg-linear-to-br ${k.color} p-6 text-white shadow-md`}>
+              <p class="text-3xl md:text-4xl font-extrabold">{k.value}</p>
+              <p class="mt-1 text-sm md:text-base font-medium text-white/90">{k.label}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <dl class="mt-10 grid gap-6 sm:grid-cols-3 text-center sm:text-left">
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Client</dt>
+          <dd class="mt-1 text-lg font-semibold">UpBrainery — K-12 career exploration and learning platform</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Goal</dt>
+          <dd class="mt-1 text-lg font-semibold">Sign-ups for summer camps, tutoring, classes and educational kits</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Channels</dt>
+          <dd class="mt-1 text-lg font-semibold">Google Search and traffic campaigns</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 3. Challenge ********************* -->
+
+  <Features2
+    tagline="The challenge"
+    title="Reaching parents on a small budget"
+    subtitle="UpBrainery offered several programs at once, from summer camps to tutoring and educational kits. Each needed parents' attention at the right time of year, without a big ad budget."
+    columns={3}
+    items={[
+      {
+        title: 'Seasonal demand',
+        description: 'Summer camp searches spike for a few months each year, so campaigns had to be ready on time.',
+        icon: 'tabler:sun',
+      },
+      {
+        title: 'Many programs',
+        description:
+          'Summer camps, free tutoring, online live classes and educational kits each needed their own message.',
+        icon: 'tabler:layout-grid',
+      },
+      {
+        title: 'Big-name competitors',
+        description: 'Searches also brought up tutoring and learning platforms like Cambly, Mathway and Studypool.',
+        icon: 'tabler:users-group',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-orange-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Features2>
+
+  <!-- 4. Strategy ********************** -->
+
+  <Steps
+    tagline="The strategy"
+    title="How the account was built and managed"
+    items={[
+      {
+        title: 'One campaign per program',
+        description:
+          'Separate campaigns for Free Tutoring Sessions, Educational Kits, Summer Camp and Online Live Classes for Kids.',
+        icon: 'tabler:layout-grid',
+      },
+      {
+        title: 'Seasonal summer camp campaigns',
+        description:
+          'Summer camp campaigns ran each year (2022 and 2023), targeting “summer camp near me” and “summer camp 2022”.',
+        icon: 'tabler:sun',
+      },
+      {
+        title: 'Free tutoring as an entry point',
+        description: 'A free tutoring offer gave parents an easy first step and reached a 7.65% CTR.',
+        icon: 'tabler:gift',
+      },
+      {
+        title: 'Low-cost traffic for kits',
+        description: 'The Educational Kits traffic campaign brought in 3,049 clicks at about $0.52 each.',
+        icon: 'tabler:coin',
+      },
+      {
+        title: 'Keyword pruning',
+        description:
+          'Keywords were reviewed and paused or removed when they stopped performing, keeping budget on the best terms.',
+        icon: 'tabler:filter',
+      },
+      {
+        title: 'Brand and event creatives',
+        description:
+          'Summer camp offers, event announcements and fun learning posts kept the brand active between searches.',
+        icon: 'tabler:photo',
+      },
+    ]}
+  >
+    <Fragment slot="image">
+      <div class="flex h-full items-center justify-center">
+        <Image
+          src={shot('program-cards')}
+          alt="UpBrainery programs: K-12 skills-based career exploration, career readiness digital internships, AI coaches"
+          width={640}
+          height={252}
+          class="w-full h-auto rounded-md shadow-lg"
+        />
+      </div>
+    </Fragment>
+  </Steps>
+
+  <!-- 5. Results *********************** -->
+
+  <section id="results" class="not-prose bg-gray-50 dark:bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20 space-y-16">
+      <header class="text-center max-w-3xl mx-auto">
+        <p class="text-base font-bold uppercase tracking-wide text-primary">The results</p>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold font-heading">What the data shows</h2>
+        <p class="mt-4 text-lg text-muted">Screenshots straight from the UpBrainery Google Ads account.</p>
+      </header>
+
+      <!-- Overview -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">10.5K clicks at $0.69</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          The account spent <strong>$7.26K</strong> for <strong>10.5K clicks</strong> at a <strong>$0.69</strong>
+          average CPC and recorded <strong>102 conversions</strong>.
+        </p>
+        <figure class={`${imgCard} mt-8 max-w-4xl mx-auto`}>
+          <Image
+            src={shot('performance-overview')}
+            alt="UpBrainery Google Ads overview: $7.26K cost, 10.5K clicks, $0.69 average CPC and 102 conversions"
+            width={918}
+            height={305}
+            class="w-full h-auto"
+          />
+        </figure>
+      </div>
+
+      <!-- Campaigns & ad -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">Campaign by campaign</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          Free tutoring had the highest click-through rate, while educational kits and online classes brought the most
+          low-cost traffic.
+        </p>
+        <div class="mt-8 grid gap-6 md:grid-cols-2 items-start">
+          <figure class={imgCard}>
+            <Image
+              src={shot('campaigns')}
+              alt="Campaigns: Free Tutoring Sessions 816 clicks at 7.65% CTR, Educational Kits 3,049 clicks, Summer campaign 2023 1,892 clicks"
+              width={335}
+              height={265}
+              class="w-full h-auto"
+            />
+          </figure>
+          <figure class={imgCard}>
+            <Image
+              src={shot('search-ad')}
+              alt="Search ad: Educational Kits for kids, Virtual Learning, Stem Activities For Kids, 1,121 clicks"
+              width={302}
+              height={250}
+              class="w-full h-auto"
+            />
+          </figure>
+        </div>
+        <ul class="mt-6 grid gap-4 md:grid-cols-3">
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span><strong>Free Tutoring Sessions:</strong> 7.65% CTR</span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span><strong>Educational Kits:</strong> 3,049 clicks</span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span><strong>Online live classes:</strong> 2,190 clicks</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Keywords & searches -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">What parents searched for</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          Summer camp terms led the account, and real searches covered science experiments, educational toys and math
+          help.
+        </p>
+        <div class="mt-8 grid gap-6 md:grid-cols-2 items-start">
+          <figure class={imgCard}>
+            <Image
+              src={shot('keywords')}
+              alt="Keywords: summer camp programs 648 clicks at 5.74% CTR, summer camp 2022 5.42% CTR, mathematics tutor 15.36% CTR"
+              width={455}
+              height={330}
+              class="w-full h-auto"
+            />
+          </figure>
+          <figure class={imgCard}>
+            <Image
+              src={shot('searches')}
+              alt="Top searches: summer camps near me, summer camp, science experiments for kids, educational toys, kids summer camps near me"
+              width={455}
+              height={350}
+              class="w-full h-auto"
+            />
+          </figure>
+        </div>
+        <ul class="mt-6 grid gap-4 md:grid-cols-3">
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span>“mathematics tutor”: <strong>15.36% CTR</strong></span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span>[summer camp near me]: 9.22% CTR</span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span>“summer camp programs”: 648 clicks at 5.74% CTR</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Creatives -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">Brand and event creatives</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          Summer camp offers, event announcements and fun learning posts for parents and educators.
+        </p>
+        <ul class="mt-8 grid list-none gap-4 grid-cols-2 md:grid-cols-5 items-start">
+          {
+            creatives.map((c) => (
+              <li class={imgCard}>
+                <Image src={shot(c.name)} alt={c.alt} width={c.w} height={c.h} class="w-full h-auto" />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Takeaways ********************* -->
+
+  <Features2
+    tagline="Key takeaways"
+    title="Why it worked"
+    columns={3}
+    items={[
+      {
+        title: 'Cheap, relevant clicks',
+        description: 'A $0.69 average CPC let a $7.26K budget reach over 10,000 interested parents.',
+        icon: 'tabler:coin',
+      },
+      {
+        title: 'Lead with a free offer',
+        description: 'Free tutoring sessions gave parents a low-risk first step and the best click-through rate.',
+        icon: 'tabler:gift',
+      },
+      {
+        title: 'Plan for the season',
+        description: 'Summer camp campaigns were set up each year to catch demand as it peaked.',
+        icon: 'tabler:calendar',
+      },
+    ]}
+  />
+
+  <!-- 7. CTA *************************** -->
+
+  <CallToAction
+    title="Running an education or kids' program?"
+    subtitle="I'll audit your Google Ads account and show you how to reach more parents for less."
+    actions={[auditCta]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-orange-50 dark:bg-transparent"></div>
+    </Fragment>
+  </CallToAction>
+
+  <!-- 8. Contact *********************** -->
+
+  <ContactSection formTitle="Get in touch about Google Ads for education" />
+
+  <!-- 9. FAQ *************************** -->
+
+  <FAQs
+    tagline="FAQ"
+    title="Google Ads for education programs"
+    schema
+    items={[
+      {
+        title: 'Does Google Ads work for education and kids’ programs?',
+        description: 'Yes. For UpBrainery, campaigns drove 10.5K clicks at $0.69 each and recorded 102 conversions.',
+      },
+      {
+        title: 'When should summer camp ads start?',
+        description:
+          'Before the season peaks. UpBrainery ran dedicated summer camp campaigns each year to catch parents as they searched.',
+      },
+      {
+        title: 'Do free offers help?',
+        description:
+          'Often. UpBrainery’s free tutoring sessions campaign had the highest click-through rate in the account, at 7.65%.',
+      },
+      {
+        title: 'Can you run campaigns for several programs at once?',
+        description:
+          'Yes. This account ran separate campaigns for summer camps, tutoring, online classes and educational kits.',
+      },
+    ]}
+  />
+</Layout>
