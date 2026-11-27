@@ -33,6 +33,7 @@ export const headerData = {
             { text: 'BioTherm Solutions', href: getPermalink('/case-studies/biotherm-solutions') },
             { text: 'ROI Staffing', href: getPermalink('/case-studies/arthur-lawrence') },
             { text: "That's Handy", href: getPermalink('/case-studies/thats-handy') },
+            { text: 'OneDesignPro', href: getPermalink('/case-studies/onedesignpro-meta-ads') },
           ],
         },
         {

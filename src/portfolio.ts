@@ -72,6 +72,8 @@ export const portfolioProjects: Array<Project> = [
     },
     tags: ['Agency', 'Search'],
     result: '6.52% CTR on Logo Search',
+    href: getPermalink('/case-studies/onedesignpro-meta-ads'),
+    linkText: 'Read the Meta Ads case study',
   },
   {
     title: 'StrideIQ App',
@@ -248,6 +250,25 @@ export interface CaseStudy {
 }
 
 export const caseStudies: Array<CaseStudy> = [
+  {
+    client: 'OneDesignPro',
+    subtitle: 'Custom logo & web design',
+    title: '1,066 leads from Meta Ads',
+    description:
+      'Facebook and Instagram lead and Messenger campaigns for $24–$49 logo and web design offers, with leads from $5.32 each.',
+    href: getPermalink('/case-studies/onedesignpro-meta-ads'),
+    image: {
+      src: '~/assets/images/portfolio/case-studies/onedesignpro/meta/thumbnail.webp',
+      alt: 'OneDesignPro case study: 1,066 leads and 686 Messenger conversations from Meta Ads',
+    },
+    industry: 'Design Services',
+    services: ['Meta Ads'],
+    tags: ['Design Services', 'Meta Ads', 'Messenger'],
+    stats: [
+      { value: '1,066', label: 'Leads' },
+      { value: '686', label: 'Messenger conversations' },
+    ],
+  },
   {
     client: 'Vista Book Writing',
     subtitle: 'Ghostwriting & book publishing, plus sister brands',
