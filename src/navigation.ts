@@ -13,7 +13,13 @@ export const headerData = {
       ],
     },
     { text: 'About', href: getPermalink('/#about') },
-    { text: 'Case Studies', href: getPermalink('/#results') },
+    {
+      text: 'Case Studies',
+      links: [
+        { text: 'All results', href: getPermalink('/#results') },
+        { text: 'Ghosheh Law Firm', href: getPermalink('/case-studies/ghosheh-law-firm') },
+      ],
+    },
     { text: 'Blog', href: getBlogPermalink() },
     { text: 'Contact', href: getPermalink('/#contact') },
   ],

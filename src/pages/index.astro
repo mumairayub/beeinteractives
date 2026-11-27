@@ -1,4 +1,5 @@
 ---
+import { getPermalink } from '~/utils/permalinks';
 import Layout from '~/layouts/PageLayout.astro';
 
 import { Icon } from 'astro-icon/components';
@@ -306,6 +307,8 @@ const ads = [
         },
         tags: ['Legal', 'Search'],
         result: '8.68% CTR on Car Crash Report',
+        href: getPermalink('/case-studies/ghosheh-law-firm'),
+        linkText: 'Read the case study',
       },
       {
         title: 'Account overview: $134K spend',

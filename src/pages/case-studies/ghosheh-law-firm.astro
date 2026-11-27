@@ -1,0 +1,482 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+import { Icon } from 'astro-icon/components';
+import Image from '~/components/common/Image.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ContactSection from '~/components/widgets/ContactSection.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+
+/*
+ * Case study: Ghosheh Law Firm (https://www.ghoshehlaw.com/).
+ * All numbers come from the client's Google Ads account screenshots in
+ * src/assets/images/portfolio/case-studies/ghosheh/.
+ */
+
+const metadata = {
+  title: 'Ghosheh Law Firm Google Ads Case Study: 941 Leads at $87.64',
+  description:
+    'How Google Ads generated 941 qualified leads for Ghosheh Law Firm at $87.64 per lead: accident report and Spanish immigration search campaigns, search term control, ad scheduling and display ads.',
+};
+
+const auditCta = { variant: 'primary' as const, text: 'Get a free Google Ads audit', href: '#contact' };
+
+const kpis = [
+  { value: '941', label: 'Conversions (leads)', color: 'from-emerald-500 to-green-600' },
+  { value: '$87.64', label: 'Cost per lead', color: 'from-amber-400 to-orange-500' },
+  { value: '12K', label: 'Clicks', color: 'from-rose-500 to-red-600' },
+  { value: '$82.5K', label: 'Ad spend managed', color: 'from-blue-500 to-blue-700' },
+];
+
+const imgCard =
+  'overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900';
+---
+
+<Layout metadata={metadata}>
+  <!-- 1. Hero ************************** -->
+
+  <section class="relative overflow-hidden bg-slate-950 text-white not-prose">
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute -top-40 -left-40 h-[520px] w-[520px] rounded-full bg-blue-600/30 blur-3xl"></div>
+      <div class="absolute -bottom-48 right-0 h-[560px] w-[560px] rounded-full bg-emerald-600/20 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24 grid gap-12 lg:grid-cols-2 items-center">
+      <div class="text-center lg:text-left">
+        <p
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs sm:text-sm font-semibold uppercase tracking-widest text-blue-300"
+        >
+          <Icon name="tabler:scale" class="h-4 w-4" />
+          Case study · Legal · Google Ads
+        </p>
+        <h1 class="mt-6 font-heading font-extrabold leading-tight tracking-tight text-4xl sm:text-5xl xl:text-6xl">
+          Ghosheh Law Firm: <span class="bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent"
+            >941 qualified leads</span
+          > from Google Ads
+        </h1>
+        <p class="mt-6 max-w-xl mx-auto lg:mx-0 text-lg text-slate-300">
+          How I built and managed English and Spanish Google Ads campaigns for a Georgia accident and immigration law
+          firm, turning searches for accident reports and immigration lawyers into case enquiries at
+          <strong class="text-white">$87.64 per lead</strong>.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 rounded-full bg-blue-600 px-8 py-4 text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-500"
+          >
+            Get results like this
+            <Icon name="tabler:arrow-right" class="h-5 w-5" />
+          </a>
+          <a
+            href="https://www.ghoshehlaw.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-4 text-base font-semibold text-slate-200 hover:text-white"
+          >
+            ghoshehlaw.com
+            <Icon name="tabler:external-link" class="h-5 w-5" />
+          </a>
+        </div>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-2xl">
+        <div
+          class="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-blue-500 via-blue-600 to-emerald-500 opacity-40 blur-xl"
+          aria-hidden="true"
+        >
+        </div>
+        <div class="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white shadow-2xl">
+          <Image
+            src="~/assets/images/portfolio/case-studies/ghosheh/performance-overview.png"
+            alt="Ghosheh Law Firm Google Ads overview: $82.5K cost, 12K clicks, $87.64 cost per conversion and 941 conversions"
+            width={994}
+            height={371}
+            loading="eager"
+            fetchpriority="high"
+            class="w-full h-auto"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. KPIs ************************** -->
+
+  <section class="not-prose bg-white dark:bg-slate-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <ul class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 list-none">
+        {
+          kpis.map((k) => (
+            <li class={`rounded-2xl bg-gradient-to-br ${k.color} p-6 text-white shadow-md`}>
+              <p class="text-3xl md:text-4xl font-extrabold">{k.value}</p>
+              <p class="mt-1 text-sm md:text-base font-medium text-white/90">{k.label}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <dl class="mt-10 grid gap-6 sm:grid-cols-3 text-center sm:text-left">
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Client</dt>
+          <dd class="mt-1 text-lg font-semibold">Ghosheh Law Firm — accident & immigration attorneys</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Goal</dt>
+          <dd class="mt-1 text-lg font-semibold">Qualified case leads (calls & form fills) at a controlled cost</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Channels</dt>
+          <dd class="mt-1 text-lg font-semibold">Google Search, Call campaigns & Display — English and Spanish</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 3. Challenge / approach ********** -->
+
+  <Features2
+    tagline="The challenge"
+    title="Legal clicks are expensive — every one has to count"
+    subtitle="Law firm keywords are among the most competitive in Google Ads. The firm needed a steady flow of real case enquiries from two very different audiences without paying for curiosity clicks."
+    columns={3}
+    items={[
+      {
+        title: 'High-cost, high-competition market',
+        description:
+          'Accident and immigration lawyer keywords attract big-budget competitors, so wasted clicks quickly eat the budget.',
+        icon: 'tabler:currency-dollar',
+      },
+      {
+        title: 'Two audiences, two languages',
+        description:
+          'English-speaking accident victims looking for their police report, and Spanish-speaking families looking for an immigration lawyer.',
+        icon: 'tabler:language',
+      },
+      {
+        title: 'Lead quality over volume',
+        description:
+          'The firm wanted people who could become clients — not job seekers, DIY researchers or people outside the service area.',
+        icon: 'tabler:user-check',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Features2>
+
+  <!-- 4. Strategy ********************** -->
+
+  <Steps
+    tagline="The strategy"
+    title="How the account was built and managed"
+    items={[
+      {
+        title: 'Accident Report campaign (English)',
+        description:
+          'Captured people searching for their crash or police report — e.g. “police reports online” and “buycrash com” — and offered the report plus a free case evaluation. Weekday CTRs ran at 8–9%.',
+        icon: 'tabler:car-crash',
+      },
+      {
+        title: 'Spanish immigration campaigns',
+        description:
+          'Separate Spanish Search and Call campaigns for terms like “abogados de migración”, with Spanish ad copy and dedicated ad groups.',
+        icon: 'tabler:world',
+      },
+      {
+        title: 'Search term control',
+        description:
+          'Search terms reviewed regularly: converting terms added as keywords, irrelevant ones excluded as negatives so budget stayed on buyers.',
+        icon: 'tabler:filter',
+      },
+      {
+        title: 'Ad scheduling & bid adjustments',
+        description:
+          'Ads ran during office hours when calls could be answered, with +8% to +10% bid adjustments on the best converting days and time blocks.',
+        icon: 'tabler:clock',
+      },
+      {
+        title: 'Display ad creatives',
+        description:
+          'Branded display ads featuring the attorney, phone number and a “Police Car Accident Report” offer kept the firm visible beyond search results.',
+        icon: 'tabler:photo',
+      },
+      {
+        title: 'Conversion tracking & optimisation',
+        description:
+          'Calls and form leads tracked as conversions, so bids, budgets and keywords were optimised on cost per lead — not on clicks.',
+        icon: 'tabler:chart-dots',
+      },
+    ]}
+    image={{
+      src: '~/assets/images/portfolio/case-studies/ghosheh/display-ad-creatives.png',
+      alt: 'Ghosheh Law Firm display ad creatives: Police Car Accident Report and Vehicle Accident Free Report ads',
+    }}
+  />
+
+  <!-- 5. Evidence ********************** -->
+
+  <section id="results" class="not-prose bg-gray-50 dark:bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20 space-y-16">
+      <header class="text-center max-w-3xl mx-auto">
+        <p class="text-base font-bold uppercase tracking-wide text-primary">The results</p>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold font-heading">What the data shows</h2>
+        <p class="mt-4 text-lg text-muted">Screenshots straight from the Ghosheh Law Firm Google Ads account.</p>
+      </header>
+
+      <!-- Search terms -->
+      <div class="grid gap-8 lg:grid-cols-[1fr_1.6fr] items-center">
+        <div>
+          <h3 class="text-2xl font-bold font-heading">Search terms that turn into leads</h3>
+          <p class="mt-3 text-muted">
+            Across 5,431 search-term clicks, the account converted at <strong>9.39%</strong> with a
+            <strong>7.91% CTR</strong> — 510 conversions at $89.53 each.
+          </p>
+          <ul class="mt-4 space-y-2">
+            <li class="flex gap-2">
+              <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+              <span>“police reports online” — 21.88% conversion rate at <strong>$27.98</strong> per lead</span>
+            </li>
+            <li class="flex gap-2">
+              <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+              <span>“buycrash com” terms — 12–20% CTR and leads from $15.79</span>
+            </li>
+            <li class="flex gap-2">
+              <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+              <span>Spanish “abogados de migración” — converting terms added as exact keywords</span>
+            </li>
+          </ul>
+        </div>
+        <figure class={imgCard}>
+          <Image
+            src="~/assets/images/portfolio/case-studies/ghosheh/search-terms.png"
+            alt="Search terms report: 5,431 clicks, 7.91% CTR, 9.39% conversion rate, 510 conversions at $89.53"
+            width={1478}
+            height={462}
+            class="w-full h-auto"
+          />
+        </figure>
+      </div>
+
+      <!-- Searches & matched ad copy -->
+      <div class="grid gap-8 lg:grid-cols-[1.6fr_1fr] items-center">
+        <figure class={`${imgCard} lg:order-1`}>
+          <Image
+            src="~/assets/images/portfolio/case-studies/ghosheh/searches-and-search-ad.png"
+            alt="Top searches that triggered the ads, such as georgia state patrol crash report and abogados de inmigración atlanta, next to the most-shown search ad"
+            width={1103}
+            height={615}
+            class="w-full h-auto"
+          />
+        </figure>
+        <div class="lg:order-2">
+          <h3 class="text-2xl font-bold font-heading">Ads matched to what people actually search</h3>
+          <p class="mt-3 text-muted">
+            The ads showed for local, high-intent searches made right after a crash, and for Spanish immigration
+            searches in Atlanta. The copy answered that need with one clear offer:
+            <strong>“No Fee Unless We Win Your Case.”</strong>
+          </p>
+          <ul class="mt-4 space-y-2">
+            <li class="flex gap-2">
+              <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+              <span>Local report searches: “police report gwinnett county”, “georgia state patrol crash report”</span>
+            </li>
+            <li class="flex gap-2">
+              <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+              <span>Spanish searches: “abogados de inmigración atlanta”, “abogados de migración en atlanta georgia”</span>
+            </li>
+            <li class="flex gap-2">
+              <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+              <span>The most-shown auto accident ad alone reached <strong>38,101 impressions</strong></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Ad schedule -->
+      <div class="grid gap-8 lg:grid-cols-[1fr_1.6fr] items-center">
+        <figure class={`${imgCard} lg:order-2`}>
+          <Image
+            src="~/assets/images/portfolio/case-studies/ghosheh/ad-schedule.png"
+            alt="Ad schedule report: 340,126 impressions, 11,573 clicks, 7.59% conversion rate and 878 conversions"
+            width={1372}
+            height={682}
+            class="w-full h-auto"
+          />
+        </figure>
+        <div class="lg:order-1">
+          <h3 class="text-2xl font-bold font-heading">Budget focused on the hours that convert</h3>
+          <p class="mt-3 text-muted">
+            340,126 impressions and 11,573 clicks produced <strong>878 conversions</strong> at a 7.59% conversion rate and
+            a <strong>$6.87</strong> average cost per click.
+          </p>
+          <ul class="mt-4 space-y-2">
+            <li class="flex gap-2">
+              <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+              <span>Accident Report on Mondays: 13.12% conversion rate with a +10% bid boost</span>
+            </li>
+            <li class="flex gap-2">
+              <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+              <span>Spanish Immigration, Thursday 2–5 PM: 15.68% conversion rate</span>
+            </li>
+            <li class="flex gap-2">
+              <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+              <span>Accident Report ran 8–9% CTR every weekday</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Demographics -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">Reaching the right people</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          Clicks came mostly from adults aged 25–54 — the people most likely to need an accident or immigration lawyer —
+          with an even split between men and women.
+        </p>
+        <div class="mt-8 grid gap-6 md:grid-cols-2">
+          <figure class={imgCard}>
+            <Image
+              src="~/assets/images/portfolio/case-studies/ghosheh/demographics-age.png"
+              alt="Clicks by age: strongest in the 25–34, 35–44 and 45–54 groups"
+              width={1121}
+              height={448}
+              class="w-full h-auto"
+            />
+          </figure>
+          <figure class={imgCard}>
+            <Image
+              src="~/assets/images/portfolio/case-studies/ghosheh/demographics-gender.png"
+              alt="Clicks by gender: roughly equal between female and male"
+              width={1119}
+              height={446}
+              class="w-full h-auto"
+            />
+          </figure>
+        </div>
+      </div>
+
+      <!-- Audience & timing heatmaps -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">Who saw the ads, and when</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          Impressions peaked among men aged 45–54 and women aged 25–34. Ads ran Monday to Friday during office hours,
+          with the most activity from Tuesday to Thursday between 9 AM and 1 PM, when the firm could answer calls.
+        </p>
+        <div class="mt-8 grid gap-6 md:grid-cols-2">
+          <figure class={imgCard}>
+            <Image
+              src="~/assets/images/portfolio/case-studies/ghosheh/demographics-gender-age.png"
+              alt="Gender and age heatmap of impressions: strongest for men 45–54 and women 25–34"
+              width={554}
+              height={442}
+              class="w-full h-auto"
+            />
+          </figure>
+          <figure class={imgCard}>
+            <Image
+              src="~/assets/images/portfolio/case-studies/ghosheh/day-hour-heatmap.png"
+              alt="Day and hour heatmap of impressions: weekdays 7 AM to 7 PM, busiest Tuesday to Thursday mid-morning"
+              width={556}
+              height={441}
+              class="w-full h-auto"
+            />
+          </figure>
+        </div>
+      </div>
+
+      <!-- Display creatives -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">Display ads tested with different messages</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          Branded display ads with the attorney's photo tested several offers, including “Police Car Accident Report”,
+          “Get Compensated after a Car Accident” and “Get Your Report Right Now”, each with a free consultation and
+          the firm's phone number.
+        </p>
+        <figure class={`${imgCard} mt-8`}>
+          <Image
+            src="~/assets/images/portfolio/case-studies/ghosheh/display-ad-creatives-2.png"
+            alt="Ghosheh Law Firm display ad variations: Police Car Accident Report, Get Compensated after a Car Accident and Get Your Report Right Now"
+            width={1764}
+            height={667}
+            class="w-full h-auto"
+          />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Takeaways ********************* -->
+
+  <Features2
+    tagline="Key takeaways"
+    title="Why it worked"
+    columns={3}
+    items={[
+      {
+        title: 'Intent first',
+        description:
+          'Targeting people actively looking for an accident report or an immigration lawyer brought in prospects already close to hiring.',
+        icon: 'tabler:target-arrow',
+      },
+      {
+        title: 'Native-language campaigns',
+        description:
+          'Spanish campaigns with Spanish copy reached an under-served audience at a lower cost per click than English legal terms.',
+        icon: 'tabler:language',
+      },
+      {
+        title: 'Constant pruning',
+        description:
+          'Regular search-term reviews and schedule bid adjustments kept spend on the queries and hours that produced leads.',
+        icon: 'tabler:cut',
+      },
+    ]}
+  />
+
+  <!-- 7. CTA *************************** -->
+
+  <CallToAction
+    title="Want a lead pipeline like this for your law firm?"
+    subtitle="I'll audit your Google Ads account and show you where the next qualified leads will come from."
+    actions={[auditCta]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </CallToAction>
+
+  <!-- 8. Contact *********************** -->
+
+  <ContactSection formTitle="Get in touch about Google Ads for your firm" />
+
+  <!-- 9. FAQ *************************** -->
+
+  <FAQs
+    tagline="FAQ"
+    title="Google Ads for law firms"
+    schema
+    items={[
+      {
+        title: 'Does Google Ads work for law firms?',
+        description:
+          'Yes, when campaigns target high-intent searches and conversions are tracked properly. For Ghosheh Law Firm it produced 941 leads at $87.64 each.',
+      },
+      {
+        title: 'What is a good cost per lead for legal Google Ads?',
+        description: 'It varies by practice area and city. This account averaged $87.64 across all campaigns.',
+      },
+      {
+        title: 'Can you run Spanish-language campaigns?',
+        description:
+          'Yes. This case study includes Spanish Search and Call campaigns for immigration services with Spanish keywords and ad copy.',
+      },
+      {
+        title: 'How do you keep lead quality high?',
+        description:
+          'By reviewing search terms, adding negative keywords, scheduling ads for office hours and optimising on tracked calls and form leads rather than clicks.',
+      },
+    ]}
+  />
+</Layout>
