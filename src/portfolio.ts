@@ -163,3 +163,100 @@ export const adCreatives = creatives.map(({ file, caption, category }) => ({
   caption,
   category,
 }));
+
+/*
+ * Case studies listed on /case-studies. To add one: create its page under
+ * src/pages/case-studies/ and add an entry here (newest first). `industry` and
+ * `services` drive the filter buttons; `stats` are the two numbers at the bottom of the card.
+ */
+export interface CaseStudy {
+  client: string;
+  subtitle: string;
+  title: string;
+  description: string;
+  href: string;
+  image: { src: string; alt: string };
+  industry: string;
+  services: Array<string>;
+  tags: Array<string>;
+  stats: [{ value: string; label: string }, { value: string; label: string }];
+}
+
+export const caseStudies: Array<CaseStudy> = [
+  {
+    client: 'BioTherm Solutions',
+    subtitle: 'Greenhouse heating & dissolved oxygen systems',
+    title: '533 grower leads from Meta Ads',
+    description:
+      'Meta lead campaigns for a greenhouse heating and dissolved oxygen company, using free-guide offers to reach commercial growers.',
+    href: getPermalink('/case-studies/biotherm-solutions'),
+    image: {
+      src: '~/assets/images/portfolio/case-studies/biotherm/thumbnail.webp',
+      alt: 'BioTherm Solutions case study: 533 grower leads from Meta Ads at $13.38 per lead',
+    },
+    industry: 'Agriculture B2B',
+    services: ['Meta Ads'],
+    tags: ['Agriculture B2B', 'Meta Ads', 'Lead Generation'],
+    stats: [
+      { value: '533', label: 'Leads & conversions' },
+      { value: '$13.38', label: 'Average cost per lead' },
+    ],
+  },
+  {
+    client: 'BioTherm Solutions',
+    subtitle: 'Greenhouse & hydronic heating systems',
+    title: '57 leads from Google Ads',
+    description:
+      'How Google Search, Display and Performance Max campaigns generated 57 leads for BioTherm Solutions, a greenhouse heating company, at $15.55 per conversion and a 9.38% search CTR.',
+    href: getPermalink('/case-studies/biotherm-solutions-google-ads'),
+    image: {
+      src: '~/assets/images/portfolio/case-studies/biotherm-google/brand-greenhouse-heaters.webp',
+      alt: 'BioTherm heaters installed in a commercial greenhouse',
+    },
+    industry: 'Agriculture B2B',
+    services: ['Google Ads'],
+    tags: ['Agriculture B2B', 'Search', 'Display'],
+    stats: [
+      { value: '57', label: 'Conversions (leads)' },
+      { value: '$15.55', label: 'Cost per conversion' },
+    ],
+  },
+  {
+    client: 'StrideIQ',
+    subtitle: 'AI running coach app (iOS only)',
+    title: '115 iOS app installs from Meta Ads',
+    description:
+      'Meta app promotion campaigns for an iOS AI running coach app, with four creative concepts across Facebook, Instagram and Threads.',
+    href: getPermalink('/case-studies/strideiq-app'),
+    image: {
+      src: '~/assets/images/portfolio/case-studies/strideiq/thumbnail.webp',
+      alt: 'StrideIQ case study: 115 iOS app installs from Meta Ads at $11.72 per install',
+    },
+    industry: 'iOS App',
+    services: ['Meta Ads'],
+    tags: ['iOS App', 'Meta Ads', 'App Installs'],
+    stats: [
+      { value: '115', label: 'iOS app installs' },
+      { value: '$11.72', label: 'Cost per install' },
+    ],
+  },
+  {
+    client: 'Ghosheh Law Firm',
+    subtitle: 'Accident & immigration attorneys, Georgia, US',
+    title: '941 qualified leads from Google Ads',
+    description:
+      'Search campaigns for accident reports, car crash reports and immigration services in English and Spanish.',
+    href: getPermalink('/case-studies/ghosheh-law-firm'),
+    image: {
+      src: '~/assets/images/portfolio/case-studies/ghosheh/thumbnail.webp',
+      alt: 'Ghosheh Law Firm case study: 941 qualified leads from Google Ads at $87.64 per lead',
+    },
+    industry: 'Legal',
+    services: ['Google Ads'],
+    tags: ['Legal', 'Search', 'Spanish'],
+    stats: [
+      { value: '941', label: 'Conversions (leads)' },
+      { value: '$87.64', label: 'Cost per lead' },
+    ],
+  },
+];
