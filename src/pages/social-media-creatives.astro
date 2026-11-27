@@ -5,12 +5,21 @@ import Gallery from '~/components/widgets/Gallery.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import ContactSection from '~/components/widgets/ContactSection.astro';
 import { getPermalink } from '~/utils/permalinks';
-import { adCreatives } from '~/portfolio';
+import { adCreatives, CREATIVE_CATEGORIES } from '~/portfolio';
 
 /*
- * All ad and social media creatives. They are listed in `adCreatives` in
- * src/portfolio.ts; add new entries there and they appear here automatically.
+ * All ad and social media creatives, grouped by category. They are listed in
+ * src/portfolio.ts; add new entries (with a category) there and they appear here
+ * automatically. Empty categories are hidden.
  */
+
+const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+const groups = CREATIVE_CATEGORIES.map((category) => ({
+  category,
+  id: slug(category),
+  images: adCreatives.filter((c) => c.category === category),
+})).filter((g) => g.images.length > 0);
 
 const metadata = {
   title: 'Social Media Creatives',
@@ -20,20 +29,53 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
-  <!-- Creatives ************************ -->
+  <!-- Intro & category menu ************ -->
 
-  <Gallery
-    id="creatives"
-    tagline="Portfolio"
-    title="Social media creatives"
-    subtitle="Ads and social posts I have designed for my clients' campaigns. Click any image to enlarge it."
-    columns={4}
-    images={adCreatives}
-  >
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
-    </Fragment>
-  </Gallery>
+  <section class="not-prose bg-blue-50 dark:bg-transparent">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 md:pt-20 pb-10 text-center">
+      <p class="text-base font-bold uppercase tracking-wide text-primary">Portfolio</p>
+      <h1 class="mt-2 text-4xl md:text-5xl font-bold font-heading">Social media creatives</h1>
+      <p class="mt-4 text-lg text-muted max-w-3xl mx-auto">
+        Ads and social posts I have designed for my clients' campaigns, grouped by industry. Click any image to enlarge
+        it.
+      </p>
+      <nav aria-label="Creative categories" class="mt-8 flex flex-wrap justify-center gap-2 sm:gap-3">
+        {
+          groups.map((g) => (
+            <a
+              href={`#${g.id}`}
+              class="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-semibold shadow-sm transition hover:border-primary hover:text-primary dark:border-slate-700 dark:bg-slate-900"
+            >
+              {g.category}
+              <span class="rounded-full bg-blue-100 px-2 py-0.5 text-xs text-primary dark:bg-slate-700 dark:text-white">
+                {g.images.length}
+              </span>
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </section>
+
+  <!-- One gallery per category ********* -->
+
+  {
+    groups.map((g, i) => (
+      <Gallery
+        id={g.id}
+        title={g.category}
+        subtitle={`${g.images.length} ${g.images.length === 1 ? 'creative' : 'creatives'}`}
+        columns={4}
+        images={g.images}
+      >
+        {i % 2 === 1 && (
+          <Fragment slot="bg">
+            <div class="absolute inset-0 bg-blue-50 dark:bg-transparent" />
+          </Fragment>
+        )}
+      </Gallery>
+    ))
+  }
 
   <!-- CTA ****************************** -->
 

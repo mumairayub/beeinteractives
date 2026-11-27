@@ -88,34 +88,52 @@ export const portfolioProjects: Array<Project> = [
   },
 ];
 
-/* Ad and social media designs shown in the "Ad creatives & social media" gallery. */
-export const adCreatives = [
-  { file: 'ad-01.jpg', caption: 'Arthur Lawrence — recruitment ad' },
-  { file: 'ad-02.jpg', caption: 'Arthur Lawrence — recruitment ad' },
-  { file: 'ad-03.png', caption: 'Arthur Lawrence — hiring campaign, Texas' },
-  { file: 'ad-04.png', caption: 'ROI Staffing — hiring ad' },
-  { file: 'ad-05.jpg', caption: 'ROI Staffing — career campaign' },
-  { file: 'ad-06.jpg', caption: 'Xperti — hot jobs' },
-  { file: 'ad-07.jpg', caption: 'Xperti — hot jobs' },
-  { file: 'ad-08.jpg', caption: "OneContentPro — Women's Day offer" },
-  { file: 'ad-09.jpg', caption: 'OneContentPro — Easter sale' },
-  { file: 'ad-10.jpg', caption: 'OneContentPro — Halloween offer' },
-  { file: 'ad-11.png', caption: 'OneContentPro — SEO services' },
-  { file: 'ad-12.jpg', caption: 'Vista Book Writing — book trailers' },
-  { file: 'ad-13.jpg', caption: 'Vista Book Writing — ghostwriting' },
-  { file: 'ad-14.png', caption: 'UpBrainery — K-12 career exploration' },
-  { file: 'ad-15.jpg', caption: 'UpBrainery — event promotion' },
-  { file: 'ad-16.png', caption: 'UpBrainery — Summer 2022 offer' },
-  { file: 'ad-17.jpg', caption: 'UpBrainery — summer camp' },
-  { file: 'ad-18.jpg', caption: 'UpBrainery — Summer Symposium' },
-  { file: 'ad-19.jpg', caption: "That's Handy — service providers" },
-  { file: 'ad-20.png', caption: "That's Handy — job ad" },
-  { file: 'ad-21.jpg', caption: 'Seasonal social post' },
-  { file: 'ad-22.png', caption: 'Arthur Lawrence — Human Rights Day' },
-  { file: 'ad-23.jpg', caption: 'Family Medicine Austin — World Yoga Day' },
-  { file: 'ad-24.jpg', caption: 'UpBrainery — educational social post' },
-].map(({ file, caption }) => ({
+/*
+ * Ad and social media designs. Each one has a category; /social-media-creatives groups them
+ * under CREATIVE_CATEGORIES in this order. To add a category, add it to CREATIVE_CATEGORIES.
+ */
+export const CREATIVE_CATEGORIES = [
+  'Recruitment',
+  'Education',
+  'Digital Services',
+  'Publishing',
+  'Healthcare',
+  'Home Services',
+  'Awareness Days',
+] as const;
+
+export type CreativeCategory = (typeof CREATIVE_CATEGORIES)[number];
+
+const creatives: Array<{ file: string; caption: string; category: CreativeCategory }> = [
+  { file: 'ad-01.jpg', caption: 'Arthur Lawrence — recruitment ad', category: 'Recruitment' },
+  { file: 'ad-02.jpg', caption: 'Arthur Lawrence — recruitment ad', category: 'Recruitment' },
+  { file: 'ad-03.png', caption: 'Arthur Lawrence — hiring campaign, Texas', category: 'Recruitment' },
+  { file: 'ad-04.png', caption: 'ROI Staffing — hiring ad', category: 'Recruitment' },
+  { file: 'ad-05.jpg', caption: 'ROI Staffing — career campaign', category: 'Recruitment' },
+  { file: 'ad-06.jpg', caption: 'Xperti — hot jobs', category: 'Recruitment' },
+  { file: 'ad-07.jpg', caption: 'Xperti — hot jobs', category: 'Recruitment' },
+  { file: 'ad-08.jpg', caption: "OneContentPro — Women's Day offer", category: 'Digital Services' },
+  { file: 'ad-09.jpg', caption: 'OneContentPro — Easter sale', category: 'Digital Services' },
+  { file: 'ad-10.jpg', caption: 'OneContentPro — Halloween offer', category: 'Digital Services' },
+  { file: 'ad-11.png', caption: 'OneContentPro — SEO services', category: 'Digital Services' },
+  { file: 'ad-12.jpg', caption: 'Vista Book Writing — book trailers', category: 'Publishing' },
+  { file: 'ad-13.jpg', caption: 'Vista Book Writing — ghostwriting', category: 'Publishing' },
+  { file: 'ad-14.png', caption: 'UpBrainery — K-12 career exploration', category: 'Education' },
+  { file: 'ad-15.jpg', caption: 'UpBrainery — event promotion', category: 'Education' },
+  { file: 'ad-16.png', caption: 'UpBrainery — Summer 2022 offer', category: 'Education' },
+  { file: 'ad-17.jpg', caption: 'UpBrainery — summer camp', category: 'Education' },
+  { file: 'ad-18.jpg', caption: 'UpBrainery — Summer Symposium', category: 'Education' },
+  { file: 'ad-19.jpg', caption: "That's Handy — service providers", category: 'Home Services' },
+  { file: 'ad-20.png', caption: "That's Handy — job ad", category: 'Recruitment' },
+  { file: 'ad-21.jpg', caption: 'Seasonal social post', category: 'Awareness Days' },
+  { file: 'ad-22.png', caption: 'Arthur Lawrence — Human Rights Day', category: 'Awareness Days' },
+  { file: 'ad-23.jpg', caption: 'Family Medicine Austin — World Yoga Day', category: 'Healthcare' },
+  { file: 'ad-24.jpg', caption: 'UpBrainery — educational social post', category: 'Education' },
+];
+
+export const adCreatives = creatives.map(({ file, caption, category }) => ({
   src: `~/assets/images/portfolio/ads/${file}`,
   alt: caption,
   caption,
+  category,
 }));
