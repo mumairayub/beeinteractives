@@ -209,11 +209,19 @@ const imgCard =
         icon: 'tabler:chart-dots',
       },
     ]}
-    image={{
-      src: '~/assets/images/portfolio/case-studies/ghosheh/display-ad-creatives.png',
-      alt: 'Ghosheh Law Firm display ad creatives: Police Car Accident Report and Vehicle Accident Free Report ads',
-    }}
-  />
+  >
+    <Fragment slot="image">
+      <div class="flex h-full items-center justify-center">
+        <Image
+          src="~/assets/images/portfolio/case-studies/ghosheh/display-ad-police-report.png"
+          alt="Ghosheh Law Firm mobile display ad: Police Car Accident Report, get your vehicle accident report instantly"
+          width={430}
+          height={735}
+          class="w-full max-w-sm h-auto"
+        />
+      </div>
+    </Fragment>
+  </Steps>
 
   <!-- 5. Evidence ********************** -->
 
