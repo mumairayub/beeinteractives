@@ -10,6 +10,18 @@ import CallToAction from '~/components/widgets/CallToAction.astro';
 import ContactSection from '~/components/widgets/ContactSection.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 
+// Brand photos from biothermsolutions.com, used in the hero collage.
+import brandGreenhouseHeaters from '~/assets/images/portfolio/case-studies/biotherm-google/brand-greenhouse-heaters.webp';
+import brandBoilerRoom from '~/assets/images/portfolio/case-studies/biotherm-google/brand-boiler-room.webp';
+import brandGreenhouse from '~/assets/images/portfolio/case-studies/biotherm-google/brand-greenhouse.webp';
+import brandLogo from '~/assets/images/portfolio/case-studies/biotherm-google/brand-logo.webp';
+
+const brandTiles = [
+  { img: brandGreenhouseHeaters, alt: 'BioTherm heaters installed in a commercial greenhouse' },
+  { img: brandBoilerRoom, alt: 'BioTherm hydronic boiler room installation' },
+  { img: brandGreenhouse, alt: 'Commercial greenhouse heated with BioTherm systems' },
+];
+
 /*
  * Case study: BioTherm Solutions (https://biothermsolutions.com/) on Google Ads.
  * The Meta Ads case study for the same client is /case-studies/biotherm-solutions.
@@ -66,7 +78,7 @@ const imgCard =
           heating, turning $887 of ad spend into leads at{' '}
           <strong class="text-white">$15.55 per conversion</strong>.
         </p>
-        <div class="mt-8 flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+        <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-center gap-x-4 gap-y-0 justify-center lg:justify-start">
           <a
             href="#contact"
             class="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-blue-600 px-8 py-4 text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-500"
@@ -83,6 +95,15 @@ const imgCard =
             biothermsolutions.com
             <Icon name="tabler:external-link" class="h-5 w-5" />
           </a>
+          <a
+            href="https://www.facebook.com/biotherm.enhanced/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 whitespace-nowrap px-4 py-4 text-base font-semibold text-slate-200 hover:text-white"
+          >
+            <Icon name="tabler:brand-facebook" class="h-5 w-5" />
+            Facebook
+          </a>
         </div>
       </div>
 
@@ -92,16 +113,37 @@ const imgCard =
           aria-hidden="true"
         >
         </div>
-        <div class="relative overflow-hidden rounded-4xl border border-white/10 bg-white shadow-2xl">
-          <Image
-            src={shot('performance-overview')}
-            alt="BioTherm Solutions Google Ads overview: $887 cost, 57 conversions, $15.55 cost per conversion and 818 clicks"
-            width={1145}
-            height={415}
-            loading="eager"
-            fetchpriority="high"
-            class="w-full h-auto"
-          />
+        <!-- Brand collage: photos from biothermsolutions.com -->
+        <div
+          class="relative grid grid-cols-3 grid-rows-2 gap-2 overflow-hidden rounded-4xl border border-white/10 bg-white p-2 shadow-2xl aspect-4/3"
+        >
+          {
+            brandTiles.map((t, i) => (
+              <div
+                class:list={['relative overflow-hidden', i === 0 ? 'col-span-2 row-span-2 rounded-3xl' : 'rounded-2xl']}
+              >
+                <img
+                  src={t.img.src}
+                  alt={t.alt}
+                  width={t.img.width}
+                  height={t.img.height}
+                  loading="eager"
+                  {...(i === 0 ? { fetchpriority: 'high' } : {})}
+                  class="absolute inset-0 h-full w-full object-cover"
+                />
+              </div>
+            ))
+          }
+          <div class="absolute bottom-5 left-5 rounded-xl bg-white/95 px-4 py-2 shadow-lg">
+            <img
+              src={brandLogo.src}
+              alt="BioTherm Solutions logo"
+              width={brandLogo.width}
+              height={brandLogo.height}
+              loading="eager"
+              class="h-6 w-auto sm:h-8"
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -243,6 +285,17 @@ const imgCard =
         <h2 class="mt-2 text-3xl md:text-4xl font-bold font-heading">What the data shows</h2>
         <p class="mt-4 text-lg text-muted">Screenshots straight from the BioTherm Solutions Google Ads account.</p>
       </header>
+
+      <!-- Account overview -->
+      <figure class={`${imgCard} max-w-4xl mx-auto`}>
+        <Image
+          src={shot('performance-overview')}
+          alt="BioTherm Solutions Google Ads overview: $887 cost, 57 conversions, $15.55 cost per conversion and 818 clicks"
+          width={1145}
+          height={415}
+          class="w-full h-auto"
+        />
+      </figure>
 
       <!-- Campaigns & networks -->
       <div>
