@@ -100,12 +100,12 @@ export const portfolioProjects: Array<Project> = [
     linkText: 'Read the case study',
   },
   {
-    title: 'Arthur Lawrence',
+    title: 'ROI Staffing',
     description:
       'Facebook and Instagram recruitment campaigns for roles in the US and Dubai, using lead forms and role-specific creatives.',
     image: {
       src: '~/assets/images/portfolio/case-studies/arthur-lawrence/thumbnail.webp',
-      alt: 'Arthur Lawrence case study: 4K leads from Meta Ads, 2.24M people reached on $22K ad spend',
+      alt: 'ROI Staffing case study: 4K leads from Meta Ads, 2.24M people reached on $22K ad spend',
     },
     tags: ['Recruitment', 'Meta Ads'],
     result: '4K leads, 2.24M people reached',
@@ -210,7 +210,7 @@ export interface CaseStudy {
 
 export const caseStudies: Array<CaseStudy> = [
   {
-    client: 'Arthur Lawrence',
+    client: 'ROI Staffing',
     subtitle: 'Recruitment & staffing, US and Middle East',
     title: '4K leads from Meta Ads',
     description:
@@ -218,7 +218,7 @@ export const caseStudies: Array<CaseStudy> = [
     href: getPermalink('/case-studies/arthur-lawrence'),
     image: {
       src: '~/assets/images/portfolio/case-studies/arthur-lawrence/thumbnail.webp',
-      alt: 'Arthur Lawrence case study: 4K leads from Meta Ads, 2.24M people reached on $22K ad spend',
+      alt: 'ROI Staffing case study: 4K leads from Meta Ads, 2.24M people reached on $22K ad spend',
     },
     industry: 'Recruitment',
     services: ['Meta Ads'],
