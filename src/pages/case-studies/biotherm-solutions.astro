@@ -1,0 +1,426 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+import { Icon } from 'astro-icon/components';
+import Image from '~/components/common/Image.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ContactSection from '~/components/widgets/ContactSection.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+
+/*
+ * Case study: BioTherm Solutions (https://biothermsolutions.com/), greenhouse heating
+ * and dissolved oxygen systems. All numbers come from the client's Meta Ads Manager
+ * screenshots in src/assets/images/portfolio/case-studies/biotherm/.
+ * Totals across the 6 campaigns: 533 results, $7,131.96 spend => $13.38 per lead,
+ * 183,798 impressions. Heating campaigns: 317 results, $3,978.22 => $12.55.
+ */
+
+const metadata = {
+  title: 'BioTherm Solutions Meta Ads Case Study: 533 Grower Leads at $13.38',
+  description:
+    'How Meta lead campaigns generated 533 leads for BioTherm Solutions, a greenhouse heating and dissolved oxygen company, at $13.38 per lead with free-guide offers on Facebook and Instagram.',
+};
+
+const auditCta = { variant: 'primary' as const, text: 'Get a free Meta Ads audit', href: '#contact' };
+
+const kpis = [
+  { value: '533', label: 'Leads & conversions', color: 'from-emerald-500 to-green-600' },
+  { value: '$13.38', label: 'Average cost per lead', color: 'from-amber-400 to-orange-500' },
+  { value: '$4.38', label: 'Best cost per lead', color: 'from-rose-500 to-red-600' },
+  { value: '184K', label: 'Impressions', color: 'from-blue-500 to-blue-700' },
+];
+
+const creatives = [
+  {
+    title: '“Consistent heat. Confident crops.”',
+    text: 'A 13-second video and matching statics showing greenhouse crops under BioTherm heating, with the message “Reduce energy costs and protect your crops” and a free guide download.',
+    src: '~/assets/images/portfolio/case-studies/biotherm/creative-consistent-heat.png',
+    width: 1613,
+    height: 547,
+    alt: 'BioTherm “Consistent heat. Confident crops.” Meta ad in Facebook Feed, Instagram feed, Stories, Marketplace and Reels',
+  },
+  {
+    title: '“Future-proof your greenhouse”',
+    text: 'A long-term angle for growers planning upgrades: reliable hydronic heating that delivers efficiency today and long-term savings tomorrow.',
+    src: '~/assets/images/portfolio/case-studies/biotherm/creative-future-proof.png',
+    width: 1602,
+    height: 528,
+    alt: 'BioTherm “Future-proof your greenhouse” Meta ads in Facebook Feed, Instagram feed and Stories',
+  },
+  {
+    title: '“Healthier roots, stronger yields”',
+    text: 'The dissolved oxygen campaign promoted a free guide on how oxygen supports root health and nutrient uptake, run as single images, a carousel and a video slideshow.',
+    src: '~/assets/images/portfolio/case-studies/biotherm/creative-healthier-roots.png',
+    width: 1628,
+    height: 526,
+    alt: 'BioTherm “Healthier roots, stronger yields” dissolved oxygen ads as single image, carousel and video slideshow',
+  },
+];
+
+const imgCard =
+  'overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900';
+---
+
+<Layout metadata={metadata}>
+  <!-- 1. Hero ************************** -->
+
+  <section class="relative overflow-hidden bg-slate-950 text-white not-prose">
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute -top-40 -left-40 h-130 w-130 rounded-full bg-orange-600/25 blur-3xl"></div>
+      <div class="absolute -bottom-48 right-0 h-140 w-140 rounded-full bg-emerald-600/20 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24 grid gap-12 lg:grid-cols-2 items-center">
+      <div class="text-center lg:text-left">
+        <p
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs sm:text-sm font-semibold uppercase tracking-widest text-orange-300"
+        >
+          <Icon name="tabler:plant-2" class="h-4 w-4" />
+          Case study · Agriculture B2B · Meta Ads
+        </p>
+        <h1 class="mt-6 font-heading font-extrabold leading-tight tracking-tight text-4xl sm:text-5xl xl:text-6xl">
+          BioTherm Solutions: <span class="bg-linear-to-r from-orange-400 to-emerald-400 bg-clip-text text-transparent"
+            >533 grower leads</span
+          > from Meta Ads
+        </h1>
+        <p class="mt-6 max-w-xl mx-auto lg:mx-0 text-lg text-slate-300">
+          How I ran Facebook and Instagram lead campaigns for a greenhouse heating and dissolved oxygen company, using
+          free-guide offers to turn commercial growers into leads at{' '}
+          <strong class="text-white">$13.38 per lead</strong>.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-orange-600 px-8 py-4 text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-orange-600/30 transition hover:bg-orange-500"
+          >
+            Get results like this
+            <Icon name="tabler:arrow-right" class="h-5 w-5" />
+          </a>
+          <a
+            href="https://biothermsolutions.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 whitespace-nowrap px-4 py-4 text-base font-semibold text-slate-200 hover:text-white"
+          >
+            biothermsolutions.com
+            <Icon name="tabler:external-link" class="h-5 w-5" />
+          </a>
+        </div>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-2xl">
+        <div
+          class="absolute -inset-3 rounded-4xl bg-linear-to-br from-orange-500 via-orange-600 to-emerald-500 opacity-40 blur-xl"
+          aria-hidden="true"
+        >
+        </div>
+        <div class="relative overflow-hidden rounded-4xl border border-white/10 bg-white shadow-2xl">
+          <Image
+            src="~/assets/images/portfolio/case-studies/biotherm/creative-consistent-heat.png"
+            alt="BioTherm “Consistent heat. Confident crops.” Meta ad across Facebook and Instagram placements"
+            width={1613}
+            height={547}
+            loading="eager"
+            fetchpriority="high"
+            class="w-full h-auto"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. KPIs ************************** -->
+
+  <section class="not-prose bg-white dark:bg-slate-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <ul class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 list-none">
+        {
+          kpis.map((k) => (
+            <li class={`rounded-2xl bg-linear-to-br ${k.color} p-6 text-white shadow-md`}>
+              <p class="text-3xl md:text-4xl font-extrabold">{k.value}</p>
+              <p class="mt-1 text-sm md:text-base font-medium text-white/90">{k.label}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <dl class="mt-10 grid gap-6 sm:grid-cols-3 text-center sm:text-left">
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Client</dt>
+          <dd class="mt-1 text-lg font-semibold">BioTherm Solutions — greenhouse heating & dissolved oxygen systems</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Goal</dt>
+          <dd class="mt-1 text-lg font-semibold">Qualified leads from commercial growers at a controlled cost</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wider text-muted">Channels</dt>
+          <dd class="mt-1 text-lg font-semibold">Meta lead campaigns: Facebook & Instagram</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 3. Challenge ********************* -->
+
+  <Features2
+    tagline="The challenge"
+    title="A niche B2B audience on a consumer platform"
+    subtitle="BioTherm sells greenhouse heating and dissolved oxygen systems to commercial growers: a small, specialised audience that is not actively shopping on Facebook or Instagram."
+    columns={3}
+    items={[
+      {
+        title: 'Small, specialised audience',
+        description:
+          'Greenhouse owners and growers are a narrow group, so the ads had to find them among millions of everyday social media users.',
+        icon: 'tabler:users-group',
+      },
+      {
+        title: 'Considered, high-value purchase',
+        description:
+          'A heating or oxygen system is a big investment. Few growers buy from an ad, so the first step had to be lower commitment.',
+        icon: 'tabler:building-warehouse',
+      },
+      {
+        title: 'Two product lines',
+        description:
+          'Hydronic heating and dissolved oxygen solve different problems, so each needed its own message and campaign.',
+        icon: 'tabler:arrows-split',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-orange-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Features2>
+
+  <!-- 4. Strategy ********************** -->
+
+  <Steps
+    tagline="The strategy"
+    title="How the campaigns were built and managed"
+    items={[
+      {
+        title: 'Free guide as the lead magnet',
+        description:
+          'Instead of asking for a sales call, every ad offered a free guide (“Download The Free Guide”), an easy first step for growers researching a big purchase.',
+        icon: 'tabler:file-download',
+      },
+      {
+        title: 'Separate heating and oxygen campaigns',
+        description:
+          'Heating System campaigns focused on energy costs and crop protection; Dissolved Oxygen campaigns focused on root health and yields.',
+        icon: 'tabler:arrows-split',
+      },
+      {
+        title: 'Test, compare, then consolidate',
+        description:
+          'Four Heating System lead campaigns were tested against each other, reaching a best cost of $4.38 per lead, before budget moved to a landing page campaign.',
+        icon: 'tabler:flask',
+      },
+      {
+        title: 'Grower-focused creative',
+        description:
+          'Real greenhouse footage and crop close-ups, with benefit-led headlines: “Consistent heat. Confident crops.”, “Future-proof your greenhouse” and “Healthier roots, stronger yields.”',
+        icon: 'tabler:photo',
+      },
+      {
+        title: 'Every format and placement',
+        description:
+          'Video, single image, carousel and video slideshow ads, sized for Facebook and Instagram feeds, Stories, Reels and Marketplace.',
+        icon: 'tabler:layout-grid',
+      },
+      {
+        title: 'Lead form tracking',
+        description:
+          'Heating form leads and form submissions were tracked as conversions, so budgets were set on cost per lead rather than clicks.',
+        icon: 'tabler:chart-dots',
+      },
+    ]}
+  >
+    <Fragment slot="image">
+      <div class="flex h-full items-center justify-center">
+        <Image
+          src="~/assets/images/portfolio/case-studies/biotherm/creative-future-proof.png"
+          alt="BioTherm “Future-proof your greenhouse” Meta ads across Facebook and Instagram placements"
+          width={1602}
+          height={528}
+          class="w-full h-auto rounded-md shadow-lg"
+        />
+      </div>
+    </Fragment>
+  </Steps>
+
+  <!-- 5. Results *********************** -->
+
+  <section id="results" class="not-prose bg-gray-50 dark:bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20 space-y-16">
+      <header class="text-center max-w-3xl mx-auto">
+        <p class="text-base font-bold uppercase tracking-wide text-primary">The results</p>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold font-heading">What the data shows</h2>
+        <p class="mt-4 text-lg text-muted">
+          Screenshots straight from the BioTherm Solutions Meta Ads Manager account.
+        </p>
+      </header>
+
+      <!-- Active campaigns -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">The main campaigns: 343 leads</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          The two always-on campaigns delivered 343 leads from 138,872 impressions.
+        </p>
+        <figure class={`${imgCard} mt-8 overflow-x-auto`}>
+          <Image
+            src="~/assets/images/portfolio/case-studies/biotherm/campaigns-active.png"
+            alt="Meta Ads Manager: Heating System LP October with 127 heating form leads at $19.25; New Dissolved Oxygen Leads Campaign 2 with 216 conversions at $14.60"
+            width={1750}
+            height={149}
+            class="w-full min-w-225 h-auto"
+          />
+        </figure>
+        <ul class="mt-6 grid gap-4 md:grid-cols-2">
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span
+              ><strong>Dissolved Oxygen:</strong> 216 conversions at $14.60 each on a $25/day budget, reaching 27,197 people</span
+            >
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span
+              ><strong>Heating System landing page:</strong> 127 heating form leads at $19.25 each, reaching 10,320 people</span
+            >
+          </li>
+        </ul>
+      </div>
+
+      <!-- Heating tests -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">Heating campaign tests: leads from $4.38</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          Earlier Heating System lead campaigns tested audiences and offers. Across all heating campaigns, the account
+          produced <strong>317 leads at $12.55 each</strong>.
+        </p>
+        <figure class={`${imgCard} mt-8 overflow-x-auto`}>
+          <Image
+            src="~/assets/images/portfolio/case-studies/biotherm/campaigns-heating-tests.png"
+            alt="Meta Ads Manager: Heating System Leads Campaigns 2, 3, 4 and October, including 119 leads at $4.38 per lead"
+            width={1722}
+            height={177}
+            class="w-full min-w-225 h-auto"
+          />
+        </figure>
+        <ul class="mt-6 grid gap-4 md:grid-cols-3">
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span><strong>Campaign 4:</strong> 119 leads at just $4.38 per lead</span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span><strong>Campaign 3:</strong> 30 conversions at $5.08 each</span>
+          </li>
+          <li class="flex gap-2">
+            <Icon name="tabler:check" class="h-5 w-5 shrink-0 text-emerald-600" />
+            <span><strong>October test:</strong> 11 conversions at $4.60 each</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Creatives -->
+      <div>
+        <h3 class="text-2xl font-bold font-heading text-center">Creative built for growers</h3>
+        <p class="mt-3 text-muted text-center max-w-3xl mx-auto">
+          Three message themes, each prepared for feeds, Stories, Reels and Marketplace, all leading to a free guide.
+        </p>
+        <div class="mt-10 space-y-12">
+          {
+            creatives.map((c) => (
+              <div>
+                <h4 class="text-xl font-bold font-heading">{c.title}</h4>
+                <p class="mt-2 text-muted max-w-3xl">{c.text}</p>
+                <figure class={`${imgCard} mt-4`}>
+                  <Image src={c.src} alt={c.alt} width={c.width} height={c.height} class="w-full h-auto" />
+                </figure>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Takeaways ********************* -->
+
+  <Features2
+    tagline="Key takeaways"
+    title="Why it worked"
+    columns={3}
+    items={[
+      {
+        title: 'Lower the first step',
+        description:
+          'A free guide is far easier to say yes to than a sales call, so growers raised their hands early in their research.',
+        icon: 'tabler:stairs-down',
+      },
+      {
+        title: 'One message per problem',
+        description:
+          'Heating ads talked about energy costs and crop protection; oxygen ads talked about roots and yields. Each spoke to a specific need.',
+        icon: 'tabler:target-arrow',
+      },
+      {
+        title: 'Test before scaling',
+        description:
+          'Comparing several heating campaigns showed what could be achieved, with the best reaching $4.38 per lead.',
+        icon: 'tabler:flask',
+      },
+    ]}
+  />
+
+  <!-- 7. CTA *************************** -->
+
+  <CallToAction
+    title="Selling to a niche B2B audience?"
+    subtitle="I'll review your Meta Ads and show you how to turn the right buyers into qualified leads."
+    actions={[auditCta]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-orange-50 dark:bg-transparent"></div>
+    </Fragment>
+  </CallToAction>
+
+  <!-- 8. Contact *********************** -->
+
+  <ContactSection formTitle="Get in touch about Meta Ads lead generation" />
+
+  <!-- 9. FAQ *************************** -->
+
+  <FAQs
+    tagline="FAQ"
+    title="Meta Ads for B2B lead generation"
+    schema
+    items={[
+      {
+        title: 'Do Meta Ads work for B2B and niche industries?',
+        description:
+          'Yes. BioTherm sells to commercial growers, and Meta lead campaigns produced 533 leads at an average of $13.38 each.',
+      },
+      {
+        title: 'What is a lead magnet and why use one?',
+        description:
+          'A lead magnet is a free resource, like a guide, offered in exchange for contact details. It is an easier first step than a sales call for people researching a big purchase.',
+      },
+      {
+        title: 'How much budget do I need?',
+        description:
+          'BioTherm campaigns ran on $25 to $50 a day each, enough to test several campaigns and find the lowest cost per lead.',
+      },
+      {
+        title: 'Which ad formats do you use?',
+        description:
+          'Video, single image, carousel and video slideshow ads, prepared for Facebook and Instagram feeds, Stories, Reels and Marketplace.',
+      },
+    ]}
+  />
+</Layout>

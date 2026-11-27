@@ -22,7 +22,10 @@ export const headerData = {
         },
         {
           text: 'Meta Ads',
-          links: [{ text: 'StrideIQ App', href: getPermalink('/case-studies/strideiq-app') }],
+          links: [
+            { text: 'StrideIQ App', href: getPermalink('/case-studies/strideiq-app') },
+            { text: 'BioTherm Solutions', href: getPermalink('/case-studies/biotherm-solutions') },
+          ],
         },
       ],
     },
