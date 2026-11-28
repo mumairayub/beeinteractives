@@ -30,8 +30,8 @@ const breadcrumbs = [
 ];
 
 const metadata = {
-  title: `Posts by tag '${tag.title}'${currentPage > 1 ? ` — Page ${currentPage} ` : ''}`,
-  description: `Articles tagged ${tag.title} on the AstroWind blog.`,
+  title: `${tag.title} Articles${currentPage > 1 ? ` — Page ${currentPage}` : ''}`,
+  description: `Articles about ${tag.title} from the Bee Interactives blog: practical Google Ads, Meta Ads, Microsoft Ads and SEO advice for growing businesses.`,
   robots: {
     index: blogTagRobots?.index,
     follow: blogTagRobots?.follow,

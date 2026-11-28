@@ -13,7 +13,8 @@ tags:
   - google ads cpc
 author: Umair Ayub
 metadata:
-  description: 'Google AI Max explained: why your Google Ads costs went up, AI Max vs Performance Max, how to turn off AI Max for Search, and a checklist to take back control of your CPCs.'
+  title: 'Google AI Max: Why Your Ads Costs Went Up'
+  description: 'Google AI Max explained: why your Google Ads costs went up, AI Max vs Performance Max, how to turn it off for Search, and how to regain control of CPCs.'
 ---
 
 If your Google Ads costs have crept up this year — higher CPCs, more spend, but not more leads or sales — you are not imagining it. One of the biggest changes behind it is **Google AI Max**, a set of AI features inside Search campaigns that changes which searches you show up for, what your ads say and which page people land on.

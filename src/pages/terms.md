@@ -1,5 +1,6 @@
 ---
 title: 'Terms and Conditions'
+description: 'The terms and conditions that apply when you use the Bee Interactives website, its content and its contact forms, and when you work with us.'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 

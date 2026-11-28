@@ -34,9 +34,9 @@ const breadcrumbs = [
 // const allTags = await findTags();
 
 const metadata = {
-  title: `Blog${currentPage > 1 ? ` — Page ${currentPage}` : ''}`,
+  title: `PPC & Digital Marketing Blog${currentPage > 1 ? ` — Page ${currentPage}` : ''}`,
   description:
-    'Articles about Astro, Tailwind CSS and the AstroWind template: tutorials, customisation guides and web development notes.',
+    'Practical articles on Google Ads, Meta Ads, Microsoft Ads and SEO: platform updates, cost control and campaign tips from a PPC specialist.',
   robots: {
     index: blogListRobots?.index && currentPage === 1,
     follow: blogListRobots?.follow,
@@ -55,7 +55,7 @@ const metadata = {
   <Breadcrumbs bar items={breadcrumbs} />
   <section class="px-6 sm:px-6 py-12 sm:py-16 lg:py-20 mx-auto max-w-4xl">
     <Headline
-      subtitle="A statically generated blog example with news, tutorials, resources and other interesting content related to AstroWind"
+      subtitle="Practical articles on Google Ads, Meta Ads, Microsoft Ads and SEO: platform updates, cost control and campaign tips."
     >
       The Blog
     </Headline>
@@ -69,7 +69,7 @@ const metadata = {
   <Newsletter
     tagline="Newsletter"
     title="New articles in your inbox"
-    subtitle="Tutorials and notes about Astro, Tailwind CSS and the template, when they are published. Nothing else."
+    subtitle="New PPC and digital marketing articles, when they are published. Nothing else."
     button="Subscribe"
     disclaimer="Unsubscribe with one click. This form is a template: pass an <code>action</code> to connect it to your email tool."
     classes={{ container: 'max-w-4xl' }}
