@@ -63,7 +63,10 @@ export default defineConfig({
   ],
 
   integrations: [
-    sitemap(),
+    sitemap({
+      // Keep noindex pages out of the sitemap (legal, demo and thank-you pages).
+      filter: (page) => !/\/(privacy|terms|about|contact|thank-you)\/?$/.test(new URL(page).pathname),
+    }),
     mdx(),
     icon({
       // Local SVG icons (used as <Icon name="file-name" />) live next to the other assets.

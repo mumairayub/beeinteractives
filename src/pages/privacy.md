@@ -2,6 +2,9 @@
 title: 'Privacy Policy'
 description: 'How Bee Interactives collects, uses and protects personal information you share through this website, including contact form details and analytics data.'
 layout: '~/layouts/MarkdownLayout.astro'
+robots:
+  index: false
+  follow: true
 ---
 
 _Last updated_: September 06, 2026
